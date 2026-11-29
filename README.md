@@ -28,7 +28,7 @@ The high score table starts fresh each time, as it does on the arcade board.
 - TinyUSB, by Ha Thach and contributors, MIT. <https://github.com/hathach/tinyusb>
 - Raspberry Pi Pico SDK, BSD-3-Clause. <https://github.com/raspberrypi/pico-sdk>
 
-Mario Bros. is a trademark of Nintendo. This plugin has none of the game's code or pictures in it. They come from your own ROM set.
+Mario Bros. is a trademark of its owner. This plugin isn't made or approved by them. It has none of the game's code or pictures in it. They come from your own ROM set.
 
 ## License
 
