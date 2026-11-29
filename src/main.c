@@ -11,9 +11,12 @@
 // sound board (src/mbsound.c) gives the list's 100 samples, which go out
 // through the SN76489 as a DAC (lib/arcade's arcdac.h), back to back.
 //
-// The note, once a second: "MARIO 60/s 0L", pictures a second and the
-// lists the console ran again because the next wasn't there in time; or
-// why it stopped ("MARIO: 3 of 14 ROMs missing", the first on the TV).
+// The note, once a second: "MARIO 60/s 0L 9.8ms s0 h0", pictures a
+// second, the lists the console ran again because the next wasn't there in
+// time, the slowest list of the second (a list has 16.8 ms), and the
+// addresses the bus loop refused (cvf_bus_counts: s looked like a select,
+// h like the header). Or why it stopped ("MARIO: 3 of 14 ROMs missing",
+// the first on the TV).
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -194,9 +197,10 @@ int main(void) {
     const uint64_t t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
     arc_late_start(&late, cvf_frames(), cvf_waiting());
     bool first = true;
-    uint32_t pics = 0, t_note = time_us_32();
+    uint32_t pics = 0, t_note = time_us_32(), slowest = 0;
     static int16_t board_pcm[ARC_PCM_N], pcm[ARC_PCM_N];
     for (;;) {
+        const uint32_t t_list = time_us_32();
         controls();
         mb_run_to(arc_run_next(&run));
         const int k = arc_run_picture(&run, screen.dirty);
@@ -209,13 +213,20 @@ int main(void) {
             const float s = (float)board_pcm[i] * MARIO_GAIN;
             pcm[i] = (int16_t)(s > 32767.0f ? 32767 : s < -32768.0f ? -32768 : s);
         }
-        send(arc_screen_pcm_list(&screen, list, arc_dac_samples(&dac, pcm, ARC_PCM_N)));
+        const size_t n = arc_screen_pcm_list(&screen, list, arc_dac_samples(&dac, pcm, ARC_PCM_N));
+        const uint32_t took = time_us_32() - t_list;
+        if (took > slowest) slowest = took;
+        send(n);
         if (time_us_32() - t_note >= 1000000) {
             static char note[48];
-            snprintf(note, sizeof note, "MARIO %lu/s %luL", (unsigned long)(run.pictures - pics),
-                     (unsigned long)arc_late(&late, cvf_frames(), cvf_waiting()));
+            uint32_t unsel, early, unhdr;
+            cvf_bus_counts(&unsel, &early, &unhdr);
+            snprintf(note, sizeof note, "MARIO %lu/s %luL %lu.%lums s%lu h%lu", (unsigned long)(run.pictures - pics),
+                     (unsigned long)arc_late(&late, cvf_frames(), cvf_waiting()), (unsigned long)(slowest / 1000),
+                     (unsigned long)(slowest % 1000 / 100), (unsigned long)unsel, (unsigned long)unhdr);
             cvf_note(note);
             pics = run.pictures;
+            slowest = 0;
             t_note += 1000000;
         }
     }

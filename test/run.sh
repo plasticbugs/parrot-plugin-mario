@@ -208,17 +208,17 @@ b2b_fails() {
 # in the repository: MARIO_ZIP=path/to/mario.zip test/run.sh mario. Without
 # it, only the message for a card without the ROMs is tested.
 mario_opts="--src ../lib/arcade/arc*.c --src ../lib/scalen/sc*.c --include ../lib/arcade --include ../lib/scalen --define Z80_COMPACT=1 --define Z80_NO_TRACE"
-mario_card() (      # mario_card NAME [ZIP]: a FAT32 card, with ZIP as /MARIO/mario.zip
-    tree=$out/tree-$1
-    rm -rf "$tree" "$out/card-$1.cdr"
+mario_card() (      # mario_card NAME [ZIP]: card-mario-NAME.cdr, FAT32, with ZIP as /MARIO/mario.zip
+    tree=$out/tree-mario-$1
+    rm -rf "$tree" "$out/card-mario-$1.cdr"
     mkdir -p "$tree/PLUGINS/ARCADE"
     if [ -n "$2" ]; then mkdir -p "$tree/MARIO" && cp "$2" "$tree/MARIO/mario.zip"; fi
-    "$kit/tools/mkcard.sh" "$tree" "$out/card-$1.cdr" fat32 mbr >/dev/null
+    "$kit/tools/mkcard.sh" "$tree" "$out/card-mario-$1.cdr" fat32 mbr >/dev/null
 )
 if wanted mario-noroms; then
     mario_card noroms
     # shellcheck disable=SC2086
-    PC_CARD=$out/card-noroms.cdr PC_END=3000 run mario-noroms "$kit/src" $mario_opts \
+    PC_CARD=$out/card-mario-noroms.cdr PC_END=3000 run mario-noroms "$kit/src" $mario_opts \
         'note "MARIO: 14 of 14 ROMs missing"' 'back to the menu'
 fi
 if wanted mario; then
@@ -228,8 +228,8 @@ if wanted mario; then
         mario_card game "$MARIO_ZIP"
         # attract, a coin (*), one player (1), then walk and jump; controller 2 and a pad too
         # shellcheck disable=SC2086
-        PC_CARD=$out/card-game.cdr PC_END=40000 PC_SCRIPT="$(cat "$kit/test/mario/plugin.script")" \
-            run mario "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L"' 'back to the menu'
+        PC_CARD=$out/card-mario-game.cdr PC_END=40000 PC_SCRIPT="$(cat "$kit/test/mario/plugin.script")" \
+            run mario "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L [0-9.]+ms s0 h0"' 'back to the menu'
     fi
 fi
 # ---- the examples ----
