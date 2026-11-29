@@ -48,10 +48,13 @@
 #ifndef MARIO_GAIN
 #define MARIO_GAIN 2.6f
 #endif
-// A list that took longer than its time (16,770 us) skips the next list's
-// picture, so a slow one (a whole picture, as when the POW block shakes the
-// screen) is followed by a quick one and the lists don't fall behind.
-#define MARIO_SLOW_US 16770u
+// When the lists have fallen behind their time (16,770 us each) by more
+// than this, the next list makes no picture, so it's a quick one. A slow
+// list now and then is fine: the SDK holds one more, and the quick ones
+// after it catch up. Several slow ones in a row (the whole picture new each
+// frame, as when the POW block shakes the screen) aren't.
+#define MARIO_LIST_US 16770u
+#define MARIO_BEHIND_US 6000u
 
 static mb_roms_t roms;
 static uint32_t pal[256];
@@ -201,13 +204,13 @@ int main(void) {
     const uint64_t t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
     arc_late_start(&late, cvf_frames(), cvf_waiting());
     bool first = true;
-    uint32_t pics = 0, t_note = time_us_32(), slowest = 0, took = 0;
+    uint32_t pics = 0, t_note = time_us_32(), slowest = 0, behind = 0;
     static int16_t board_pcm[ARC_PCM_N], pcm[ARC_PCM_N];
     for (;;) {
         const uint32_t t_list = time_us_32();
         controls();
         mb_run_to(arc_run_next(&run));
-        const int k = arc_run_picture(&run, screen.dirty || took > MARIO_SLOW_US);
+        const int k = arc_run_picture(&run, screen.dirty || behind > MARIO_BEHIND_US);
         if (k >= 0) {
             mbt_draw(&screen, &keep[k], first);
             first = false;
@@ -218,8 +221,9 @@ int main(void) {
             pcm[i] = (int16_t)(s > 32767.0f ? 32767 : s < -32768.0f ? -32768 : s);
         }
         const size_t n = arc_screen_pcm_list(&screen, list, arc_dac_samples(&dac, pcm, ARC_PCM_N));
-        took = time_us_32() - t_list;
+        const uint32_t took = time_us_32() - t_list;
         if (took > slowest) slowest = took;
+        behind = behind + took > MARIO_LIST_US ? behind + took - MARIO_LIST_US : 0;
         send(n);
         if (time_us_32() - t_note >= 1000000) {
             static char note[48];
