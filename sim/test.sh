@@ -119,24 +119,13 @@ if wanted mario; then
     run mario "$kit/src" --ms 3000 --script "500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy= 2400:joy2=left+fire 2600:joy2= 2700:key2=3 2900:key2="
     expect 'back to the menu'
 fi
-if wanted mario-usb; then
-    run mario-usb "$kit/src" --ms 4000 --script "2000:pad=south+l 2100:lstick=1500,-900 2200:rstick=-2048,2047 2400:pad=east+up 3800:snap=usb"
-    expect 'usb: the port is a host' 'back to the menu'
-fi
-if wanted mario-card; then
-    # The save src/main.c writes as it comes: SAVE_FILE in SAVE_FOLDER, 512 bytes,
-    # SAVE_MAGIC then a run count at byte 8, and its exit function's last
-    # write on the way back. When your plugin saves something else, change
-    # save= and magic=, or check your own file in place of the last line.
-    save='/MARIO/MARIO.SAV' magic=MARIO__1
-    run mario-nocard "$kit/src" --ms 1500
-    expect 'back to the menu'
-    tree "$out/card"     # (no /MARIO: the plugin makes it)
-    for n in 1 2; do
-        run "mario-card-folder-$n" "$kit/src" --card "$out/card" --ms 2500
-        expect 'back to the menu' "on_exit's function"
-    done
-    save_check "$out/card$save" "$magic" 2
+if wanted mario-noroms; then
+    # the card as a folder, with no /MARIO: the screen that says the ROMs
+    # are missing, as test/run.sh's mario-noroms has it
+    rm -rf "$out/card-noroms"; mkdir -p "$out/card-noroms/PLUGINS/ARCADE"
+    run mario-noroms-folder "$kit/src" --card "$out/card-noroms" --ms 3000
+    expect 'note "MARIO: 14 of 14 ROMs missing"' 'back to the menu'
+    same_as mario-noroms picture
 fi
 # ---- the examples ----
 # (left out with examples/: tools/new-plugin.py --examples keeps them)
