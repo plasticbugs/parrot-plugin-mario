@@ -12,6 +12,9 @@
 #include "mb.h"
 #include "mbroms.h"
 #include "mbvideo.h"
+#include "mbsound.h"
+#include "arclist.h"
+#include "arcrun.h"
 
 // arcroms' card reader, not used here (the zip is read into memory)
 int fs_open(fs_t *fs, const fs_file_t *f) { (void)fs; (void)f; return 0; }
@@ -77,7 +80,7 @@ static void vblank(void) {
 }
 
 int main(int argc, char **argv) {
-    const char *zip = NULL, *dpath = NULL, *ppath = NULL, *tpath = NULL, *spath = NULL, *epath = NULL;
+    const char *zip = NULL, *dpath = NULL, *ppath = NULL, *tpath = NULL, *spath = NULL, *epath = NULL, *s16path = NULL;
     nframes = 600;
     for (int i = 1; i < argc; i += 2) {
         const char *a = argv[i], *v = i + 1 < argc ? argv[i + 1] : NULL;
@@ -90,6 +93,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "-taps")) tpath = v;
         else if (!strcmp(a, "-script")) spath = v;
         else if (!strcmp(a, "-events")) epath = v;
+        else if (!strcmp(a, "-s16")) s16path = v;
         else { fprintf(stderr, "host: %s?\n", a); return 2; }
     }
     if (!zip) { fprintf(stderr, "host: -roms mario.zip\n"); return 2; }
@@ -121,9 +125,20 @@ int main(int argc, char **argv) {
     mb_vblank_hook = vblank;
     mb_tap_hook = tap;
     mb_power_on(&roms);
+    FILE *s16 = NULL;
+    if (s16path && !(s16 = fopen(s16path, "wb"))) { perror(s16path); return 1; }
+    // a list at a time, as the cart runs it (lib/arcade's arcrun.h): the
+    // board to the list's end, then its samples, `lead` behind
+    mbs_init();
+    arc_run_t run;
+    arc_run_start(&run, mb_now(), ARC_CYCLES_Q16(MB_Z80_HZ), 2600, 4);
+    const uint64_t t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
     uint32_t ev_done = 0;
     while (mb.frames < nframes) {
-        mb_run_to(mb_now() + 4000);
+        mb_run_to(arc_run_next(&run));
+        int16_t pcm[ARC_PCM_N];
+        mbs_render(pcm, ARC_PCM_N, t0_q16 + (uint64_t)run.lists * run.cycles_q16 * (MB_EV_HZ / MB_Z80_HZ));
+        if (s16) fwrite(pcm, 2, ARC_PCM_N, s16);
         if (evf) {
             for (; ev_done < mb_ev_head; ev_done++) {
                 const mb_event_t *e = &mb_ev[ev_done % MB_EVENTS];
@@ -137,5 +152,6 @@ int main(int argc, char **argv) {
     if (pixf) fclose(pixf);
     if (taps) fclose(taps);
     if (evf) fclose(evf);
+    if (s16) fclose(s16);
     return 0;
 }
