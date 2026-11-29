@@ -1,25 +1,47 @@
 // SPDX-License-Identifier: BSD-3-Clause
-// test/bench.c -- the Mario Bros. board for tools/armcount: a list's work
-// a mark (tools/armcount/bench.c's template).
+// test/bench.c -- the plugin's list for tools/armcount, a list's work a
+// mark (tools/armcount/bench.c's template): the board to the list's end,
+// the picture when there's a new one, the list's samples, and the list,
+// as src/main.c makes them, with the files built as CMakeLists.txt does.
 //
 //   tools/armcount/build.sh /tmp/mb.elf test/bench.c src/mbroms.c lib/arcade/arcroms.c \
-//       sdk/firmware/revc/sdk/swzip.c --hot src/mb.c -- -Isrc -Ilib -Ilib/arcade
+//       lib/arcade/arclist.c lib/arcade/arcdac.c lib/arcade/arcscreen.c lib/scalen/scalen.c \
+//       lib/scalen/scfit.c sdk/firmware/revc/sdk/swzip.c --hot src/mb.c src/mbsound.c src/mbtms.c \
+//       -- -Isrc -Ilib -Ilib/arcade -Ilib/scalen -Isdk/firmware/revc/sdk -DZ80_NO_TRACE -DZ80_COMPACT=1
 //   ~/armcount-venv/bin/python3 tools/armcount/armcount.py /tmp/mb.elf \
 //       --load bench_data=mario.zip --load bench_script=test/mario/play1.script --lists 1800 --from 400
+//
+// -DBENCH_BOARD: the board alone.
+#include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
 
+#include "arcdac.h"
 #include "arclist.h"
 #include "arcrun.h"
+#include "arcscreen.h"
 #include "benchclock.h"
 #include "mb.h"
 #include "mbroms.h"
+#include "mbsound.h"
+#include "mbtms.h"
+
+#ifndef MARIO_GAIN
+#define MARIO_GAIN 2.6f                     // src/main.c's
+#endif
 
 uint8_t bench_data[96 * 1024];
 char bench_script[16 * 1024];           // test/mario/*.script, as text
 
 static mb_roms_t roms;
 static arc_run_t run;
+static arc_screen_t screen;
+static arc_dac_t dac;
+static mb_video_t keep[2];
+static uint32_t pal[256];
+static uint8_t list[0x4000];                // CVF_LIST_MAX
+static uint64_t t0_q16;
+static bool first = true;
 static uint32_t frame_no;
 static const char *sp;
 
@@ -51,10 +73,26 @@ static void vblank(void) {
     }
     mb_in0 = (uint8_t)held0;
     mb_in1 = (uint8_t)held1;
+    mb_video(&keep[arc_run_vblank(&run, mb_now())]);
 }
 
+volatile size_t bench_len;
 static void bench_list(void) {
     mb_run_to(arc_run_next(&run));
+#ifndef BENCH_BOARD
+    const int k = arc_run_picture(&run, screen.dirty);
+    if (k >= 0) {
+        mbt_draw(&screen, &keep[k], first);
+        first = false;
+    }
+    static int16_t board_pcm[ARC_PCM_N], pcm[ARC_PCM_N];
+    mbs_render(board_pcm, ARC_PCM_N, t0_q16 + (uint64_t)run.lists * run.cycles_q16 * (MB_EV_HZ / MB_Z80_HZ));
+    for (int i = 0; i < ARC_PCM_N; i++) {
+        const float v = (float)board_pcm[i] * MARIO_GAIN;
+        pcm[i] = (int16_t)(v > 32767.0f ? 32767 : v < -32768.0f ? -32768 : v);
+    }
+    bench_len = arc_screen_pcm_list(&screen, list, arc_dac_samples(&dac, pcm, ARC_PCM_N));
+#endif
 }
 
 #ifdef BENCH_HOST
@@ -91,9 +129,15 @@ int main(void) {
     const uint32_t size = arc_zip_size(bench_data, sizeof bench_data);
     if (arc_roms_take_mem(bench_data, size, list, MB_NROMS, 0, scratch, sizeof scratch) != ARC_ROMS_ALL(MB_NROMS)) for (;;) {}
     sp = bench_script;
+    arc_screen_init(&screen);
+    arc_dac_init(&dac);
+    mb_palette(roms.prom, pal);
+    mbt_init(pal, &roms);
+    mbs_init();
     mb_vblank_hook = vblank;
     mb_power_on(&roms);
     arc_run_start(&run, mb_now(), ARC_CYCLES_Q16(MB_Z80_HZ), 2600, 4);
+    t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
     for (;;) {
         bench_list();
         bench_mark();

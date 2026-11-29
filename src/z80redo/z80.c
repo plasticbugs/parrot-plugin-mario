@@ -746,7 +746,26 @@ static Z80_HOT __attribute__((noinline)) void z80i_execute(void) {
 #else
 	const u8 *const *const opp = rdp;
 #endif
+	int rref = 0, rc = 0;                               // a slice that ended at an access: its step, its cycles
 #include "z80_ops.h"
+	goto suspend;
+	// the slice ended at an access: done (the next step), or to be done
+	// again at the start of the next slice (Z80_REDO: MAME's retry_access)
+suspend_access:
+	if (Z80_REDO(zc)) {
+		ic += rc;
+		Z.ref = rref;
+	} else {
+		Z.ref = rref + 1;
+	}
+	goto suspend;
+suspend_access_last:
+	if (Z80_REDO(zc)) {
+		ic += rc;
+		Z.ref = rref;
+	} else {
+		Z.ref = 0xffff00;
+	}
 suspend:
 	Z.icount = ic;
 }

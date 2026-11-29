@@ -32,7 +32,7 @@ typedef struct {
     uint64_t t;
     uint8_t what, v;
 } mb_event_t;
-#define MB_EVENTS 4096                      // a power of two
+#define MB_EVENTS 512                       // a power of two (a list makes about 60)
 #define MB_EV_HZ 8000000u
 
 extern const mb_roms_t *mb_rom;

@@ -204,26 +204,33 @@ b2b_fails() {
 # Each run fails on any rule the models see (test/host/host.c). After a
 # run's folder, add what your plugin's log must show, as grep -E patterns:
 # its note ('note "Saved"'), PSG bytes ('psg 9F'), MIDI ('midi 90 3C').
+# The game needs MAME's Mario Bros. set (mariof, mario.zip), which isn't
+# in the repository: MARIO_ZIP=path/to/mario.zip test/run.sh mario. Without
+# it, only the message for a card without the ROMs is tested.
+mario_opts="--src ../lib/arcade/arc*.c --src ../lib/scalen/sc*.c --include ../lib/arcade --include ../lib/scalen --define Z80_COMPACT=1 --define Z80_NO_TRACE"
+mario_card() (      # mario_card NAME [ZIP]: a FAT32 card, with ZIP as /MARIO/mario.zip
+    tree=$out/tree-$1
+    rm -rf "$tree" "$out/card-$1.cdr"
+    mkdir -p "$tree/PLUGINS/ARCADE"
+    if [ -n "$2" ]; then mkdir -p "$tree/MARIO" && cp "$2" "$tree/MARIO/mario.zip"; fi
+    "$kit/tools/mkcard.sh" "$tree" "$out/card-$1.cdr" fat32 mbr >/dev/null
+)
+if wanted mario-noroms; then
+    mario_card noroms
+    # shellcheck disable=SC2086
+    PC_CARD=$out/card-noroms.cdr PC_END=3000 run mario-noroms "$kit/src" $mario_opts \
+        'note "MARIO: 14 of 14 ROMs missing"' 'back to the menu'
+fi
 if wanted mario; then
-    PC_END=3000 PC_SCRIPT="500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy= 2400:joy2=left+fire 2600:joy2= 2700:key2=3 2900:key2=" \
-        run mario "$kit/src" 'back to the menu'
-fi
-if wanted mario-usb; then
-    PC_END=4000 PC_SCRIPT="2000:pad=south+l 2100:lstick=1500,-900 2200:rstick=-2048,2047 2400:pad=east+up 3800:snap=usb" \
-        run mario-usb "$kit/src" 'usb: the port is a host' 'back to the menu'
-fi
-if wanted mario-card; then
-    # The save src/main.c writes as it comes: SAVE_FILE in SAVE_FOLDER, 512 bytes,
-    # SAVE_MAGIC then a run count at byte 8, and its exit function's last
-    # write on the way back. When your plugin saves something else, change
-    # save= and magic=, or check your own file in place of the last line.
-    save='/MARIO/MARIO.SAV' magic=MARIO__1
-    PC_END=1500 run mario-nocard "$kit/src" 'back to the menu'
-    card "MS-DOS FAT32:MBRSPUD:fat32"     # (no /MARIO: the plugin makes it)
-    for n in 1 2; do
-        PC_CARD=$out/card-fat32.cdr PC_END=2500 run "mario-card-$n" "$kit/src" 'back to the menu' "on_exit's function"
-    done
-    card_check fat32 "MS-DOS FAT32" 2 "$save" "$magic"
+    if [ -z "${MARIO_ZIP:-}" ] || [ ! -f "$MARIO_ZIP" ]; then
+        echo "mario"; echo "  (skipped: no MARIO_ZIP, MAME's mario.zip)"
+    else
+        mario_card game "$MARIO_ZIP"
+        # attract, a coin (*), one player (1), then walk and jump; controller 2 and a pad too
+        # shellcheck disable=SC2086
+        PC_CARD=$out/card-game.cdr PC_END=40000 PC_SCRIPT="$(cat "$kit/test/mario/plugin.script")" \
+            run mario "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L"' 'back to the menu'
+    fi
 fi
 # ---- the examples ----
 # (left out with examples/: tools/new-plugin.py --examples keeps them)

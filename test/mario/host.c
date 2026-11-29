@@ -3,7 +3,10 @@
 // records test/mario/mario.desc describes, for tools/mame-compare.
 //
 //   host -roms mario.zip -frames N [-dump F] [-pix F -pixevery N] [-taps F]
-//        [-script F] [-events F] [-png-at N F]
+//        [-script F] [-events F] [-s16 F] [-tms F] [-nvram F] [-nvout F]
+//
+// -tms F: the console's picture (src/mbtms.c) every -pixevery frames, as a
+// .pix of 256 x 192, and a check that its pens are mbvideo.c's.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -13,6 +16,9 @@
 #include "mbroms.h"
 #include "mbvideo.h"
 #include "mbsound.h"
+#include "mbtms.h"
+#include "arcscreen.h"
+#include "scfit.h"
 #include "arclist.h"
 #include "arcrun.h"
 
@@ -27,7 +33,19 @@ static mb_roms_t roms;
 static uint32_t pal[256];
 static uint8_t pens[MBV_W * MBV_H];
 static uint32_t rgb[MBV_W * MBV_H];
-static FILE *dump, *pixf, *taps, *evf;
+static FILE *dump, *pixf, *taps, *evf, *tmsf;
+static arc_screen_t screen;
+static uint8_t tms_px[ARC_W * ARC_H];
+static uint32_t tms_rgb[ARC_W * ARC_H];
+static int tms_first = 1;
+// the check: every output line as the whole picture gives it, and the lines mbtms.c made
+static uint8_t ref_out[ARC_H][MBV_W], got_out[ARC_H][MBV_W], made[ARC_H];
+static scfit_squeeze_t ref_q;
+static int16_t ref_hud[MBV_W];
+static void line_hook(int r, const uint8_t *line) {
+    memcpy(got_out[r], line, MBV_W);
+    made[r] = 1;
+}
 static uint32_t pixevery, nframes;
 static mc_script_t script;
 static int script_at;
@@ -49,6 +67,38 @@ static void vblank(void) {
     mb_video_t v;
     mb_video(&v);
     mbv_draw(&v, roms.gfx1, roms.gfx2, pens);
+    if (tmsf) {
+        // mbtms.c's lines, made only where the picture changed, against the
+        // whole picture (mbvideo.c's) squeezed the same way: a line made must
+        // be the whole picture's, and a line not made must be the same as before
+        memset(made, 0, sizeof made);
+        mbt_draw(&screen, &v, tms_first);
+        tms_first = 0;
+        for (int r = 0; r < ARC_H; r++) {
+            uint8_t want[MBV_W];
+            if (r < MBT_KEEP_TOP) {
+                for (int x = 0; x < MBV_W; x++) want[x] = ref_hud[x] < 0 ? 0 : pens[r * MBV_W + ref_hud[x]];
+            } else {
+                scfit_squeeze_row(&ref_q, pens, MBV_W, MBV_W, r, want);
+            }
+            if (made[r] ? memcmp(got_out[r], want, MBV_W) != 0 : memcmp(ref_out[r], want, MBV_W) != 0) {
+                fprintf(stderr, "host: frame %u: output line %d %s\n", n, r, made[r] ? "made wrong" : "changed but not made");
+                exit(1);
+            }
+            memcpy(ref_out[r], want, MBV_W);
+        }
+        if (getenv("MB_PENS") && n == (uint32_t)atoi(getenv("MB_PENS"))) {
+            static unsigned cnt[256];
+            for (int i = 0; i < MBV_W * MBV_H; i++) cnt[pens[i]]++;
+            for (int i = 0; i < 256; i++)
+                if (cnt[i]) printf("pen %3d  %06x  tms %2d  %u px\n", i, (unsigned)pal[i], mbt_colour[i], cnt[i]);
+        }
+        if (pixevery && n % pixevery == 0) {
+            arc_screen_wanted(&screen, tms_px);
+            for (int i = 0; i < ARC_W * ARC_H; i++) tms_rgb[i] = arc_tms_rgb[tms_px[i]];
+            mc_pix(tmsf, n, ARC_W, ARC_H, tms_rgb);
+        }
+    }
     if (dump) {
         mb_z80_regs_t z;
         mb_mcu_regs_t s;
@@ -80,7 +130,7 @@ static void vblank(void) {
 }
 
 int main(int argc, char **argv) {
-    const char *zip = NULL, *dpath = NULL, *ppath = NULL, *tpath = NULL, *spath = NULL, *epath = NULL, *s16path = NULL;
+    const char *zip = NULL, *dpath = NULL, *ppath = NULL, *tpath = NULL, *spath = NULL, *epath = NULL, *s16path = NULL, *tpath2 = NULL, *nvin = NULL, *nvout = NULL;
     nframes = 600;
     for (int i = 1; i < argc; i += 2) {
         const char *a = argv[i], *v = i + 1 < argc ? argv[i + 1] : NULL;
@@ -94,6 +144,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "-script")) spath = v;
         else if (!strcmp(a, "-events")) epath = v;
         else if (!strcmp(a, "-s16")) s16path = v;
+        else if (!strcmp(a, "-tms")) tpath2 = v;
+        else if (!strcmp(a, "-nvram")) nvin = v;
+        else if (!strcmp(a, "-nvout")) nvout = v;
         else { fprintf(stderr, "host: %s?\n", a); return 2; }
     }
     if (!zip) { fprintf(stderr, "host: -roms mario.zip\n"); return 2; }
@@ -122,9 +175,24 @@ int main(int argc, char **argv) {
     if (ppath) mc_pix_rot(ppath, 0, 0, 0);
     if (tpath && !(taps = fopen(tpath, "w"))) { perror(tpath); return 1; }
     if (epath && !(evf = fopen(epath, "wb"))) { perror(epath); return 1; }
+    if (tpath2) {
+        if (!(tmsf = fopen(tpath2, "wb"))) { perror(tpath2); return 1; }
+        mc_pix_rot(tpath2, 0, 0, 0);
+        arc_screen_init(&screen);
+        mbt_init(pal, &roms);
+        mbt_line_hook = line_hook;
+        scfit_squeeze_init(&ref_q, MBV_H, ARC_H, MBT_KEEP_TOP, 0);
+        static const scfit_span_t groups[] = {{0, 80}, {90, 78}, {178, 78}};
+        scfit_hud_map(ref_hud, MBV_W, groups, 3, 6);
+    }
     mb_vblank_hook = vblank;
     mb_tap_hook = tap;
     mb_power_on(&roms);
+    if (nvin) {                             // MAME's nvram file: 6800-6FFF
+        FILE *f = fopen(nvin, "rb");
+        if (!f || fread(mb_ram + 0x800, 1, 0x800, f) != 0x800) { perror(nvin); return 1; }
+        fclose(f);
+    }
     FILE *s16 = NULL;
     if (s16path && !(s16 = fopen(s16path, "wb"))) { perror(s16path); return 1; }
     // a list at a time, as the cart runs it (lib/arcade's arcrun.h): the
@@ -153,5 +221,11 @@ int main(int argc, char **argv) {
     if (taps) fclose(taps);
     if (evf) fclose(evf);
     if (s16) fclose(s16);
+    if (tmsf) fclose(tmsf);
+    if (nvout) {
+        FILE *f = fopen(nvout, "wb");
+        if (!f || fwrite(mb_ram + 0x800, 1, 0x800, f) != 0x800) { perror(nvout); return 1; }
+        fclose(f);
+    }
     return 0;
 }

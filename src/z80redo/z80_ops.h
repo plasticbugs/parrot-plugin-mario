@@ -2510,25 +2510,13 @@ S_ffff01:;
 S_ffff02:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2; goto suspend;
-			}
-			Z.ref = 3; goto suspend;
-		}
+		if (ic <= 0) { rref = 2; rc = Z80_MREQ; goto suspend_access; }
 S_ffff03:;
 		SP--;
 S_ffff04:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 4; goto suspend;
-			}
-			Z.ref = 5; goto suspend;
-		}
+		if (ic <= 0) { rref = 4; rc = Z80_MREQ; goto suspend_access; }
 S_ffff05:;
 		PC = 0x0066;
 		WZ = PC;
@@ -2560,48 +2548,24 @@ S_ffff07:;
 S_ffff08:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 8; goto suspend;
-			}
-			Z.ref = 9; goto suspend;
-		}
+		if (ic <= 0) { rref = 8; rc = Z80_MREQ; goto suspend_access; }
 S_ffff09:;
 		SP--;
 S_ffff0a:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 10; goto suspend;
-			}
-			Z.ref = 11; goto suspend;
-		}
+		if (ic <= 0) { rref = 10; rc = Z80_MREQ; goto suspend_access; }
 S_ffff0b:;
 			Z.tmp_irq_vector = (Z.tmp_irq_vector & 0xff) | (Z.i << 8);
 S_ffff0c:;
 		TDAT_L = RD(Z.tmp_irq_vector);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 12; goto suspend;
-			}
-			Z.ref = 13; goto suspend;
-		}
+		if (ic <= 0) { rref = 12; rc = Z80_MREQ; goto suspend_access; }
 S_ffff0d:;
 S_ffff0e:;
 		TDAT_H = RD(Z.tmp_irq_vector+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 14; goto suspend;
-			}
-			Z.ref = 15; goto suspend;
-		}
+		if (ic <= 0) { rref = 14; rc = Z80_MREQ; goto suspend_access; }
 S_ffff0f:;
 			PC = TDAT;
 		} else if (Z.im == 1) {
@@ -2614,25 +2578,13 @@ S_ffff10:;
 S_ffff11:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 17; goto suspend;
-			}
-			Z.ref = 18; goto suspend;
-		}
+		if (ic <= 0) { rref = 17; rc = Z80_MREQ; goto suspend_access; }
 S_ffff12:;
 		SP--;
 S_ffff13:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 19; goto suspend;
-			}
-			Z.ref = 20; goto suspend;
-		}
+		if (ic <= 0) { rref = 19; rc = Z80_MREQ; goto suspend_access; }
 S_ffff14:;
 			PC = 0x0038;
 		} else {
@@ -2650,25 +2602,13 @@ S_ffff15:;
 S_ffff16:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 22; goto suspend;
-			}
-			Z.ref = 23; goto suspend;
-		}
+		if (ic <= 0) { rref = 22; rc = Z80_MREQ; goto suspend_access; }
 S_ffff17:;
 		SP--;
 S_ffff18:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 24; goto suspend;
-			}
-			Z.ref = 25; goto suspend;
-		}
+		if (ic <= 0) { rref = 24; rc = Z80_MREQ; goto suspend_access; }
 S_ffff19:;
 					PC = Z.tmp_irq_vector & 0xffff;
 				} else if ((Z.tmp_irq_vector & 0xff0000) == 0xc30000) {
@@ -2686,25 +2626,13 @@ S_ffff1b:;
 S_ffff1c:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 28; goto suspend;
-			}
-			Z.ref = 29; goto suspend;
-		}
+		if (ic <= 0) { rref = 28; rc = Z80_MREQ; goto suspend_access; }
 S_ffff1d:;
 		SP--;
 S_ffff1e:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 30; goto suspend;
-			}
-			Z.ref = 31; goto suspend;
-		}
+		if (ic <= 0) { rref = 30; rc = Z80_MREQ; goto suspend_access; }
 S_ffff1f:;
 					PC = Z.tmp_irq_vector & 0x0038;
 				} else if (Z.tmp_irq_vector == 0xfb) {
@@ -2729,13 +2657,7 @@ S_ffff20:;
 S_ffff21:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 33; goto suspend;
-			}
-			Z.ref = 34; goto suspend;
-		}
+		if (ic <= 0) { rref = 33; rc = Z80_M1-2; goto suspend_access; }
 S_ffff22:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -2757,13 +2679,7 @@ S_ffff24:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
 F_fetch:;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 36; goto suspend;
-			}
-			Z.ref = 37; goto suspend;
-		}
+		if (ic <= 0) { rref = 36; rc = Z80_M1-2; goto suspend_access; }
 S_ffff25:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -2788,25 +2704,13 @@ T_00:
 S_000101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 39; goto suspend;
-			}
-			Z.ref = 40; goto suspend;
-		}
+		if (ic <= 0) { rref = 39; rc = Z80_MREQ; goto suspend_access; }
 S_000102:;
 		PC++;
 S_000103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 41; goto suspend;
-			}
-			Z.ref = 42; goto suspend;
-		}
+		if (ic <= 0) { rref = 41; rc = Z80_MREQ; goto suspend_access; }
 S_000104:;
 		PC++;
 		BC = TDAT;
@@ -2816,13 +2720,7 @@ S_000104:;
 S_000201:;
 		WR(BC, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 43; goto suspend;
-			}
-			Z.ref = 44; goto suspend;
-		}
+		if (ic <= 0) { rref = 43; rc = Z80_MREQ; goto suspend_access; }
 S_000202:;
 		WZ_L = (BC + 1) & 0xFF;
 		WZ_H = A;
@@ -2850,13 +2748,7 @@ S_000302:;
 S_000601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 47; goto suspend;
-			}
-			Z.ref = 48; goto suspend;
-		}
+		if (ic <= 0) { rref = 47; rc = Z80_MREQ; goto suspend_access; }
 S_000602:;
 		PC++;
 		B = TDAT8;
@@ -2923,13 +2815,7 @@ S_000907:;
 S_000a01:;
 		TDAT8 = RD(BC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 56; goto suspend;
-			}
-			Z.ref = 57; goto suspend;
-		}
+		if (ic <= 0) { rref = 56; rc = Z80_MREQ; goto suspend_access; }
 S_000a02:;
 		A = TDAT8;
 		WZ = BC+1;
@@ -2957,13 +2843,7 @@ S_000b02:;
 S_000e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 60; goto suspend;
-			}
-			Z.ref = 61; goto suspend;
-		}
+		if (ic <= 0) { rref = 60; rc = Z80_MREQ; goto suspend_access; }
 S_000e02:;
 		PC++;
 		C = TDAT8;
@@ -2981,13 +2861,7 @@ S_001001:;
 S_001002:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 63; goto suspend;
-			}
-			Z.ref = 64; goto suspend;
-		}
+		if (ic <= 0) { rref = 63; rc = Z80_MREQ; goto suspend_access; }
 S_001003:;
 		PC++;
 		if (nomreq_en)
@@ -3021,13 +2895,7 @@ S_001008:;
 S_001009:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 70; goto suspend;
-			}
-			Z.ref = 71; goto suspend;
-		}
+		if (ic <= 0) { rref = 70; rc = Z80_MREQ; goto suspend_access; }
 S_00100a:;
 		PC++;
 		}
@@ -3036,25 +2904,13 @@ S_00100a:;
 S_001101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 72; goto suspend;
-			}
-			Z.ref = 73; goto suspend;
-		}
+		if (ic <= 0) { rref = 72; rc = Z80_MREQ; goto suspend_access; }
 S_001102:;
 		PC++;
 S_001103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 74; goto suspend;
-			}
-			Z.ref = 75; goto suspend;
-		}
+		if (ic <= 0) { rref = 74; rc = Z80_MREQ; goto suspend_access; }
 S_001104:;
 		PC++;
 		DE = TDAT;
@@ -3064,13 +2920,7 @@ S_001104:;
 S_001201:;
 		WR(DE, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 76; goto suspend;
-			}
-			Z.ref = 77; goto suspend;
-		}
+		if (ic <= 0) { rref = 76; rc = Z80_MREQ; goto suspend_access; }
 S_001202:;
 		WZ_L = (DE + 1) & 0xFF;
 		WZ_H = A;
@@ -3098,13 +2948,7 @@ S_001302:;
 S_001601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 80; goto suspend;
-			}
-			Z.ref = 81; goto suspend;
-		}
+		if (ic <= 0) { rref = 80; rc = Z80_MREQ; goto suspend_access; }
 S_001602:;
 		PC++;
 		D = TDAT8;
@@ -3116,13 +2960,7 @@ S_001602:;
 S_001801:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 82; goto suspend;
-			}
-			Z.ref = 83; goto suspend;
-		}
+		if (ic <= 0) { rref = 82; rc = Z80_MREQ; goto suspend_access; }
 S_001802:;
 		PC++;
 		if (nomreq_en)
@@ -3207,13 +3045,7 @@ S_001907:;
 S_001a01:;
 		TDAT8 = RD(DE);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 96; goto suspend;
-			}
-			Z.ref = 97; goto suspend;
-		}
+		if (ic <= 0) { rref = 96; rc = Z80_MREQ; goto suspend_access; }
 S_001a02:;
 		A = TDAT8;
 		WZ = DE + 1;
@@ -3241,13 +3073,7 @@ S_001b02:;
 S_001e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 100; goto suspend;
-			}
-			Z.ref = 101; goto suspend;
-		}
+		if (ic <= 0) { rref = 100; rc = Z80_MREQ; goto suspend_access; }
 S_001e02:;
 		PC++;
 		E = TDAT8;
@@ -3260,13 +3086,7 @@ S_001e02:;
 S_002001:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 102; goto suspend;
-			}
-			Z.ref = 103; goto suspend;
-		}
+		if (ic <= 0) { rref = 102; rc = Z80_MREQ; goto suspend_access; }
 S_002002:;
 		PC++;
 		if (nomreq_en)
@@ -3300,13 +3120,7 @@ S_002007:;
 S_002008:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 109; goto suspend;
-			}
-			Z.ref = 110; goto suspend;
-		}
+		if (ic <= 0) { rref = 109; rc = Z80_MREQ; goto suspend_access; }
 S_002009:;
 		PC++;
 		}
@@ -3315,25 +3129,13 @@ S_002009:;
 S_002101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 111; goto suspend;
-			}
-			Z.ref = 112; goto suspend;
-		}
+		if (ic <= 0) { rref = 111; rc = Z80_MREQ; goto suspend_access; }
 S_002102:;
 		PC++;
 S_002103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 113; goto suspend;
-			}
-			Z.ref = 114; goto suspend;
-		}
+		if (ic <= 0) { rref = 113; rc = Z80_MREQ; goto suspend_access; }
 S_002104:;
 		PC++;
 		HL = TDAT;
@@ -3342,25 +3144,13 @@ S_002104:;
 S_002201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 115; goto suspend;
-			}
-			Z.ref = 116; goto suspend;
-		}
+		if (ic <= 0) { rref = 115; rc = Z80_MREQ; goto suspend_access; }
 S_002202:;
 		PC++;
 S_002203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 117; goto suspend;
-			}
-			Z.ref = 118; goto suspend;
-		}
+		if (ic <= 0) { rref = 117; rc = Z80_MREQ; goto suspend_access; }
 S_002204:;
 		PC++;
 		Z.ea = TDAT;
@@ -3368,24 +3158,12 @@ S_002204:;
 S_002205:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 119; goto suspend;
-			}
-			Z.ref = 120; goto suspend;
-		}
+		if (ic <= 0) { rref = 119; rc = Z80_MREQ; goto suspend_access; }
 S_002206:;
 S_002207:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 121; goto suspend;
-			}
-			Z.ref = 122; goto suspend;
-		}
+		if (ic <= 0) { rref = 121; rc = Z80_MREQ; goto suspend_access; }
 S_002208:;
 		WZ = Z.ea + 1;
 		continue;
@@ -3412,13 +3190,7 @@ S_002302:;
 S_002601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 125; goto suspend;
-			}
-			Z.ref = 126; goto suspend;
-		}
+		if (ic <= 0) { rref = 125; rc = Z80_MREQ; goto suspend_access; }
 S_002602:;
 		PC++;
 		H = TDAT8;
@@ -3431,13 +3203,7 @@ S_002602:;
 S_002801:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 127; goto suspend;
-			}
-			Z.ref = 128; goto suspend;
-		}
+		if (ic <= 0) { rref = 127; rc = Z80_MREQ; goto suspend_access; }
 S_002802:;
 		PC++;
 		if (nomreq_en)
@@ -3471,13 +3237,7 @@ S_002807:;
 S_002808:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 134; goto suspend;
-			}
-			Z.ref = 135; goto suspend;
-		}
+		if (ic <= 0) { rref = 134; rc = Z80_MREQ; goto suspend_access; }
 S_002809:;
 		PC++;
 		}
@@ -3536,49 +3296,25 @@ S_002907:;
 S_002a01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 143; goto suspend;
-			}
-			Z.ref = 144; goto suspend;
-		}
+		if (ic <= 0) { rref = 143; rc = Z80_MREQ; goto suspend_access; }
 S_002a02:;
 		PC++;
 S_002a03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 145; goto suspend;
-			}
-			Z.ref = 146; goto suspend;
-		}
+		if (ic <= 0) { rref = 145; rc = Z80_MREQ; goto suspend_access; }
 S_002a04:;
 		PC++;
 		Z.ea = TDAT;
 S_002a05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 147; goto suspend;
-			}
-			Z.ref = 148; goto suspend;
-		}
+		if (ic <= 0) { rref = 147; rc = Z80_MREQ; goto suspend_access; }
 S_002a06:;
 S_002a07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 149; goto suspend;
-			}
-			Z.ref = 150; goto suspend;
-		}
+		if (ic <= 0) { rref = 149; rc = Z80_MREQ; goto suspend_access; }
 S_002a08:;
 		HL = TDAT;
 		WZ = Z.ea + 1;
@@ -3606,13 +3342,7 @@ S_002b02:;
 S_002e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 153; goto suspend;
-			}
-			Z.ref = 154; goto suspend;
-		}
+		if (ic <= 0) { rref = 153; rc = Z80_MREQ; goto suspend_access; }
 S_002e02:;
 		PC++;
 		L = TDAT8;
@@ -3631,13 +3361,7 @@ S_002e02:;
 S_003001:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 155; goto suspend;
-			}
-			Z.ref = 156; goto suspend;
-		}
+		if (ic <= 0) { rref = 155; rc = Z80_MREQ; goto suspend_access; }
 S_003002:;
 		PC++;
 		if (nomreq_en)
@@ -3671,13 +3395,7 @@ S_003007:;
 S_003008:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 162; goto suspend;
-			}
-			Z.ref = 163; goto suspend;
-		}
+		if (ic <= 0) { rref = 162; rc = Z80_MREQ; goto suspend_access; }
 S_003009:;
 		PC++;
 		}
@@ -3686,25 +3404,13 @@ S_003009:;
 S_003101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 164; goto suspend;
-			}
-			Z.ref = 165; goto suspend;
-		}
+		if (ic <= 0) { rref = 164; rc = Z80_MREQ; goto suspend_access; }
 S_003102:;
 		PC++;
 S_003103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 166; goto suspend;
-			}
-			Z.ref = 167; goto suspend;
-		}
+		if (ic <= 0) { rref = 166; rc = Z80_MREQ; goto suspend_access; }
 S_003104:;
 		PC++;
 		SP = TDAT;
@@ -3713,25 +3419,13 @@ S_003104:;
 S_003201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 168; goto suspend;
-			}
-			Z.ref = 169; goto suspend;
-		}
+		if (ic <= 0) { rref = 168; rc = Z80_MREQ; goto suspend_access; }
 S_003202:;
 		PC++;
 S_003203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 170; goto suspend;
-			}
-			Z.ref = 171; goto suspend;
-		}
+		if (ic <= 0) { rref = 170; rc = Z80_MREQ; goto suspend_access; }
 S_003204:;
 		PC++;
 		Z.ea = TDAT;
@@ -3739,13 +3433,7 @@ S_003204:;
 S_003205:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 172; goto suspend;
-			}
-			Z.ref = 173; goto suspend;
-		}
+		if (ic <= 0) { rref = 172; rc = Z80_MREQ; goto suspend_access; }
 S_003206:;
 		WZ_L = (Z.ea + 1) & 0xFF;
 		WZ_H = A;
@@ -3767,13 +3455,7 @@ S_003302:;
 S_003401:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 176; goto suspend;
-			}
-			Z.ref = 177; goto suspend;
-		}
+		if (ic <= 0) { rref = 176; rc = Z80_MREQ; goto suspend_access; }
 S_003402:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -3784,25 +3466,13 @@ S_003403:;
 S_003404:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 179; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 179; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x35:
 S_003501:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 180; goto suspend;
-			}
-			Z.ref = 181; goto suspend;
-		}
+		if (ic <= 0) { rref = 180; rc = Z80_MREQ; goto suspend_access; }
 S_003502:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -3813,37 +3483,19 @@ S_003503:;
 S_003504:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 183; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 183; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x36:
 S_003601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 184; goto suspend;
-			}
-			Z.ref = 185; goto suspend;
-		}
+		if (ic <= 0) { rref = 184; rc = Z80_MREQ; goto suspend_access; }
 S_003602:;
 		PC++;
 S_003603:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 186; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 186; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x37: O_0037:
 	{
@@ -3859,13 +3511,7 @@ S_003603:;
 S_003801:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 187; goto suspend;
-			}
-			Z.ref = 188; goto suspend;
-		}
+		if (ic <= 0) { rref = 187; rc = Z80_MREQ; goto suspend_access; }
 S_003802:;
 		PC++;
 		if (nomreq_en)
@@ -3899,13 +3545,7 @@ S_003807:;
 S_003808:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 194; goto suspend;
-			}
-			Z.ref = 195; goto suspend;
-		}
+		if (ic <= 0) { rref = 194; rc = Z80_MREQ; goto suspend_access; }
 S_003809:;
 		PC++;
 		}
@@ -3964,38 +3604,20 @@ S_003907:;
 S_003a01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 203; goto suspend;
-			}
-			Z.ref = 204; goto suspend;
-		}
+		if (ic <= 0) { rref = 203; rc = Z80_MREQ; goto suspend_access; }
 S_003a02:;
 		PC++;
 S_003a03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 205; goto suspend;
-			}
-			Z.ref = 206; goto suspend;
-		}
+		if (ic <= 0) { rref = 205; rc = Z80_MREQ; goto suspend_access; }
 S_003a04:;
 		PC++;
 		Z.ea = TDAT;
 S_003a05:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 207; goto suspend;
-			}
-			Z.ref = 208; goto suspend;
-		}
+		if (ic <= 0) { rref = 207; rc = Z80_MREQ; goto suspend_access; }
 S_003a06:;
 		A = TDAT8;
 		WZ = Z.ea + 1;
@@ -4023,13 +3645,7 @@ S_003b02:;
 S_003e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 211; goto suspend;
-			}
-			Z.ref = 212; goto suspend;
-		}
+		if (ic <= 0) { rref = 211; rc = Z80_MREQ; goto suspend_access; }
 S_003e02:;
 		PC++;
 		A = TDAT8;
@@ -4065,13 +3681,7 @@ S_003e02:;
 S_004601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 213; goto suspend;
-			}
-			Z.ref = 214; goto suspend;
-		}
+		if (ic <= 0) { rref = 213; rc = Z80_MREQ; goto suspend_access; }
 S_004602:;
 		B = TDAT8;
 		continue;
@@ -4099,13 +3709,7 @@ S_004602:;
 S_004e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 215; goto suspend;
-			}
-			Z.ref = 216; goto suspend;
-		}
+		if (ic <= 0) { rref = 215; rc = Z80_MREQ; goto suspend_access; }
 S_004e02:;
 		C = TDAT8;
 		continue;
@@ -4133,13 +3737,7 @@ S_004e02:;
 S_005601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 217; goto suspend;
-			}
-			Z.ref = 218; goto suspend;
-		}
+		if (ic <= 0) { rref = 217; rc = Z80_MREQ; goto suspend_access; }
 S_005602:;
 		D = TDAT8;
 		continue;
@@ -4167,13 +3765,7 @@ S_005602:;
 S_005e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 219; goto suspend;
-			}
-			Z.ref = 220; goto suspend;
-		}
+		if (ic <= 0) { rref = 219; rc = Z80_MREQ; goto suspend_access; }
 S_005e02:;
 		E = TDAT8;
 		continue;
@@ -4201,13 +3793,7 @@ S_005e02:;
 S_006601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 221; goto suspend;
-			}
-			Z.ref = 222; goto suspend;
-		}
+		if (ic <= 0) { rref = 221; rc = Z80_MREQ; goto suspend_access; }
 S_006602:;
 		H = TDAT8;
 		continue;
@@ -4235,13 +3821,7 @@ S_006602:;
 S_006e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 223; goto suspend;
-			}
-			Z.ref = 224; goto suspend;
-		}
+		if (ic <= 0) { rref = 223; rc = Z80_MREQ; goto suspend_access; }
 S_006e02:;
 		L = TDAT8;
 		continue;
@@ -4253,78 +3833,42 @@ S_006e02:;
 S_007001:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 225; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 225; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x71:
 		TDAT = C;
 S_007101:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 226; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 226; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x72:
 		TDAT = D;
 S_007201:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 227; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 227; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x73:
 		TDAT = E;
 S_007301:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 228; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 228; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x74:
 		TDAT = H;
 S_007401:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 229; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 229; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x75:
 		TDAT = L;
 S_007501:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 230; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 230; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x76: O_0076:
 		z80i_halt();
@@ -4334,13 +3878,7 @@ S_007501:;
 S_007701:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 231; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 231; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x78: O_0078:
 		A = B;
@@ -4364,13 +3902,7 @@ S_007701:;
 S_007e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 232; goto suspend;
-			}
-			Z.ref = 233; goto suspend;
-		}
+		if (ic <= 0) { rref = 232; rc = Z80_MREQ; goto suspend_access; }
 S_007e02:;
 		A = TDAT8;
 		continue;
@@ -4398,13 +3930,7 @@ S_007e02:;
 S_008601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 234; goto suspend;
-			}
-			Z.ref = 235; goto suspend;
-		}
+		if (ic <= 0) { rref = 234; rc = Z80_MREQ; goto suspend_access; }
 S_008602:;
 		z80i_add_a(TDAT8);
 		continue;
@@ -4433,13 +3959,7 @@ S_008602:;
 S_008e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 236; goto suspend;
-			}
-			Z.ref = 237; goto suspend;
-		}
+		if (ic <= 0) { rref = 236; rc = Z80_MREQ; goto suspend_access; }
 S_008e02:;
 		z80i_adc_a(TDAT8);
 		continue;
@@ -4468,13 +3988,7 @@ S_008e02:;
 S_009601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 238; goto suspend;
-			}
-			Z.ref = 239; goto suspend;
-		}
+		if (ic <= 0) { rref = 238; rc = Z80_MREQ; goto suspend_access; }
 S_009602:;
 		z80i_sub_a(TDAT8);
 		continue;
@@ -4503,13 +4017,7 @@ S_009602:;
 S_009e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 240; goto suspend;
-			}
-			Z.ref = 241; goto suspend;
-		}
+		if (ic <= 0) { rref = 240; rc = Z80_MREQ; goto suspend_access; }
 S_009e02:;
 		z80i_sbc_a(TDAT8);
 		continue;
@@ -4538,13 +4046,7 @@ S_009e02:;
 S_00a601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 242; goto suspend;
-			}
-			Z.ref = 243; goto suspend;
-		}
+		if (ic <= 0) { rref = 242; rc = Z80_MREQ; goto suspend_access; }
 S_00a602:;
 		z80i_and_a(TDAT8);
 		continue;
@@ -4573,13 +4075,7 @@ S_00a602:;
 S_00ae01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 244; goto suspend;
-			}
-			Z.ref = 245; goto suspend;
-		}
+		if (ic <= 0) { rref = 244; rc = Z80_MREQ; goto suspend_access; }
 S_00ae02:;
 		z80i_xor_a(TDAT8);
 		continue;
@@ -4608,13 +4104,7 @@ S_00ae02:;
 S_00b601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 246; goto suspend;
-			}
-			Z.ref = 247; goto suspend;
-		}
+		if (ic <= 0) { rref = 246; rc = Z80_MREQ; goto suspend_access; }
 S_00b602:;
 		z80i_or_a(TDAT8);
 		continue;
@@ -4643,13 +4133,7 @@ S_00b602:;
 S_00be01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 248; goto suspend;
-			}
-			Z.ref = 249; goto suspend;
-		}
+		if (ic <= 0) { rref = 248; rc = Z80_MREQ; goto suspend_access; }
 S_00be02:;
 		z80i_cp(TDAT8);
 		continue;
@@ -4666,25 +4150,13 @@ S_00c001:;
 S_00c002:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 251; goto suspend;
-			}
-			Z.ref = 252; goto suspend;
-		}
+		if (ic <= 0) { rref = 251; rc = Z80_MREQ; goto suspend_access; }
 S_00c003:;
 		SP++;
 S_00c004:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 253; goto suspend;
-			}
-			Z.ref = 254; goto suspend;
-		}
+		if (ic <= 0) { rref = 253; rc = Z80_MREQ; goto suspend_access; }
 S_00c005:;
 		SP++;
 			PC = TDAT;
@@ -4695,25 +4167,13 @@ S_00c005:;
 S_00c101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 255; goto suspend;
-			}
-			Z.ref = 256; goto suspend;
-		}
+		if (ic <= 0) { rref = 255; rc = Z80_MREQ; goto suspend_access; }
 S_00c102:;
 		SP++;
 S_00c103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 257; goto suspend;
-			}
-			Z.ref = 258; goto suspend;
-		}
+		if (ic <= 0) { rref = 257; rc = Z80_MREQ; goto suspend_access; }
 S_00c104:;
 		SP++;
 		BC = TDAT;
@@ -4723,25 +4183,13 @@ S_00c104:;
 S_00c201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 259; goto suspend;
-			}
-			Z.ref = 260; goto suspend;
-		}
+		if (ic <= 0) { rref = 259; rc = Z80_MREQ; goto suspend_access; }
 S_00c202:;
 		PC++;
 S_00c203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 261; goto suspend;
-			}
-			Z.ref = 262; goto suspend;
-		}
+		if (ic <= 0) { rref = 261; rc = Z80_MREQ; goto suspend_access; }
 S_00c204:;
 		PC++;
 		PC = TDAT;
@@ -4751,25 +4199,13 @@ S_00c204:;
 S_00c205:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 263; goto suspend;
-			}
-			Z.ref = 264; goto suspend;
-		}
+		if (ic <= 0) { rref = 263; rc = Z80_MREQ; goto suspend_access; }
 S_00c206:;
 		PC++;
 S_00c207:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 265; goto suspend;
-			}
-			Z.ref = 266; goto suspend;
-		}
+		if (ic <= 0) { rref = 265; rc = Z80_MREQ; goto suspend_access; }
 S_00c208:;
 		PC++;
 		WZ = TDAT;
@@ -4779,25 +4215,13 @@ S_00c208:;
 S_00c301:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 267; goto suspend;
-			}
-			Z.ref = 268; goto suspend;
-		}
+		if (ic <= 0) { rref = 267; rc = Z80_MREQ; goto suspend_access; }
 S_00c302:;
 		PC++;
 S_00c303:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 269; goto suspend;
-			}
-			Z.ref = 270; goto suspend;
-		}
+		if (ic <= 0) { rref = 269; rc = Z80_MREQ; goto suspend_access; }
 S_00c304:;
 		PC++;
 		PC = TDAT;
@@ -4808,25 +4232,13 @@ S_00c304:;
 S_00c401:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 271; goto suspend;
-			}
-			Z.ref = 272; goto suspend;
-		}
+		if (ic <= 0) { rref = 271; rc = Z80_MREQ; goto suspend_access; }
 S_00c402:;
 		PC++;
 S_00c403:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 273; goto suspend;
-			}
-			Z.ref = 274; goto suspend;
-		}
+		if (ic <= 0) { rref = 273; rc = Z80_MREQ; goto suspend_access; }
 S_00c404:;
 		PC++;
 		Z.ea = TDAT;
@@ -4840,50 +4252,26 @@ S_00c405:;
 S_00c406:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 276; goto suspend;
-			}
-			Z.ref = 277; goto suspend;
-		}
+		if (ic <= 0) { rref = 276; rc = Z80_MREQ; goto suspend_access; }
 S_00c407:;
 		SP--;
 S_00c408:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 278; goto suspend;
-			}
-			Z.ref = 279; goto suspend;
-		}
+		if (ic <= 0) { rref = 278; rc = Z80_MREQ; goto suspend_access; }
 S_00c409:;
 		PC = Z.ea;
 		} else {
 S_00c40a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 280; goto suspend;
-			}
-			Z.ref = 281; goto suspend;
-		}
+		if (ic <= 0) { rref = 280; rc = Z80_MREQ; goto suspend_access; }
 S_00c40b:;
 		PC++;
 S_00c40c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 282; goto suspend;
-			}
-			Z.ref = 283; goto suspend;
-		}
+		if (ic <= 0) { rref = 282; rc = Z80_MREQ; goto suspend_access; }
 S_00c40d:;
 		PC++;
 		WZ = TDAT;
@@ -4899,37 +4287,19 @@ S_00c501:;
 S_00c502:;
 		WR(SP, BC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 285; goto suspend;
-			}
-			Z.ref = 286; goto suspend;
-		}
+		if (ic <= 0) { rref = 285; rc = Z80_MREQ; goto suspend_access; }
 S_00c503:;
 		SP--;
 S_00c504:;
 		WR(SP, BC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 287; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 287; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc6: O_00c6:
 S_00c601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 288; goto suspend;
-			}
-			Z.ref = 289; goto suspend;
-		}
+		if (ic <= 0) { rref = 288; rc = Z80_MREQ; goto suspend_access; }
 S_00c602:;
 		PC++;
 		z80i_add_a(TDAT8);
@@ -4944,25 +4314,13 @@ S_00c701:;
 S_00c702:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 291; goto suspend;
-			}
-			Z.ref = 292; goto suspend;
-		}
+		if (ic <= 0) { rref = 291; rc = Z80_MREQ; goto suspend_access; }
 S_00c703:;
 		SP--;
 S_00c704:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 293; goto suspend;
-			}
-			Z.ref = 294; goto suspend;
-		}
+		if (ic <= 0) { rref = 293; rc = Z80_MREQ; goto suspend_access; }
 S_00c705:;
 		PC = 0x00;
 		WZ = PC;
@@ -4977,25 +4335,13 @@ S_00c801:;
 S_00c802:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 296; goto suspend;
-			}
-			Z.ref = 297; goto suspend;
-		}
+		if (ic <= 0) { rref = 296; rc = Z80_MREQ; goto suspend_access; }
 S_00c803:;
 		SP++;
 S_00c804:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 298; goto suspend;
-			}
-			Z.ref = 299; goto suspend;
-		}
+		if (ic <= 0) { rref = 298; rc = Z80_MREQ; goto suspend_access; }
 S_00c805:;
 		SP++;
 			PC = TDAT;
@@ -5006,25 +4352,13 @@ S_00c805:;
 S_00c901:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 300; goto suspend;
-			}
-			Z.ref = 301; goto suspend;
-		}
+		if (ic <= 0) { rref = 300; rc = Z80_MREQ; goto suspend_access; }
 S_00c902:;
 		SP++;
 S_00c903:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 302; goto suspend;
-			}
-			Z.ref = 303; goto suspend;
-		}
+		if (ic <= 0) { rref = 302; rc = Z80_MREQ; goto suspend_access; }
 S_00c904:;
 		SP++;
 		PC = TDAT;
@@ -5035,25 +4369,13 @@ S_00c904:;
 S_00ca01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 304; goto suspend;
-			}
-			Z.ref = 305; goto suspend;
-		}
+		if (ic <= 0) { rref = 304; rc = Z80_MREQ; goto suspend_access; }
 S_00ca02:;
 		PC++;
 S_00ca03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 306; goto suspend;
-			}
-			Z.ref = 307; goto suspend;
-		}
+		if (ic <= 0) { rref = 306; rc = Z80_MREQ; goto suspend_access; }
 S_00ca04:;
 		PC++;
 		PC = TDAT;
@@ -5063,25 +4385,13 @@ S_00ca04:;
 S_00ca05:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 308; goto suspend;
-			}
-			Z.ref = 309; goto suspend;
-		}
+		if (ic <= 0) { rref = 308; rc = Z80_MREQ; goto suspend_access; }
 S_00ca06:;
 		PC++;
 S_00ca07:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 310; goto suspend;
-			}
-			Z.ref = 311; goto suspend;
-		}
+		if (ic <= 0) { rref = 310; rc = Z80_MREQ; goto suspend_access; }
 S_00ca08:;
 		PC++;
 		WZ = TDAT;
@@ -5091,13 +4401,7 @@ S_00ca08:;
 S_00cb01:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 312; goto suspend;
-			}
-			Z.ref = 313; goto suspend;
-		}
+		if (ic <= 0) { rref = 312; rc = Z80_M1-2; goto suspend_access; }
 S_00cb02:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -5116,25 +4420,13 @@ S_00cb03:;
 S_00cc01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 315; goto suspend;
-			}
-			Z.ref = 316; goto suspend;
-		}
+		if (ic <= 0) { rref = 315; rc = Z80_MREQ; goto suspend_access; }
 S_00cc02:;
 		PC++;
 S_00cc03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 317; goto suspend;
-			}
-			Z.ref = 318; goto suspend;
-		}
+		if (ic <= 0) { rref = 317; rc = Z80_MREQ; goto suspend_access; }
 S_00cc04:;
 		PC++;
 		Z.ea = TDAT;
@@ -5148,50 +4440,26 @@ S_00cc05:;
 S_00cc06:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 320; goto suspend;
-			}
-			Z.ref = 321; goto suspend;
-		}
+		if (ic <= 0) { rref = 320; rc = Z80_MREQ; goto suspend_access; }
 S_00cc07:;
 		SP--;
 S_00cc08:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 322; goto suspend;
-			}
-			Z.ref = 323; goto suspend;
-		}
+		if (ic <= 0) { rref = 322; rc = Z80_MREQ; goto suspend_access; }
 S_00cc09:;
 		PC = Z.ea;
 		} else {
 S_00cc0a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 324; goto suspend;
-			}
-			Z.ref = 325; goto suspend;
-		}
+		if (ic <= 0) { rref = 324; rc = Z80_MREQ; goto suspend_access; }
 S_00cc0b:;
 		PC++;
 S_00cc0c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 326; goto suspend;
-			}
-			Z.ref = 327; goto suspend;
-		}
+		if (ic <= 0) { rref = 326; rc = Z80_MREQ; goto suspend_access; }
 S_00cc0d:;
 		PC++;
 		WZ = TDAT;
@@ -5201,25 +4469,13 @@ S_00cc0d:;
 S_00cd01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 328; goto suspend;
-			}
-			Z.ref = 329; goto suspend;
-		}
+		if (ic <= 0) { rref = 328; rc = Z80_MREQ; goto suspend_access; }
 S_00cd02:;
 		PC++;
 S_00cd03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 330; goto suspend;
-			}
-			Z.ref = 331; goto suspend;
-		}
+		if (ic <= 0) { rref = 330; rc = Z80_MREQ; goto suspend_access; }
 S_00cd04:;
 		PC++;
 		Z.ea = TDAT;
@@ -5233,25 +4489,13 @@ S_00cd05:;
 S_00cd06:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 333; goto suspend;
-			}
-			Z.ref = 334; goto suspend;
-		}
+		if (ic <= 0) { rref = 333; rc = Z80_MREQ; goto suspend_access; }
 S_00cd07:;
 		SP--;
 S_00cd08:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 335; goto suspend;
-			}
-			Z.ref = 336; goto suspend;
-		}
+		if (ic <= 0) { rref = 335; rc = Z80_MREQ; goto suspend_access; }
 S_00cd09:;
 		PC = Z.ea;
 		continue;
@@ -5259,13 +4503,7 @@ S_00cd09:;
 S_00ce01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 337; goto suspend;
-			}
-			Z.ref = 338; goto suspend;
-		}
+		if (ic <= 0) { rref = 337; rc = Z80_MREQ; goto suspend_access; }
 S_00ce02:;
 		PC++;
 		z80i_adc_a(TDAT8);
@@ -5280,25 +4518,13 @@ S_00cf01:;
 S_00cf02:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 340; goto suspend;
-			}
-			Z.ref = 341; goto suspend;
-		}
+		if (ic <= 0) { rref = 340; rc = Z80_MREQ; goto suspend_access; }
 S_00cf03:;
 		SP--;
 S_00cf04:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 342; goto suspend;
-			}
-			Z.ref = 343; goto suspend;
-		}
+		if (ic <= 0) { rref = 342; rc = Z80_MREQ; goto suspend_access; }
 S_00cf05:;
 		PC = 0x08;
 		WZ = PC;
@@ -5313,25 +4539,13 @@ S_00d001:;
 S_00d002:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 345; goto suspend;
-			}
-			Z.ref = 346; goto suspend;
-		}
+		if (ic <= 0) { rref = 345; rc = Z80_MREQ; goto suspend_access; }
 S_00d003:;
 		SP++;
 S_00d004:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 347; goto suspend;
-			}
-			Z.ref = 348; goto suspend;
-		}
+		if (ic <= 0) { rref = 347; rc = Z80_MREQ; goto suspend_access; }
 S_00d005:;
 		SP++;
 			PC = TDAT;
@@ -5342,25 +4556,13 @@ S_00d005:;
 S_00d101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 349; goto suspend;
-			}
-			Z.ref = 350; goto suspend;
-		}
+		if (ic <= 0) { rref = 349; rc = Z80_MREQ; goto suspend_access; }
 S_00d102:;
 		SP++;
 S_00d103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 351; goto suspend;
-			}
-			Z.ref = 352; goto suspend;
-		}
+		if (ic <= 0) { rref = 351; rc = Z80_MREQ; goto suspend_access; }
 S_00d104:;
 		SP++;
 		DE = TDAT;
@@ -5370,25 +4572,13 @@ S_00d104:;
 S_00d201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 353; goto suspend;
-			}
-			Z.ref = 354; goto suspend;
-		}
+		if (ic <= 0) { rref = 353; rc = Z80_MREQ; goto suspend_access; }
 S_00d202:;
 		PC++;
 S_00d203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 355; goto suspend;
-			}
-			Z.ref = 356; goto suspend;
-		}
+		if (ic <= 0) { rref = 355; rc = Z80_MREQ; goto suspend_access; }
 S_00d204:;
 		PC++;
 		PC = TDAT;
@@ -5398,25 +4588,13 @@ S_00d204:;
 S_00d205:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 357; goto suspend;
-			}
-			Z.ref = 358; goto suspend;
-		}
+		if (ic <= 0) { rref = 357; rc = Z80_MREQ; goto suspend_access; }
 S_00d206:;
 		PC++;
 S_00d207:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 359; goto suspend;
-			}
-			Z.ref = 360; goto suspend;
-		}
+		if (ic <= 0) { rref = 359; rc = Z80_MREQ; goto suspend_access; }
 S_00d208:;
 		PC++;
 		WZ = TDAT;
@@ -5426,13 +4604,7 @@ S_00d208:;
 S_00d301:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 361; goto suspend;
-			}
-			Z.ref = 362; goto suspend;
-		}
+		if (ic <= 0) { rref = 361; rc = Z80_MREQ; goto suspend_access; }
 S_00d302:;
 		PC++;
 		TDAT2 = TDAT8 | (A << 8);
@@ -5440,13 +4612,7 @@ S_00d302:;
 S_00d303:;
 		IO_OUT(TDAT2, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 363; goto suspend;
-			}
-			Z.ref = 364; goto suspend;
-		}
+		if (ic <= 0) { rref = 363; rc = Z80_IORQ; goto suspend_access; }
 S_00d304:;
 		WZ_L = ((TDAT2 & 0xff) + 1) & 0xff;
 		WZ_H = A;
@@ -5456,25 +4622,13 @@ S_00d304:;
 S_00d401:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 365; goto suspend;
-			}
-			Z.ref = 366; goto suspend;
-		}
+		if (ic <= 0) { rref = 365; rc = Z80_MREQ; goto suspend_access; }
 S_00d402:;
 		PC++;
 S_00d403:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 367; goto suspend;
-			}
-			Z.ref = 368; goto suspend;
-		}
+		if (ic <= 0) { rref = 367; rc = Z80_MREQ; goto suspend_access; }
 S_00d404:;
 		PC++;
 		Z.ea = TDAT;
@@ -5488,50 +4642,26 @@ S_00d405:;
 S_00d406:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 370; goto suspend;
-			}
-			Z.ref = 371; goto suspend;
-		}
+		if (ic <= 0) { rref = 370; rc = Z80_MREQ; goto suspend_access; }
 S_00d407:;
 		SP--;
 S_00d408:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 372; goto suspend;
-			}
-			Z.ref = 373; goto suspend;
-		}
+		if (ic <= 0) { rref = 372; rc = Z80_MREQ; goto suspend_access; }
 S_00d409:;
 		PC = Z.ea;
 		} else {
 S_00d40a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 374; goto suspend;
-			}
-			Z.ref = 375; goto suspend;
-		}
+		if (ic <= 0) { rref = 374; rc = Z80_MREQ; goto suspend_access; }
 S_00d40b:;
 		PC++;
 S_00d40c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 376; goto suspend;
-			}
-			Z.ref = 377; goto suspend;
-		}
+		if (ic <= 0) { rref = 376; rc = Z80_MREQ; goto suspend_access; }
 S_00d40d:;
 		PC++;
 		WZ = TDAT;
@@ -5547,37 +4677,19 @@ S_00d501:;
 S_00d502:;
 		WR(SP, DE >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 379; goto suspend;
-			}
-			Z.ref = 380; goto suspend;
-		}
+		if (ic <= 0) { rref = 379; rc = Z80_MREQ; goto suspend_access; }
 S_00d503:;
 		SP--;
 S_00d504:;
 		WR(SP, DE);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 381; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 381; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd6: O_00d6:
 S_00d601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 382; goto suspend;
-			}
-			Z.ref = 383; goto suspend;
-		}
+		if (ic <= 0) { rref = 382; rc = Z80_MREQ; goto suspend_access; }
 S_00d602:;
 		PC++;
 		z80i_sub_a(TDAT8);
@@ -5592,25 +4704,13 @@ S_00d701:;
 S_00d702:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 385; goto suspend;
-			}
-			Z.ref = 386; goto suspend;
-		}
+		if (ic <= 0) { rref = 385; rc = Z80_MREQ; goto suspend_access; }
 S_00d703:;
 		SP--;
 S_00d704:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 387; goto suspend;
-			}
-			Z.ref = 388; goto suspend;
-		}
+		if (ic <= 0) { rref = 387; rc = Z80_MREQ; goto suspend_access; }
 S_00d705:;
 		PC = 0x10;
 		WZ = PC;
@@ -5625,25 +4725,13 @@ S_00d801:;
 S_00d802:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 390; goto suspend;
-			}
-			Z.ref = 391; goto suspend;
-		}
+		if (ic <= 0) { rref = 390; rc = Z80_MREQ; goto suspend_access; }
 S_00d803:;
 		SP++;
 S_00d804:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 392; goto suspend;
-			}
-			Z.ref = 393; goto suspend;
-		}
+		if (ic <= 0) { rref = 392; rc = Z80_MREQ; goto suspend_access; }
 S_00d805:;
 		SP++;
 			PC = TDAT;
@@ -5658,25 +4746,13 @@ S_00d805:;
 S_00da01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 394; goto suspend;
-			}
-			Z.ref = 395; goto suspend;
-		}
+		if (ic <= 0) { rref = 394; rc = Z80_MREQ; goto suspend_access; }
 S_00da02:;
 		PC++;
 S_00da03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 396; goto suspend;
-			}
-			Z.ref = 397; goto suspend;
-		}
+		if (ic <= 0) { rref = 396; rc = Z80_MREQ; goto suspend_access; }
 S_00da04:;
 		PC++;
 		PC = TDAT;
@@ -5686,25 +4762,13 @@ S_00da04:;
 S_00da05:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 398; goto suspend;
-			}
-			Z.ref = 399; goto suspend;
-		}
+		if (ic <= 0) { rref = 398; rc = Z80_MREQ; goto suspend_access; }
 S_00da06:;
 		PC++;
 S_00da07:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 400; goto suspend;
-			}
-			Z.ref = 401; goto suspend;
-		}
+		if (ic <= 0) { rref = 400; rc = Z80_MREQ; goto suspend_access; }
 S_00da08:;
 		PC++;
 		WZ = TDAT;
@@ -5714,26 +4778,14 @@ S_00da08:;
 S_00db01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 402; goto suspend;
-			}
-			Z.ref = 403; goto suspend;
-		}
+		if (ic <= 0) { rref = 402; rc = Z80_MREQ; goto suspend_access; }
 S_00db02:;
 		PC++;
 		TDAT2 = TDAT8 | (A << 8);
 S_00db03:;
 		TDAT8 = IO_IN(TDAT2);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 404; goto suspend;
-			}
-			Z.ref = 405; goto suspend;
-		}
+		if (ic <= 0) { rref = 404; rc = Z80_IORQ; goto suspend_access; }
 S_00db04:;
 		A = TDAT8;
 		WZ = TDAT2 + 1;
@@ -5743,25 +4795,13 @@ S_00db04:;
 S_00dc01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 406; goto suspend;
-			}
-			Z.ref = 407; goto suspend;
-		}
+		if (ic <= 0) { rref = 406; rc = Z80_MREQ; goto suspend_access; }
 S_00dc02:;
 		PC++;
 S_00dc03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 408; goto suspend;
-			}
-			Z.ref = 409; goto suspend;
-		}
+		if (ic <= 0) { rref = 408; rc = Z80_MREQ; goto suspend_access; }
 S_00dc04:;
 		PC++;
 		Z.ea = TDAT;
@@ -5775,50 +4815,26 @@ S_00dc05:;
 S_00dc06:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 411; goto suspend;
-			}
-			Z.ref = 412; goto suspend;
-		}
+		if (ic <= 0) { rref = 411; rc = Z80_MREQ; goto suspend_access; }
 S_00dc07:;
 		SP--;
 S_00dc08:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 413; goto suspend;
-			}
-			Z.ref = 414; goto suspend;
-		}
+		if (ic <= 0) { rref = 413; rc = Z80_MREQ; goto suspend_access; }
 S_00dc09:;
 		PC = Z.ea;
 		} else {
 S_00dc0a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 415; goto suspend;
-			}
-			Z.ref = 416; goto suspend;
-		}
+		if (ic <= 0) { rref = 415; rc = Z80_MREQ; goto suspend_access; }
 S_00dc0b:;
 		PC++;
 S_00dc0c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 417; goto suspend;
-			}
-			Z.ref = 418; goto suspend;
-		}
+		if (ic <= 0) { rref = 417; rc = Z80_MREQ; goto suspend_access; }
 S_00dc0d:;
 		PC++;
 		WZ = TDAT;
@@ -5828,13 +4844,7 @@ S_00dc0d:;
 S_00dd01:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 419; goto suspend;
-			}
-			Z.ref = 420; goto suspend;
-		}
+		if (ic <= 0) { rref = 419; rc = Z80_M1-2; goto suspend_access; }
 S_00dd02:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -5852,13 +4862,7 @@ S_00dd03:;
 S_00de01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 422; goto suspend;
-			}
-			Z.ref = 423; goto suspend;
-		}
+		if (ic <= 0) { rref = 422; rc = Z80_MREQ; goto suspend_access; }
 S_00de02:;
 		PC++;
 		z80i_sbc_a(TDAT8);
@@ -5873,25 +4877,13 @@ S_00df01:;
 S_00df02:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 425; goto suspend;
-			}
-			Z.ref = 426; goto suspend;
-		}
+		if (ic <= 0) { rref = 425; rc = Z80_MREQ; goto suspend_access; }
 S_00df03:;
 		SP--;
 S_00df04:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 427; goto suspend;
-			}
-			Z.ref = 428; goto suspend;
-		}
+		if (ic <= 0) { rref = 427; rc = Z80_MREQ; goto suspend_access; }
 S_00df05:;
 		PC = 0x18;
 		WZ = PC;
@@ -5906,25 +4898,13 @@ S_00e001:;
 S_00e002:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 430; goto suspend;
-			}
-			Z.ref = 431; goto suspend;
-		}
+		if (ic <= 0) { rref = 430; rc = Z80_MREQ; goto suspend_access; }
 S_00e003:;
 		SP++;
 S_00e004:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 432; goto suspend;
-			}
-			Z.ref = 433; goto suspend;
-		}
+		if (ic <= 0) { rref = 432; rc = Z80_MREQ; goto suspend_access; }
 S_00e005:;
 		SP++;
 			PC = TDAT;
@@ -5935,25 +4915,13 @@ S_00e005:;
 S_00e101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 434; goto suspend;
-			}
-			Z.ref = 435; goto suspend;
-		}
+		if (ic <= 0) { rref = 434; rc = Z80_MREQ; goto suspend_access; }
 S_00e102:;
 		SP++;
 S_00e103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 436; goto suspend;
-			}
-			Z.ref = 437; goto suspend;
-		}
+		if (ic <= 0) { rref = 436; rc = Z80_MREQ; goto suspend_access; }
 S_00e104:;
 		SP++;
 		HL = TDAT;
@@ -5963,25 +4931,13 @@ S_00e104:;
 S_00e201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 438; goto suspend;
-			}
-			Z.ref = 439; goto suspend;
-		}
+		if (ic <= 0) { rref = 438; rc = Z80_MREQ; goto suspend_access; }
 S_00e202:;
 		PC++;
 S_00e203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 440; goto suspend;
-			}
-			Z.ref = 441; goto suspend;
-		}
+		if (ic <= 0) { rref = 440; rc = Z80_MREQ; goto suspend_access; }
 S_00e204:;
 		PC++;
 		PC = TDAT;
@@ -5991,25 +4947,13 @@ S_00e204:;
 S_00e205:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 442; goto suspend;
-			}
-			Z.ref = 443; goto suspend;
-		}
+		if (ic <= 0) { rref = 442; rc = Z80_MREQ; goto suspend_access; }
 S_00e206:;
 		PC++;
 S_00e207:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 444; goto suspend;
-			}
-			Z.ref = 445; goto suspend;
-		}
+		if (ic <= 0) { rref = 444; rc = Z80_MREQ; goto suspend_access; }
 S_00e208:;
 		PC++;
 		WZ = TDAT;
@@ -6019,25 +4963,13 @@ S_00e208:;
 S_00e301:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 446; goto suspend;
-			}
-			Z.ref = 447; goto suspend;
-		}
+		if (ic <= 0) { rref = 446; rc = Z80_MREQ; goto suspend_access; }
 S_00e302:;
 		SP++;
 S_00e303:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 448; goto suspend;
-			}
-			Z.ref = 449; goto suspend;
-		}
+		if (ic <= 0) { rref = 448; rc = Z80_MREQ; goto suspend_access; }
 S_00e304:;
 		SP++;
 		if (nomreq_en)
@@ -6049,25 +4981,13 @@ S_00e305:;
 S_00e306:;
 		WR(SP, HL >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 451; goto suspend;
-			}
-			Z.ref = 452; goto suspend;
-		}
+		if (ic <= 0) { rref = 451; rc = Z80_MREQ; goto suspend_access; }
 S_00e307:;
 		SP--;
 S_00e308:;
 		WR(SP, HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 453; goto suspend;
-			}
-			Z.ref = 454; goto suspend;
-		}
+		if (ic <= 0) { rref = 453; rc = Z80_MREQ; goto suspend_access; }
 S_00e309:;
 		HL = TDAT;
 		if (nomreq_en)
@@ -6087,25 +5007,13 @@ S_00e30b:;
 S_00e401:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 457; goto suspend;
-			}
-			Z.ref = 458; goto suspend;
-		}
+		if (ic <= 0) { rref = 457; rc = Z80_MREQ; goto suspend_access; }
 S_00e402:;
 		PC++;
 S_00e403:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 459; goto suspend;
-			}
-			Z.ref = 460; goto suspend;
-		}
+		if (ic <= 0) { rref = 459; rc = Z80_MREQ; goto suspend_access; }
 S_00e404:;
 		PC++;
 		Z.ea = TDAT;
@@ -6119,50 +5027,26 @@ S_00e405:;
 S_00e406:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 462; goto suspend;
-			}
-			Z.ref = 463; goto suspend;
-		}
+		if (ic <= 0) { rref = 462; rc = Z80_MREQ; goto suspend_access; }
 S_00e407:;
 		SP--;
 S_00e408:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 464; goto suspend;
-			}
-			Z.ref = 465; goto suspend;
-		}
+		if (ic <= 0) { rref = 464; rc = Z80_MREQ; goto suspend_access; }
 S_00e409:;
 		PC = Z.ea;
 		} else {
 S_00e40a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 466; goto suspend;
-			}
-			Z.ref = 467; goto suspend;
-		}
+		if (ic <= 0) { rref = 466; rc = Z80_MREQ; goto suspend_access; }
 S_00e40b:;
 		PC++;
 S_00e40c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 468; goto suspend;
-			}
-			Z.ref = 469; goto suspend;
-		}
+		if (ic <= 0) { rref = 468; rc = Z80_MREQ; goto suspend_access; }
 S_00e40d:;
 		PC++;
 		WZ = TDAT;
@@ -6178,37 +5062,19 @@ S_00e501:;
 S_00e502:;
 		WR(SP, HL >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 471; goto suspend;
-			}
-			Z.ref = 472; goto suspend;
-		}
+		if (ic <= 0) { rref = 471; rc = Z80_MREQ; goto suspend_access; }
 S_00e503:;
 		SP--;
 S_00e504:;
 		WR(SP, HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 473; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 473; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe6: O_00e6:
 S_00e601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 474; goto suspend;
-			}
-			Z.ref = 475; goto suspend;
-		}
+		if (ic <= 0) { rref = 474; rc = Z80_MREQ; goto suspend_access; }
 S_00e602:;
 		PC++;
 		z80i_and_a(TDAT8);
@@ -6223,25 +5089,13 @@ S_00e701:;
 S_00e702:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 477; goto suspend;
-			}
-			Z.ref = 478; goto suspend;
-		}
+		if (ic <= 0) { rref = 477; rc = Z80_MREQ; goto suspend_access; }
 S_00e703:;
 		SP--;
 S_00e704:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 479; goto suspend;
-			}
-			Z.ref = 480; goto suspend;
-		}
+		if (ic <= 0) { rref = 479; rc = Z80_MREQ; goto suspend_access; }
 S_00e705:;
 		PC = 0x20;
 		WZ = PC;
@@ -6256,25 +5110,13 @@ S_00e801:;
 S_00e802:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 482; goto suspend;
-			}
-			Z.ref = 483; goto suspend;
-		}
+		if (ic <= 0) { rref = 482; rc = Z80_MREQ; goto suspend_access; }
 S_00e803:;
 		SP++;
 S_00e804:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 484; goto suspend;
-			}
-			Z.ref = 485; goto suspend;
-		}
+		if (ic <= 0) { rref = 484; rc = Z80_MREQ; goto suspend_access; }
 S_00e805:;
 		SP++;
 			PC = TDAT;
@@ -6289,25 +5131,13 @@ S_00e805:;
 S_00ea01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 486; goto suspend;
-			}
-			Z.ref = 487; goto suspend;
-		}
+		if (ic <= 0) { rref = 486; rc = Z80_MREQ; goto suspend_access; }
 S_00ea02:;
 		PC++;
 S_00ea03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 488; goto suspend;
-			}
-			Z.ref = 489; goto suspend;
-		}
+		if (ic <= 0) { rref = 488; rc = Z80_MREQ; goto suspend_access; }
 S_00ea04:;
 		PC++;
 		PC = TDAT;
@@ -6317,25 +5147,13 @@ S_00ea04:;
 S_00ea05:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 490; goto suspend;
-			}
-			Z.ref = 491; goto suspend;
-		}
+		if (ic <= 0) { rref = 490; rc = Z80_MREQ; goto suspend_access; }
 S_00ea06:;
 		PC++;
 S_00ea07:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 492; goto suspend;
-			}
-			Z.ref = 493; goto suspend;
-		}
+		if (ic <= 0) { rref = 492; rc = Z80_MREQ; goto suspend_access; }
 S_00ea08:;
 		PC++;
 		WZ = TDAT;
@@ -6349,25 +5167,13 @@ S_00ea08:;
 S_00ec01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 494; goto suspend;
-			}
-			Z.ref = 495; goto suspend;
-		}
+		if (ic <= 0) { rref = 494; rc = Z80_MREQ; goto suspend_access; }
 S_00ec02:;
 		PC++;
 S_00ec03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 496; goto suspend;
-			}
-			Z.ref = 497; goto suspend;
-		}
+		if (ic <= 0) { rref = 496; rc = Z80_MREQ; goto suspend_access; }
 S_00ec04:;
 		PC++;
 		Z.ea = TDAT;
@@ -6381,50 +5187,26 @@ S_00ec05:;
 S_00ec06:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 499; goto suspend;
-			}
-			Z.ref = 500; goto suspend;
-		}
+		if (ic <= 0) { rref = 499; rc = Z80_MREQ; goto suspend_access; }
 S_00ec07:;
 		SP--;
 S_00ec08:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 501; goto suspend;
-			}
-			Z.ref = 502; goto suspend;
-		}
+		if (ic <= 0) { rref = 501; rc = Z80_MREQ; goto suspend_access; }
 S_00ec09:;
 		PC = Z.ea;
 		} else {
 S_00ec0a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 503; goto suspend;
-			}
-			Z.ref = 504; goto suspend;
-		}
+		if (ic <= 0) { rref = 503; rc = Z80_MREQ; goto suspend_access; }
 S_00ec0b:;
 		PC++;
 S_00ec0c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 505; goto suspend;
-			}
-			Z.ref = 506; goto suspend;
-		}
+		if (ic <= 0) { rref = 505; rc = Z80_MREQ; goto suspend_access; }
 S_00ec0d:;
 		PC++;
 		WZ = TDAT;
@@ -6434,13 +5216,7 @@ S_00ec0d:;
 S_00ed01:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 507; goto suspend;
-			}
-			Z.ref = 508; goto suspend;
-		}
+		if (ic <= 0) { rref = 507; rc = Z80_M1-2; goto suspend_access; }
 S_00ed02:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -6458,13 +5234,7 @@ S_00ed03:;
 S_00ee01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 510; goto suspend;
-			}
-			Z.ref = 511; goto suspend;
-		}
+		if (ic <= 0) { rref = 510; rc = Z80_MREQ; goto suspend_access; }
 S_00ee02:;
 		PC++;
 		z80i_xor_a(TDAT8);
@@ -6479,25 +5249,13 @@ S_00ef01:;
 S_00ef02:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 513; goto suspend;
-			}
-			Z.ref = 514; goto suspend;
-		}
+		if (ic <= 0) { rref = 513; rc = Z80_MREQ; goto suspend_access; }
 S_00ef03:;
 		SP--;
 S_00ef04:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 515; goto suspend;
-			}
-			Z.ref = 516; goto suspend;
-		}
+		if (ic <= 0) { rref = 515; rc = Z80_MREQ; goto suspend_access; }
 S_00ef05:;
 		PC = 0x28;
 		WZ = PC;
@@ -6512,25 +5270,13 @@ S_00f001:;
 S_00f002:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 518; goto suspend;
-			}
-			Z.ref = 519; goto suspend;
-		}
+		if (ic <= 0) { rref = 518; rc = Z80_MREQ; goto suspend_access; }
 S_00f003:;
 		SP++;
 S_00f004:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 520; goto suspend;
-			}
-			Z.ref = 521; goto suspend;
-		}
+		if (ic <= 0) { rref = 520; rc = Z80_MREQ; goto suspend_access; }
 S_00f005:;
 		SP++;
 			PC = TDAT;
@@ -6541,25 +5287,13 @@ S_00f005:;
 S_00f101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 522; goto suspend;
-			}
-			Z.ref = 523; goto suspend;
-		}
+		if (ic <= 0) { rref = 522; rc = Z80_MREQ; goto suspend_access; }
 S_00f102:;
 		SP++;
 S_00f103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 524; goto suspend;
-			}
-			Z.ref = 525; goto suspend;
-		}
+		if (ic <= 0) { rref = 524; rc = Z80_MREQ; goto suspend_access; }
 S_00f104:;
 		SP++;
 		A = TDAT_H;
@@ -6570,25 +5304,13 @@ S_00f104:;
 S_00f201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 526; goto suspend;
-			}
-			Z.ref = 527; goto suspend;
-		}
+		if (ic <= 0) { rref = 526; rc = Z80_MREQ; goto suspend_access; }
 S_00f202:;
 		PC++;
 S_00f203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 528; goto suspend;
-			}
-			Z.ref = 529; goto suspend;
-		}
+		if (ic <= 0) { rref = 528; rc = Z80_MREQ; goto suspend_access; }
 S_00f204:;
 		PC++;
 		PC = TDAT;
@@ -6598,25 +5320,13 @@ S_00f204:;
 S_00f205:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 530; goto suspend;
-			}
-			Z.ref = 531; goto suspend;
-		}
+		if (ic <= 0) { rref = 530; rc = Z80_MREQ; goto suspend_access; }
 S_00f206:;
 		PC++;
 S_00f207:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 532; goto suspend;
-			}
-			Z.ref = 533; goto suspend;
-		}
+		if (ic <= 0) { rref = 532; rc = Z80_MREQ; goto suspend_access; }
 S_00f208:;
 		PC++;
 		WZ = TDAT;
@@ -6630,25 +5340,13 @@ S_00f208:;
 S_00f401:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 534; goto suspend;
-			}
-			Z.ref = 535; goto suspend;
-		}
+		if (ic <= 0) { rref = 534; rc = Z80_MREQ; goto suspend_access; }
 S_00f402:;
 		PC++;
 S_00f403:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 536; goto suspend;
-			}
-			Z.ref = 537; goto suspend;
-		}
+		if (ic <= 0) { rref = 536; rc = Z80_MREQ; goto suspend_access; }
 S_00f404:;
 		PC++;
 		Z.ea = TDAT;
@@ -6662,50 +5360,26 @@ S_00f405:;
 S_00f406:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 539; goto suspend;
-			}
-			Z.ref = 540; goto suspend;
-		}
+		if (ic <= 0) { rref = 539; rc = Z80_MREQ; goto suspend_access; }
 S_00f407:;
 		SP--;
 S_00f408:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 541; goto suspend;
-			}
-			Z.ref = 542; goto suspend;
-		}
+		if (ic <= 0) { rref = 541; rc = Z80_MREQ; goto suspend_access; }
 S_00f409:;
 		PC = Z.ea;
 		} else {
 S_00f40a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 543; goto suspend;
-			}
-			Z.ref = 544; goto suspend;
-		}
+		if (ic <= 0) { rref = 543; rc = Z80_MREQ; goto suspend_access; }
 S_00f40b:;
 		PC++;
 S_00f40c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 545; goto suspend;
-			}
-			Z.ref = 546; goto suspend;
-		}
+		if (ic <= 0) { rref = 545; rc = Z80_MREQ; goto suspend_access; }
 S_00f40d:;
 		PC++;
 		WZ = TDAT;
@@ -6721,37 +5395,19 @@ S_00f501:;
 S_00f502:;
 		WR(SP, A);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 548; goto suspend;
-			}
-			Z.ref = 549; goto suspend;
-		}
+		if (ic <= 0) { rref = 548; rc = Z80_MREQ; goto suspend_access; }
 S_00f503:;
 		SP--;
 S_00f504:;
 		WR(SP, z80i_get_f());
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 550; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 550; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf6: O_00f6:
 S_00f601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 551; goto suspend;
-			}
-			Z.ref = 552; goto suspend;
-		}
+		if (ic <= 0) { rref = 551; rc = Z80_MREQ; goto suspend_access; }
 S_00f602:;
 		PC++;
 		z80i_or_a(TDAT8);
@@ -6766,25 +5422,13 @@ S_00f701:;
 S_00f702:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 554; goto suspend;
-			}
-			Z.ref = 555; goto suspend;
-		}
+		if (ic <= 0) { rref = 554; rc = Z80_MREQ; goto suspend_access; }
 S_00f703:;
 		SP--;
 S_00f704:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 556; goto suspend;
-			}
-			Z.ref = 557; goto suspend;
-		}
+		if (ic <= 0) { rref = 556; rc = Z80_MREQ; goto suspend_access; }
 S_00f705:;
 		PC = 0x30;
 		WZ = PC;
@@ -6799,25 +5443,13 @@ S_00f801:;
 S_00f802:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 559; goto suspend;
-			}
-			Z.ref = 560; goto suspend;
-		}
+		if (ic <= 0) { rref = 559; rc = Z80_MREQ; goto suspend_access; }
 S_00f803:;
 		SP++;
 S_00f804:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 561; goto suspend;
-			}
-			Z.ref = 562; goto suspend;
-		}
+		if (ic <= 0) { rref = 561; rc = Z80_MREQ; goto suspend_access; }
 S_00f805:;
 		SP++;
 			PC = TDAT;
@@ -6842,25 +5474,13 @@ S_00f902:;
 S_00fa01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 565; goto suspend;
-			}
-			Z.ref = 566; goto suspend;
-		}
+		if (ic <= 0) { rref = 565; rc = Z80_MREQ; goto suspend_access; }
 S_00fa02:;
 		PC++;
 S_00fa03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 567; goto suspend;
-			}
-			Z.ref = 568; goto suspend;
-		}
+		if (ic <= 0) { rref = 567; rc = Z80_MREQ; goto suspend_access; }
 S_00fa04:;
 		PC++;
 		PC = TDAT;
@@ -6870,25 +5490,13 @@ S_00fa04:;
 S_00fa05:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 569; goto suspend;
-			}
-			Z.ref = 570; goto suspend;
-		}
+		if (ic <= 0) { rref = 569; rc = Z80_MREQ; goto suspend_access; }
 S_00fa06:;
 		PC++;
 S_00fa07:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 571; goto suspend;
-			}
-			Z.ref = 572; goto suspend;
-		}
+		if (ic <= 0) { rref = 571; rc = Z80_MREQ; goto suspend_access; }
 S_00fa08:;
 		PC++;
 		WZ = TDAT;
@@ -6902,25 +5510,13 @@ S_00fa08:;
 S_00fc01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 573; goto suspend;
-			}
-			Z.ref = 574; goto suspend;
-		}
+		if (ic <= 0) { rref = 573; rc = Z80_MREQ; goto suspend_access; }
 S_00fc02:;
 		PC++;
 S_00fc03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 575; goto suspend;
-			}
-			Z.ref = 576; goto suspend;
-		}
+		if (ic <= 0) { rref = 575; rc = Z80_MREQ; goto suspend_access; }
 S_00fc04:;
 		PC++;
 		Z.ea = TDAT;
@@ -6934,50 +5530,26 @@ S_00fc05:;
 S_00fc06:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 578; goto suspend;
-			}
-			Z.ref = 579; goto suspend;
-		}
+		if (ic <= 0) { rref = 578; rc = Z80_MREQ; goto suspend_access; }
 S_00fc07:;
 		SP--;
 S_00fc08:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 580; goto suspend;
-			}
-			Z.ref = 581; goto suspend;
-		}
+		if (ic <= 0) { rref = 580; rc = Z80_MREQ; goto suspend_access; }
 S_00fc09:;
 		PC = Z.ea;
 		} else {
 S_00fc0a:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 582; goto suspend;
-			}
-			Z.ref = 583; goto suspend;
-		}
+		if (ic <= 0) { rref = 582; rc = Z80_MREQ; goto suspend_access; }
 S_00fc0b:;
 		PC++;
 S_00fc0c:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 584; goto suspend;
-			}
-			Z.ref = 585; goto suspend;
-		}
+		if (ic <= 0) { rref = 584; rc = Z80_MREQ; goto suspend_access; }
 S_00fc0d:;
 		PC++;
 		WZ = TDAT;
@@ -6987,13 +5559,7 @@ S_00fc0d:;
 S_00fd01:;
 		TDAT8 = RD_OP();
 		ic -= Z80_M1-2;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_M1-2;
-				Z.ref = 586; goto suspend;
-			}
-			Z.ref = 587; goto suspend;
-		}
+		if (ic <= 0) { rref = 586; rc = Z80_M1-2; goto suspend_access; }
 S_00fd02:;
 		// TODO based on ULA contention analyzes refresh must send already incremented R.
 		if (refresh_en)
@@ -7011,13 +5577,7 @@ S_00fd03:;
 S_00fe01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 589; goto suspend;
-			}
-			Z.ref = 590; goto suspend;
-		}
+		if (ic <= 0) { rref = 589; rc = Z80_MREQ; goto suspend_access; }
 S_00fe02:;
 		PC++;
 		z80i_cp(TDAT8);
@@ -7032,25 +5592,13 @@ S_00ff01:;
 S_00ff02:;
 		WR(SP, PC >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 592; goto suspend;
-			}
-			Z.ref = 593; goto suspend;
-		}
+		if (ic <= 0) { rref = 592; rc = Z80_MREQ; goto suspend_access; }
 S_00ff03:;
 		SP--;
 S_00ff04:;
 		WR(SP, PC);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 594; goto suspend;
-			}
-			Z.ref = 595; goto suspend;
-		}
+		if (ic <= 0) { rref = 594; rc = Z80_MREQ; goto suspend_access; }
 S_00ff05:;
 		PC = 0x38;
 		WZ = PC;
@@ -7080,13 +5628,7 @@ T_cb:
 S_cb0601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 596; goto suspend;
-			}
-			Z.ref = 597; goto suspend;
-		}
+		if (ic <= 0) { rref = 596; rc = Z80_MREQ; goto suspend_access; }
 S_cb0602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7097,13 +5639,7 @@ S_cb0603:;
 S_cb0604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 599; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 599; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x07:
 		A = z80i_rlc(A);
@@ -7130,13 +5666,7 @@ S_cb0604:;
 S_cb0e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 600; goto suspend;
-			}
-			Z.ref = 601; goto suspend;
-		}
+		if (ic <= 0) { rref = 600; rc = Z80_MREQ; goto suspend_access; }
 S_cb0e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7147,13 +5677,7 @@ S_cb0e03:;
 S_cb0e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 603; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 603; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0f:
 		A = z80i_rrc(A);
@@ -7180,13 +5704,7 @@ S_cb0e04:;
 S_cb1601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 604; goto suspend;
-			}
-			Z.ref = 605; goto suspend;
-		}
+		if (ic <= 0) { rref = 604; rc = Z80_MREQ; goto suspend_access; }
 S_cb1602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7197,13 +5715,7 @@ S_cb1603:;
 S_cb1604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 607; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 607; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x17:
 		A = z80i_rl(A);
@@ -7230,13 +5742,7 @@ S_cb1604:;
 S_cb1e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 608; goto suspend;
-			}
-			Z.ref = 609; goto suspend;
-		}
+		if (ic <= 0) { rref = 608; rc = Z80_MREQ; goto suspend_access; }
 S_cb1e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7247,13 +5753,7 @@ S_cb1e03:;
 S_cb1e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 611; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 611; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1f:
 		A = z80i_rr(A);
@@ -7280,13 +5780,7 @@ S_cb1e04:;
 S_cb2601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 612; goto suspend;
-			}
-			Z.ref = 613; goto suspend;
-		}
+		if (ic <= 0) { rref = 612; rc = Z80_MREQ; goto suspend_access; }
 S_cb2602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7297,13 +5791,7 @@ S_cb2603:;
 S_cb2604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 615; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 615; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x27:
 		A = z80i_sla(A);
@@ -7330,13 +5818,7 @@ S_cb2604:;
 S_cb2e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 616; goto suspend;
-			}
-			Z.ref = 617; goto suspend;
-		}
+		if (ic <= 0) { rref = 616; rc = Z80_MREQ; goto suspend_access; }
 S_cb2e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7347,13 +5829,7 @@ S_cb2e03:;
 S_cb2e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 619; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 619; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2f:
 		A = z80i_sra(A);
@@ -7380,13 +5856,7 @@ S_cb2e04:;
 S_cb3601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 620; goto suspend;
-			}
-			Z.ref = 621; goto suspend;
-		}
+		if (ic <= 0) { rref = 620; rc = Z80_MREQ; goto suspend_access; }
 S_cb3602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7397,13 +5867,7 @@ S_cb3603:;
 S_cb3604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 623; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 623; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x37:
 		A = z80i_sll(A);
@@ -7430,13 +5894,7 @@ S_cb3604:;
 S_cb3e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 624; goto suspend;
-			}
-			Z.ref = 625; goto suspend;
-		}
+		if (ic <= 0) { rref = 624; rc = Z80_MREQ; goto suspend_access; }
 S_cb3e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7447,13 +5905,7 @@ S_cb3e03:;
 S_cb3e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 627; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 627; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3f:
 		A = z80i_srl(A);
@@ -7480,13 +5932,7 @@ S_cb3e04:;
 S_cb4601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 628; goto suspend;
-			}
-			Z.ref = 629; goto suspend;
-		}
+		if (ic <= 0) { rref = 628; rc = Z80_MREQ; goto suspend_access; }
 S_cb4602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7520,13 +5966,7 @@ S_cb4603:;
 S_cb4e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 631; goto suspend;
-			}
-			Z.ref = 632; goto suspend;
-		}
+		if (ic <= 0) { rref = 631; rc = Z80_MREQ; goto suspend_access; }
 S_cb4e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7560,13 +6000,7 @@ S_cb4e03:;
 S_cb5601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 634; goto suspend;
-			}
-			Z.ref = 635; goto suspend;
-		}
+		if (ic <= 0) { rref = 634; rc = Z80_MREQ; goto suspend_access; }
 S_cb5602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7600,13 +6034,7 @@ S_cb5603:;
 S_cb5e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 637; goto suspend;
-			}
-			Z.ref = 638; goto suspend;
-		}
+		if (ic <= 0) { rref = 637; rc = Z80_MREQ; goto suspend_access; }
 S_cb5e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7640,13 +6068,7 @@ S_cb5e03:;
 S_cb6601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 640; goto suspend;
-			}
-			Z.ref = 641; goto suspend;
-		}
+		if (ic <= 0) { rref = 640; rc = Z80_MREQ; goto suspend_access; }
 S_cb6602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7680,13 +6102,7 @@ S_cb6603:;
 S_cb6e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 643; goto suspend;
-			}
-			Z.ref = 644; goto suspend;
-		}
+		if (ic <= 0) { rref = 643; rc = Z80_MREQ; goto suspend_access; }
 S_cb6e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7720,13 +6136,7 @@ S_cb6e03:;
 S_cb7601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 646; goto suspend;
-			}
-			Z.ref = 647; goto suspend;
-		}
+		if (ic <= 0) { rref = 646; rc = Z80_MREQ; goto suspend_access; }
 S_cb7602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7760,13 +6170,7 @@ S_cb7603:;
 S_cb7e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 649; goto suspend;
-			}
-			Z.ref = 650; goto suspend;
-		}
+		if (ic <= 0) { rref = 649; rc = Z80_MREQ; goto suspend_access; }
 S_cb7e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7800,13 +6204,7 @@ S_cb7e03:;
 S_cb8601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 652; goto suspend;
-			}
-			Z.ref = 653; goto suspend;
-		}
+		if (ic <= 0) { rref = 652; rc = Z80_MREQ; goto suspend_access; }
 S_cb8602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7817,13 +6215,7 @@ S_cb8603:;
 S_cb8604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 655; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 655; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x87:
 		A = z80i_res(0, A);
@@ -7850,13 +6242,7 @@ S_cb8604:;
 S_cb8e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 656; goto suspend;
-			}
-			Z.ref = 657; goto suspend;
-		}
+		if (ic <= 0) { rref = 656; rc = Z80_MREQ; goto suspend_access; }
 S_cb8e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7867,13 +6253,7 @@ S_cb8e03:;
 S_cb8e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 659; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 659; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8f:
 		A = z80i_res(1, A);
@@ -7900,13 +6280,7 @@ S_cb8e04:;
 S_cb9601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 660; goto suspend;
-			}
-			Z.ref = 661; goto suspend;
-		}
+		if (ic <= 0) { rref = 660; rc = Z80_MREQ; goto suspend_access; }
 S_cb9602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7917,13 +6291,7 @@ S_cb9603:;
 S_cb9604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 663; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 663; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x97:
 		A = z80i_res(2, A);
@@ -7950,13 +6318,7 @@ S_cb9604:;
 S_cb9e01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 664; goto suspend;
-			}
-			Z.ref = 665; goto suspend;
-		}
+		if (ic <= 0) { rref = 664; rc = Z80_MREQ; goto suspend_access; }
 S_cb9e02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -7967,13 +6329,7 @@ S_cb9e03:;
 S_cb9e04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 667; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 667; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9f:
 		A = z80i_res(3, A);
@@ -8000,13 +6356,7 @@ S_cb9e04:;
 S_cba601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 668; goto suspend;
-			}
-			Z.ref = 669; goto suspend;
-		}
+		if (ic <= 0) { rref = 668; rc = Z80_MREQ; goto suspend_access; }
 S_cba602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8017,13 +6367,7 @@ S_cba603:;
 S_cba604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 671; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 671; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa7:
 		A = z80i_res(4, A);
@@ -8050,13 +6394,7 @@ S_cba604:;
 S_cbae01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 672; goto suspend;
-			}
-			Z.ref = 673; goto suspend;
-		}
+		if (ic <= 0) { rref = 672; rc = Z80_MREQ; goto suspend_access; }
 S_cbae02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8067,13 +6405,7 @@ S_cbae03:;
 S_cbae04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 675; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 675; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xaf:
 		A = z80i_res(5, A);
@@ -8100,13 +6432,7 @@ S_cbae04:;
 S_cbb601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 676; goto suspend;
-			}
-			Z.ref = 677; goto suspend;
-		}
+		if (ic <= 0) { rref = 676; rc = Z80_MREQ; goto suspend_access; }
 S_cbb602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8117,13 +6443,7 @@ S_cbb603:;
 S_cbb604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 679; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 679; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb7:
 		A = z80i_res(6, A);
@@ -8150,13 +6470,7 @@ S_cbb604:;
 S_cbbe01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 680; goto suspend;
-			}
-			Z.ref = 681; goto suspend;
-		}
+		if (ic <= 0) { rref = 680; rc = Z80_MREQ; goto suspend_access; }
 S_cbbe02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8167,13 +6481,7 @@ S_cbbe03:;
 S_cbbe04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 683; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 683; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbf:
 		A = z80i_res(7, A);
@@ -8200,13 +6508,7 @@ S_cbbe04:;
 S_cbc601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 684; goto suspend;
-			}
-			Z.ref = 685; goto suspend;
-		}
+		if (ic <= 0) { rref = 684; rc = Z80_MREQ; goto suspend_access; }
 S_cbc602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8217,13 +6519,7 @@ S_cbc603:;
 S_cbc604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 687; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 687; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc7:
 		A = z80i_set(0, A);
@@ -8250,13 +6546,7 @@ S_cbc604:;
 S_cbce01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 688; goto suspend;
-			}
-			Z.ref = 689; goto suspend;
-		}
+		if (ic <= 0) { rref = 688; rc = Z80_MREQ; goto suspend_access; }
 S_cbce02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8267,13 +6557,7 @@ S_cbce03:;
 S_cbce04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 691; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 691; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xcf:
 		A = z80i_set(1, A);
@@ -8300,13 +6584,7 @@ S_cbce04:;
 S_cbd601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 692; goto suspend;
-			}
-			Z.ref = 693; goto suspend;
-		}
+		if (ic <= 0) { rref = 692; rc = Z80_MREQ; goto suspend_access; }
 S_cbd602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8317,13 +6595,7 @@ S_cbd603:;
 S_cbd604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 695; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 695; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd7:
 		A = z80i_set(2, A);
@@ -8350,13 +6622,7 @@ S_cbd604:;
 S_cbde01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 696; goto suspend;
-			}
-			Z.ref = 697; goto suspend;
-		}
+		if (ic <= 0) { rref = 696; rc = Z80_MREQ; goto suspend_access; }
 S_cbde02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8367,13 +6633,7 @@ S_cbde03:;
 S_cbde04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 699; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 699; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xdf:
 		A = z80i_set(3, A);
@@ -8400,13 +6660,7 @@ S_cbde04:;
 S_cbe601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 700; goto suspend;
-			}
-			Z.ref = 701; goto suspend;
-		}
+		if (ic <= 0) { rref = 700; rc = Z80_MREQ; goto suspend_access; }
 S_cbe602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8417,13 +6671,7 @@ S_cbe603:;
 S_cbe604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 703; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 703; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe7:
 		A = z80i_set(4, A);
@@ -8450,13 +6698,7 @@ S_cbe604:;
 S_cbee01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 704; goto suspend;
-			}
-			Z.ref = 705; goto suspend;
-		}
+		if (ic <= 0) { rref = 704; rc = Z80_MREQ; goto suspend_access; }
 S_cbee02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8467,13 +6709,7 @@ S_cbee03:;
 S_cbee04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 707; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 707; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xef:
 		A = z80i_set(5, A);
@@ -8500,13 +6736,7 @@ S_cbee04:;
 S_cbf601:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 708; goto suspend;
-			}
-			Z.ref = 709; goto suspend;
-		}
+		if (ic <= 0) { rref = 708; rc = Z80_MREQ; goto suspend_access; }
 S_cbf602:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8517,13 +6747,7 @@ S_cbf603:;
 S_cbf604:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 711; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 711; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf7:
 		A = z80i_set(6, A);
@@ -8550,13 +6774,7 @@ S_cbf604:;
 S_cbfe01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 712; goto suspend;
-			}
-			Z.ref = 713; goto suspend;
-		}
+		if (ic <= 0) { rref = 712; rc = Z80_MREQ; goto suspend_access; }
 S_cbfe02:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -8567,13 +6785,7 @@ S_cbfe03:;
 S_cbfe04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 715; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 715; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xff:
 		A = z80i_set(7, A);
@@ -8809,25 +7021,13 @@ S_dd1907:;
 S_dd2101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 730; goto suspend;
-			}
-			Z.ref = 731; goto suspend;
-		}
+		if (ic <= 0) { rref = 730; rc = Z80_MREQ; goto suspend_access; }
 S_dd2102:;
 		PC++;
 S_dd2103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 732; goto suspend;
-			}
-			Z.ref = 733; goto suspend;
-		}
+		if (ic <= 0) { rref = 732; rc = Z80_MREQ; goto suspend_access; }
 S_dd2104:;
 		PC++;
 		IX = TDAT;
@@ -8836,25 +7036,13 @@ S_dd2104:;
 S_dd2201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 734; goto suspend;
-			}
-			Z.ref = 735; goto suspend;
-		}
+		if (ic <= 0) { rref = 734; rc = Z80_MREQ; goto suspend_access; }
 S_dd2202:;
 		PC++;
 S_dd2203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 736; goto suspend;
-			}
-			Z.ref = 737; goto suspend;
-		}
+		if (ic <= 0) { rref = 736; rc = Z80_MREQ; goto suspend_access; }
 S_dd2204:;
 		PC++;
 		Z.ea = TDAT;
@@ -8862,24 +7050,12 @@ S_dd2204:;
 S_dd2205:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 738; goto suspend;
-			}
-			Z.ref = 739; goto suspend;
-		}
+		if (ic <= 0) { rref = 738; rc = Z80_MREQ; goto suspend_access; }
 S_dd2206:;
 S_dd2207:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 740; goto suspend;
-			}
-			Z.ref = 741; goto suspend;
-		}
+		if (ic <= 0) { rref = 740; rc = Z80_MREQ; goto suspend_access; }
 S_dd2208:;
 		WZ = Z.ea + 1;
 		continue;
@@ -8906,13 +7082,7 @@ S_dd2302:;
 S_dd2601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 744; goto suspend;
-			}
-			Z.ref = 745; goto suspend;
-		}
+		if (ic <= 0) { rref = 744; rc = Z80_MREQ; goto suspend_access; }
 S_dd2602:;
 		PC++;
 		HX = TDAT8;
@@ -8979,49 +7149,25 @@ S_dd2907:;
 S_dd2a01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 753; goto suspend;
-			}
-			Z.ref = 754; goto suspend;
-		}
+		if (ic <= 0) { rref = 753; rc = Z80_MREQ; goto suspend_access; }
 S_dd2a02:;
 		PC++;
 S_dd2a03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 755; goto suspend;
-			}
-			Z.ref = 756; goto suspend;
-		}
+		if (ic <= 0) { rref = 755; rc = Z80_MREQ; goto suspend_access; }
 S_dd2a04:;
 		PC++;
 		Z.ea = TDAT;
 S_dd2a05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 757; goto suspend;
-			}
-			Z.ref = 758; goto suspend;
-		}
+		if (ic <= 0) { rref = 757; rc = Z80_MREQ; goto suspend_access; }
 S_dd2a06:;
 S_dd2a07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 759; goto suspend;
-			}
-			Z.ref = 760; goto suspend;
-		}
+		if (ic <= 0) { rref = 759; rc = Z80_MREQ; goto suspend_access; }
 S_dd2a08:;
 		IX = TDAT;
 		WZ = Z.ea + 1;
@@ -9049,13 +7195,7 @@ S_dd2b02:;
 S_dd2e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 763; goto suspend;
-			}
-			Z.ref = 764; goto suspend;
-		}
+		if (ic <= 0) { rref = 763; rc = Z80_MREQ; goto suspend_access; }
 S_dd2e02:;
 		PC++;
 		LX = TDAT8;
@@ -9084,13 +7224,7 @@ S_dd2e02:;
 S_dd3401:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 765; goto suspend;
-			}
-			Z.ref = 766; goto suspend;
-		}
+		if (ic <= 0) { rref = 765; rc = Z80_MREQ; goto suspend_access; }
 S_dd3402:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9123,13 +7257,7 @@ S_dd3407:;
 S_dd3408:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 772; goto suspend;
-			}
-			Z.ref = 773; goto suspend;
-		}
+		if (ic <= 0) { rref = 772; rc = Z80_MREQ; goto suspend_access; }
 S_dd3409:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -9140,25 +7268,13 @@ S_dd340a:;
 S_dd340b:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 775; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 775; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x35:
 S_dd3501:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 776; goto suspend;
-			}
-			Z.ref = 777; goto suspend;
-		}
+		if (ic <= 0) { rref = 776; rc = Z80_MREQ; goto suspend_access; }
 S_dd3502:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9191,13 +7307,7 @@ S_dd3507:;
 S_dd3508:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 783; goto suspend;
-			}
-			Z.ref = 784; goto suspend;
-		}
+		if (ic <= 0) { rref = 783; rc = Z80_MREQ; goto suspend_access; }
 S_dd3509:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -9208,25 +7318,13 @@ S_dd350a:;
 S_dd350b:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 786; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 786; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x36:
 S_dd3601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 787; goto suspend;
-			}
-			Z.ref = 788; goto suspend;
-		}
+		if (ic <= 0) { rref = 787; rc = Z80_MREQ; goto suspend_access; }
 S_dd3602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9234,13 +7332,7 @@ S_dd3602:;
 S_dd3603:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 789; goto suspend;
-			}
-			Z.ref = 790; goto suspend;
-		}
+		if (ic <= 0) { rref = 789; rc = Z80_MREQ; goto suspend_access; }
 S_dd3604:;
 		PC++;
 		if (nomreq_en)
@@ -9256,13 +7348,7 @@ S_dd3606:;
 S_dd3607:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 793; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 793; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x37:
 		z80i_illegal_1();
@@ -9372,13 +7458,7 @@ S_dd3907:;
 S_dd4601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 801; goto suspend;
-			}
-			Z.ref = 802; goto suspend;
-		}
+		if (ic <= 0) { rref = 801; rc = Z80_MREQ; goto suspend_access; }
 S_dd4602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9411,13 +7491,7 @@ S_dd4607:;
 S_dd4608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 808; goto suspend;
-			}
-			Z.ref = 809; goto suspend;
-		}
+		if (ic <= 0) { rref = 808; rc = Z80_MREQ; goto suspend_access; }
 S_dd4609:;
 		B = TDAT8;
 		continue;
@@ -9451,13 +7525,7 @@ S_dd4609:;
 S_dd4e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 810; goto suspend;
-			}
-			Z.ref = 811; goto suspend;
-		}
+		if (ic <= 0) { rref = 810; rc = Z80_MREQ; goto suspend_access; }
 S_dd4e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9490,13 +7558,7 @@ S_dd4e07:;
 S_dd4e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 817; goto suspend;
-			}
-			Z.ref = 818; goto suspend;
-		}
+		if (ic <= 0) { rref = 817; rc = Z80_MREQ; goto suspend_access; }
 S_dd4e09:;
 		C = TDAT8;
 		continue;
@@ -9530,13 +7592,7 @@ S_dd4e09:;
 S_dd5601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 819; goto suspend;
-			}
-			Z.ref = 820; goto suspend;
-		}
+		if (ic <= 0) { rref = 819; rc = Z80_MREQ; goto suspend_access; }
 S_dd5602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9569,13 +7625,7 @@ S_dd5607:;
 S_dd5608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 826; goto suspend;
-			}
-			Z.ref = 827; goto suspend;
-		}
+		if (ic <= 0) { rref = 826; rc = Z80_MREQ; goto suspend_access; }
 S_dd5609:;
 		D = TDAT8;
 		continue;
@@ -9609,13 +7659,7 @@ S_dd5609:;
 S_dd5e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 828; goto suspend;
-			}
-			Z.ref = 829; goto suspend;
-		}
+		if (ic <= 0) { rref = 828; rc = Z80_MREQ; goto suspend_access; }
 S_dd5e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9648,13 +7692,7 @@ S_dd5e07:;
 S_dd5e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 835; goto suspend;
-			}
-			Z.ref = 836; goto suspend;
-		}
+		if (ic <= 0) { rref = 835; rc = Z80_MREQ; goto suspend_access; }
 S_dd5e09:;
 		E = TDAT8;
 		continue;
@@ -9683,13 +7721,7 @@ S_dd5e09:;
 S_dd6601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 837; goto suspend;
-			}
-			Z.ref = 838; goto suspend;
-		}
+		if (ic <= 0) { rref = 837; rc = Z80_MREQ; goto suspend_access; }
 S_dd6602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9722,13 +7754,7 @@ S_dd6607:;
 S_dd6608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 844; goto suspend;
-			}
-			Z.ref = 845; goto suspend;
-		}
+		if (ic <= 0) { rref = 844; rc = Z80_MREQ; goto suspend_access; }
 S_dd6609:;
 		H = TDAT8;
 		continue;
@@ -9756,13 +7782,7 @@ S_dd6609:;
 S_dd6e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 846; goto suspend;
-			}
-			Z.ref = 847; goto suspend;
-		}
+		if (ic <= 0) { rref = 846; rc = Z80_MREQ; goto suspend_access; }
 S_dd6e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9795,13 +7815,7 @@ S_dd6e07:;
 S_dd6e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 853; goto suspend;
-			}
-			Z.ref = 854; goto suspend;
-		}
+		if (ic <= 0) { rref = 853; rc = Z80_MREQ; goto suspend_access; }
 S_dd6e09:;
 		L = TDAT8;
 		continue;
@@ -9812,13 +7826,7 @@ S_dd6e09:;
 S_dd7001:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 855; goto suspend;
-			}
-			Z.ref = 856; goto suspend;
-		}
+		if (ic <= 0) { rref = 855; rc = Z80_MREQ; goto suspend_access; }
 S_dd7002:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9852,25 +7860,13 @@ S_dd7007:;
 S_dd7008:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 862; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 862; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x71:
 S_dd7101:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 863; goto suspend;
-			}
-			Z.ref = 864; goto suspend;
-		}
+		if (ic <= 0) { rref = 863; rc = Z80_MREQ; goto suspend_access; }
 S_dd7102:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9904,25 +7900,13 @@ S_dd7107:;
 S_dd7108:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 870; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 870; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x72:
 S_dd7201:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 871; goto suspend;
-			}
-			Z.ref = 872; goto suspend;
-		}
+		if (ic <= 0) { rref = 871; rc = Z80_MREQ; goto suspend_access; }
 S_dd7202:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -9956,25 +7940,13 @@ S_dd7207:;
 S_dd7208:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 878; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 878; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x73:
 S_dd7301:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 879; goto suspend;
-			}
-			Z.ref = 880; goto suspend;
-		}
+		if (ic <= 0) { rref = 879; rc = Z80_MREQ; goto suspend_access; }
 S_dd7302:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10008,25 +7980,13 @@ S_dd7307:;
 S_dd7308:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 886; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 886; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x74:
 S_dd7401:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 887; goto suspend;
-			}
-			Z.ref = 888; goto suspend;
-		}
+		if (ic <= 0) { rref = 887; rc = Z80_MREQ; goto suspend_access; }
 S_dd7402:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10060,25 +8020,13 @@ S_dd7407:;
 S_dd7408:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 894; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 894; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x75:
 S_dd7501:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 895; goto suspend;
-			}
-			Z.ref = 896; goto suspend;
-		}
+		if (ic <= 0) { rref = 895; rc = Z80_MREQ; goto suspend_access; }
 S_dd7502:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10112,13 +8060,7 @@ S_dd7507:;
 S_dd7508:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 902; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 902; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x76:
 		z80i_illegal_1();
@@ -10128,13 +8070,7 @@ S_dd7508:;
 S_dd7701:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 903; goto suspend;
-			}
-			Z.ref = 904; goto suspend;
-		}
+		if (ic <= 0) { rref = 903; rc = Z80_MREQ; goto suspend_access; }
 S_dd7702:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10168,13 +8104,7 @@ S_dd7707:;
 S_dd7708:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 910; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 910; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x78:
 		z80i_illegal_1();
@@ -10202,13 +8132,7 @@ S_dd7708:;
 S_dd7e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 911; goto suspend;
-			}
-			Z.ref = 912; goto suspend;
-		}
+		if (ic <= 0) { rref = 911; rc = Z80_MREQ; goto suspend_access; }
 S_dd7e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10241,13 +8165,7 @@ S_dd7e07:;
 S_dd7e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 918; goto suspend;
-			}
-			Z.ref = 919; goto suspend;
-		}
+		if (ic <= 0) { rref = 918; rc = Z80_MREQ; goto suspend_access; }
 S_dd7e09:;
 		A = TDAT8;
 		continue;
@@ -10281,13 +8199,7 @@ S_dd7e09:;
 S_dd8601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 920; goto suspend;
-			}
-			Z.ref = 921; goto suspend;
-		}
+		if (ic <= 0) { rref = 920; rc = Z80_MREQ; goto suspend_access; }
 S_dd8602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10320,13 +8232,7 @@ S_dd8607:;
 S_dd8608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 927; goto suspend;
-			}
-			Z.ref = 928; goto suspend;
-		}
+		if (ic <= 0) { rref = 927; rc = Z80_MREQ; goto suspend_access; }
 S_dd8609:;
 		z80i_add_a(TDAT8);
 		continue;
@@ -10360,13 +8266,7 @@ S_dd8609:;
 S_dd8e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 929; goto suspend;
-			}
-			Z.ref = 930; goto suspend;
-		}
+		if (ic <= 0) { rref = 929; rc = Z80_MREQ; goto suspend_access; }
 S_dd8e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10399,13 +8299,7 @@ S_dd8e07:;
 S_dd8e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 936; goto suspend;
-			}
-			Z.ref = 937; goto suspend;
-		}
+		if (ic <= 0) { rref = 936; rc = Z80_MREQ; goto suspend_access; }
 S_dd8e09:;
 		z80i_adc_a(TDAT8);
 		continue;
@@ -10439,13 +8333,7 @@ S_dd8e09:;
 S_dd9601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 938; goto suspend;
-			}
-			Z.ref = 939; goto suspend;
-		}
+		if (ic <= 0) { rref = 938; rc = Z80_MREQ; goto suspend_access; }
 S_dd9602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10478,13 +8366,7 @@ S_dd9607:;
 S_dd9608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 945; goto suspend;
-			}
-			Z.ref = 946; goto suspend;
-		}
+		if (ic <= 0) { rref = 945; rc = Z80_MREQ; goto suspend_access; }
 S_dd9609:;
 		z80i_sub_a(TDAT8);
 		continue;
@@ -10518,13 +8400,7 @@ S_dd9609:;
 S_dd9e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 947; goto suspend;
-			}
-			Z.ref = 948; goto suspend;
-		}
+		if (ic <= 0) { rref = 947; rc = Z80_MREQ; goto suspend_access; }
 S_dd9e02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10557,13 +8433,7 @@ S_dd9e07:;
 S_dd9e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 954; goto suspend;
-			}
-			Z.ref = 955; goto suspend;
-		}
+		if (ic <= 0) { rref = 954; rc = Z80_MREQ; goto suspend_access; }
 S_dd9e09:;
 		z80i_sbc_a(TDAT8);
 		continue;
@@ -10597,13 +8467,7 @@ S_dd9e09:;
 S_dda601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 956; goto suspend;
-			}
-			Z.ref = 957; goto suspend;
-		}
+		if (ic <= 0) { rref = 956; rc = Z80_MREQ; goto suspend_access; }
 S_dda602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10636,13 +8500,7 @@ S_dda607:;
 S_dda608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 963; goto suspend;
-			}
-			Z.ref = 964; goto suspend;
-		}
+		if (ic <= 0) { rref = 963; rc = Z80_MREQ; goto suspend_access; }
 S_dda609:;
 		z80i_and_a(TDAT8);
 		continue;
@@ -10676,13 +8534,7 @@ S_dda609:;
 S_ddae01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 965; goto suspend;
-			}
-			Z.ref = 966; goto suspend;
-		}
+		if (ic <= 0) { rref = 965; rc = Z80_MREQ; goto suspend_access; }
 S_ddae02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10715,13 +8567,7 @@ S_ddae07:;
 S_ddae08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 972; goto suspend;
-			}
-			Z.ref = 973; goto suspend;
-		}
+		if (ic <= 0) { rref = 972; rc = Z80_MREQ; goto suspend_access; }
 S_ddae09:;
 		z80i_xor_a(TDAT8);
 		continue;
@@ -10755,13 +8601,7 @@ S_ddae09:;
 S_ddb601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 974; goto suspend;
-			}
-			Z.ref = 975; goto suspend;
-		}
+		if (ic <= 0) { rref = 974; rc = Z80_MREQ; goto suspend_access; }
 S_ddb602:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10794,13 +8634,7 @@ S_ddb607:;
 S_ddb608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 981; goto suspend;
-			}
-			Z.ref = 982; goto suspend;
-		}
+		if (ic <= 0) { rref = 981; rc = Z80_MREQ; goto suspend_access; }
 S_ddb609:;
 		z80i_or_a(TDAT8);
 		continue;
@@ -10834,13 +8668,7 @@ S_ddb609:;
 S_ddbe01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 983; goto suspend;
-			}
-			Z.ref = 984; goto suspend;
-		}
+		if (ic <= 0) { rref = 983; rc = Z80_MREQ; goto suspend_access; }
 S_ddbe02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10873,13 +8701,7 @@ S_ddbe07:;
 S_ddbe08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 990; goto suspend;
-			}
-			Z.ref = 991; goto suspend;
-		}
+		if (ic <= 0) { rref = 990; rc = Z80_MREQ; goto suspend_access; }
 S_ddbe09:;
 		z80i_cp(TDAT8);
 		continue;
@@ -10935,13 +8757,7 @@ S_ddbe09:;
 S_ddcb01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 992; goto suspend;
-			}
-			Z.ref = 993; goto suspend;
-		}
+		if (ic <= 0) { rref = 992; rc = Z80_MREQ; goto suspend_access; }
 S_ddcb02:;
 		PC++;
 		Z.ea = (u16)(IX + (s8)TDAT8);
@@ -10949,13 +8765,7 @@ S_ddcb02:;
 S_ddcb03:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 994; goto suspend;
-			}
-			Z.ref = 995; goto suspend;
-		}
+		if (ic <= 0) { rref = 994; rc = Z80_MREQ; goto suspend_access; }
 S_ddcb04:;
 		PC++;
 		if (nomreq_en)
@@ -11058,25 +8868,13 @@ S_ddcb06:;
 S_dde101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 998; goto suspend;
-			}
-			Z.ref = 999; goto suspend;
-		}
+		if (ic <= 0) { rref = 998; rc = Z80_MREQ; goto suspend_access; }
 S_dde102:;
 		SP++;
 S_dde103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1000; goto suspend;
-			}
-			Z.ref = 1001; goto suspend;
-		}
+		if (ic <= 0) { rref = 1000; rc = Z80_MREQ; goto suspend_access; }
 S_dde104:;
 		SP++;
 		IX = TDAT;
@@ -11089,25 +8887,13 @@ S_dde104:;
 S_dde301:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1002; goto suspend;
-			}
-			Z.ref = 1003; goto suspend;
-		}
+		if (ic <= 0) { rref = 1002; rc = Z80_MREQ; goto suspend_access; }
 S_dde302:;
 		SP++;
 S_dde303:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1004; goto suspend;
-			}
-			Z.ref = 1005; goto suspend;
-		}
+		if (ic <= 0) { rref = 1004; rc = Z80_MREQ; goto suspend_access; }
 S_dde304:;
 		SP++;
 		if (nomreq_en)
@@ -11119,25 +8905,13 @@ S_dde305:;
 S_dde306:;
 		WR(SP, IX >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1007; goto suspend;
-			}
-			Z.ref = 1008; goto suspend;
-		}
+		if (ic <= 0) { rref = 1007; rc = Z80_MREQ; goto suspend_access; }
 S_dde307:;
 		SP--;
 S_dde308:;
 		WR(SP, IX);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1009; goto suspend;
-			}
-			Z.ref = 1010; goto suspend;
-		}
+		if (ic <= 0) { rref = 1009; rc = Z80_MREQ; goto suspend_access; }
 S_dde309:;
 		IX = TDAT;
 		if (nomreq_en)
@@ -11166,25 +8940,13 @@ S_dde501:;
 S_dde502:;
 		WR(SP, IX >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1014; goto suspend;
-			}
-			Z.ref = 1015; goto suspend;
-		}
+		if (ic <= 0) { rref = 1014; rc = Z80_MREQ; goto suspend_access; }
 S_dde503:;
 		SP--;
 S_dde504:;
 		WR(SP, IX);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1016; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1016; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe6:
 		z80i_illegal_1();
@@ -11497,13 +9259,7 @@ T_ed:
 S_ed4001:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1019; goto suspend;
-			}
-			Z.ref = 1020; goto suspend;
-		}
+		if (ic <= 0) { rref = 1019; rc = Z80_IORQ; goto suspend_access; }
 S_ed4002:;
 		{
 			QT = 0;
@@ -11520,13 +9276,7 @@ S_ed4002:;
 S_ed4101:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1021; goto suspend;
-			}
-			Z.ref = 1022; goto suspend;
-		}
+		if (ic <= 0) { rref = 1021; rc = Z80_IORQ; goto suspend_access; }
 S_ed4102:;
 		WZ = BC + 1;
 		continue;
@@ -11585,25 +9335,13 @@ S_ed4207:;
 S_ed4301:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1030; goto suspend;
-			}
-			Z.ref = 1031; goto suspend;
-		}
+		if (ic <= 0) { rref = 1030; rc = Z80_MREQ; goto suspend_access; }
 S_ed4302:;
 		PC++;
 S_ed4303:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1032; goto suspend;
-			}
-			Z.ref = 1033; goto suspend;
-		}
+		if (ic <= 0) { rref = 1032; rc = Z80_MREQ; goto suspend_access; }
 S_ed4304:;
 		PC++;
 		Z.ea = TDAT;
@@ -11611,24 +9349,12 @@ S_ed4304:;
 S_ed4305:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1034; goto suspend;
-			}
-			Z.ref = 1035; goto suspend;
-		}
+		if (ic <= 0) { rref = 1034; rc = Z80_MREQ; goto suspend_access; }
 S_ed4306:;
 S_ed4307:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1036; goto suspend;
-			}
-			Z.ref = 1037; goto suspend;
-		}
+		if (ic <= 0) { rref = 1036; rc = Z80_MREQ; goto suspend_access; }
 S_ed4308:;
 		WZ = Z.ea + 1;
 		continue;
@@ -11639,25 +9365,13 @@ S_ed4308:;
 S_ed4501:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1038; goto suspend;
-			}
-			Z.ref = 1039; goto suspend;
-		}
+		if (ic <= 0) { rref = 1038; rc = Z80_MREQ; goto suspend_access; }
 S_ed4502:;
 		SP++;
 S_ed4503:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1040; goto suspend;
-			}
-			Z.ref = 1041; goto suspend;
-		}
+		if (ic <= 0) { rref = 1040; rc = Z80_MREQ; goto suspend_access; }
 S_ed4504:;
 		SP++;
 		PC = TDAT;
@@ -11679,13 +9393,7 @@ S_ed4701:;
 S_ed4801:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1043; goto suspend;
-			}
-			Z.ref = 1044; goto suspend;
-		}
+		if (ic <= 0) { rref = 1043; rc = Z80_IORQ; goto suspend_access; }
 S_ed4802:;
 		{
 			QT = 0;
@@ -11702,13 +9410,7 @@ S_ed4802:;
 S_ed4901:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1045; goto suspend;
-			}
-			Z.ref = 1046; goto suspend;
-		}
+		if (ic <= 0) { rref = 1045; rc = Z80_IORQ; goto suspend_access; }
 S_ed4902:;
 		WZ = BC + 1;
 		continue;
@@ -11767,49 +9469,25 @@ S_ed4a07:;
 S_ed4b01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1054; goto suspend;
-			}
-			Z.ref = 1055; goto suspend;
-		}
+		if (ic <= 0) { rref = 1054; rc = Z80_MREQ; goto suspend_access; }
 S_ed4b02:;
 		PC++;
 S_ed4b03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1056; goto suspend;
-			}
-			Z.ref = 1057; goto suspend;
-		}
+		if (ic <= 0) { rref = 1056; rc = Z80_MREQ; goto suspend_access; }
 S_ed4b04:;
 		PC++;
 		Z.ea = TDAT;
 S_ed4b05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1058; goto suspend;
-			}
-			Z.ref = 1059; goto suspend;
-		}
+		if (ic <= 0) { rref = 1058; rc = Z80_MREQ; goto suspend_access; }
 S_ed4b06:;
 S_ed4b07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1060; goto suspend;
-			}
-			Z.ref = 1061; goto suspend;
-		}
+		if (ic <= 0) { rref = 1060; rc = Z80_MREQ; goto suspend_access; }
 S_ed4b08:;
 		BC = TDAT;
 		WZ = Z.ea + 1;
@@ -11821,25 +9499,13 @@ S_ed4b08:;
 S_ed4d01:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1062; goto suspend;
-			}
-			Z.ref = 1063; goto suspend;
-		}
+		if (ic <= 0) { rref = 1062; rc = Z80_MREQ; goto suspend_access; }
 S_ed4d02:;
 		SP++;
 S_ed4d03:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1064; goto suspend;
-			}
-			Z.ref = 1065; goto suspend;
-		}
+		if (ic <= 0) { rref = 1064; rc = Z80_MREQ; goto suspend_access; }
 S_ed4d04:;
 		SP++;
 		PC = TDAT;
@@ -11863,13 +9529,7 @@ S_ed4f01:;
 S_ed5001:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1067; goto suspend;
-			}
-			Z.ref = 1068; goto suspend;
-		}
+		if (ic <= 0) { rref = 1067; rc = Z80_IORQ; goto suspend_access; }
 S_ed5002:;
 		{
 			QT = 0;
@@ -11886,13 +9546,7 @@ S_ed5002:;
 S_ed5101:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1069; goto suspend;
-			}
-			Z.ref = 1070; goto suspend;
-		}
+		if (ic <= 0) { rref = 1069; rc = Z80_IORQ; goto suspend_access; }
 S_ed5102:;
 		WZ = BC + 1;
 		continue;
@@ -11951,25 +9605,13 @@ S_ed5207:;
 S_ed5301:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1078; goto suspend;
-			}
-			Z.ref = 1079; goto suspend;
-		}
+		if (ic <= 0) { rref = 1078; rc = Z80_MREQ; goto suspend_access; }
 S_ed5302:;
 		PC++;
 S_ed5303:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1080; goto suspend;
-			}
-			Z.ref = 1081; goto suspend;
-		}
+		if (ic <= 0) { rref = 1080; rc = Z80_MREQ; goto suspend_access; }
 S_ed5304:;
 		PC++;
 		Z.ea = TDAT;
@@ -11977,24 +9619,12 @@ S_ed5304:;
 S_ed5305:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1082; goto suspend;
-			}
-			Z.ref = 1083; goto suspend;
-		}
+		if (ic <= 0) { rref = 1082; rc = Z80_MREQ; goto suspend_access; }
 S_ed5306:;
 S_ed5307:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1084; goto suspend;
-			}
-			Z.ref = 1085; goto suspend;
-		}
+		if (ic <= 0) { rref = 1084; rc = Z80_MREQ; goto suspend_access; }
 S_ed5308:;
 		WZ = Z.ea + 1;
 		continue;
@@ -12005,25 +9635,13 @@ S_ed5308:;
 S_ed5501:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1086; goto suspend;
-			}
-			Z.ref = 1087; goto suspend;
-		}
+		if (ic <= 0) { rref = 1086; rc = Z80_MREQ; goto suspend_access; }
 S_ed5502:;
 		SP++;
 S_ed5503:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1088; goto suspend;
-			}
-			Z.ref = 1089; goto suspend;
-		}
+		if (ic <= 0) { rref = 1088; rc = Z80_MREQ; goto suspend_access; }
 S_ed5504:;
 		SP++;
 		PC = TDAT;
@@ -12055,13 +9673,7 @@ S_ed5701:;
 S_ed5801:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1091; goto suspend;
-			}
-			Z.ref = 1092; goto suspend;
-		}
+		if (ic <= 0) { rref = 1091; rc = Z80_IORQ; goto suspend_access; }
 S_ed5802:;
 		{
 			QT = 0;
@@ -12078,13 +9690,7 @@ S_ed5802:;
 S_ed5901:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1093; goto suspend;
-			}
-			Z.ref = 1094; goto suspend;
-		}
+		if (ic <= 0) { rref = 1093; rc = Z80_IORQ; goto suspend_access; }
 S_ed5902:;
 		WZ = BC + 1;
 		continue;
@@ -12143,49 +9749,25 @@ S_ed5a07:;
 S_ed5b01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1102; goto suspend;
-			}
-			Z.ref = 1103; goto suspend;
-		}
+		if (ic <= 0) { rref = 1102; rc = Z80_MREQ; goto suspend_access; }
 S_ed5b02:;
 		PC++;
 S_ed5b03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1104; goto suspend;
-			}
-			Z.ref = 1105; goto suspend;
-		}
+		if (ic <= 0) { rref = 1104; rc = Z80_MREQ; goto suspend_access; }
 S_ed5b04:;
 		PC++;
 		Z.ea = TDAT;
 S_ed5b05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1106; goto suspend;
-			}
-			Z.ref = 1107; goto suspend;
-		}
+		if (ic <= 0) { rref = 1106; rc = Z80_MREQ; goto suspend_access; }
 S_ed5b06:;
 S_ed5b07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1108; goto suspend;
-			}
-			Z.ref = 1109; goto suspend;
-		}
+		if (ic <= 0) { rref = 1108; rc = Z80_MREQ; goto suspend_access; }
 S_ed5b08:;
 		DE = TDAT;
 		WZ = Z.ea + 1;
@@ -12197,25 +9779,13 @@ S_ed5b08:;
 S_ed5d01:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1110; goto suspend;
-			}
-			Z.ref = 1111; goto suspend;
-		}
+		if (ic <= 0) { rref = 1110; rc = Z80_MREQ; goto suspend_access; }
 S_ed5d02:;
 		SP++;
 S_ed5d03:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1112; goto suspend;
-			}
-			Z.ref = 1113; goto suspend;
-		}
+		if (ic <= 0) { rref = 1112; rc = Z80_MREQ; goto suspend_access; }
 S_ed5d04:;
 		SP++;
 		PC = TDAT;
@@ -12248,13 +9818,7 @@ S_ed5f01:;
 S_ed6001:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1115; goto suspend;
-			}
-			Z.ref = 1116; goto suspend;
-		}
+		if (ic <= 0) { rref = 1115; rc = Z80_IORQ; goto suspend_access; }
 S_ed6002:;
 		{
 			QT = 0;
@@ -12271,13 +9835,7 @@ S_ed6002:;
 S_ed6101:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1117; goto suspend;
-			}
-			Z.ref = 1118; goto suspend;
-		}
+		if (ic <= 0) { rref = 1117; rc = Z80_IORQ; goto suspend_access; }
 S_ed6102:;
 		WZ = BC + 1;
 		continue;
@@ -12336,25 +9894,13 @@ S_ed6207:;
 S_ed6301:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1126; goto suspend;
-			}
-			Z.ref = 1127; goto suspend;
-		}
+		if (ic <= 0) { rref = 1126; rc = Z80_MREQ; goto suspend_access; }
 S_ed6302:;
 		PC++;
 S_ed6303:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1128; goto suspend;
-			}
-			Z.ref = 1129; goto suspend;
-		}
+		if (ic <= 0) { rref = 1128; rc = Z80_MREQ; goto suspend_access; }
 S_ed6304:;
 		PC++;
 		Z.ea = TDAT;
@@ -12362,24 +9908,12 @@ S_ed6304:;
 S_ed6305:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1130; goto suspend;
-			}
-			Z.ref = 1131; goto suspend;
-		}
+		if (ic <= 0) { rref = 1130; rc = Z80_MREQ; goto suspend_access; }
 S_ed6306:;
 S_ed6307:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1132; goto suspend;
-			}
-			Z.ref = 1133; goto suspend;
-		}
+		if (ic <= 0) { rref = 1132; rc = Z80_MREQ; goto suspend_access; }
 S_ed6308:;
 		WZ = Z.ea + 1;
 		continue;
@@ -12390,25 +9924,13 @@ S_ed6308:;
 S_ed6501:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1134; goto suspend;
-			}
-			Z.ref = 1135; goto suspend;
-		}
+		if (ic <= 0) { rref = 1134; rc = Z80_MREQ; goto suspend_access; }
 S_ed6502:;
 		SP++;
 S_ed6503:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1136; goto suspend;
-			}
-			Z.ref = 1137; goto suspend;
-		}
+		if (ic <= 0) { rref = 1136; rc = Z80_MREQ; goto suspend_access; }
 S_ed6504:;
 		SP++;
 		PC = TDAT;
@@ -12422,13 +9944,7 @@ S_ed6504:;
 S_ed6701:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1138; goto suspend;
-			}
-			Z.ref = 1139; goto suspend;
-		}
+		if (ic <= 0) { rref = 1138; rc = Z80_MREQ; goto suspend_access; }
 S_ed6702:;
 		WZ = HL+1;
 		if (nomreq_en)
@@ -12456,13 +9972,7 @@ S_ed6706:;
 S_ed6707:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1144; goto suspend;
-			}
-			Z.ref = 1145; goto suspend;
-		}
+		if (ic <= 0) { rref = 1144; rc = Z80_MREQ; goto suspend_access; }
 S_ed6708:;
 		A = (A & 0xf0) | (TDAT_H & 0x0f);
 		{
@@ -12477,13 +9987,7 @@ S_ed6708:;
 S_ed6801:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1146; goto suspend;
-			}
-			Z.ref = 1147; goto suspend;
-		}
+		if (ic <= 0) { rref = 1146; rc = Z80_IORQ; goto suspend_access; }
 S_ed6802:;
 		{
 			QT = 0;
@@ -12500,13 +10004,7 @@ S_ed6802:;
 S_ed6901:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1148; goto suspend;
-			}
-			Z.ref = 1149; goto suspend;
-		}
+		if (ic <= 0) { rref = 1148; rc = Z80_IORQ; goto suspend_access; }
 S_ed6902:;
 		WZ = BC + 1;
 		continue;
@@ -12565,49 +10063,25 @@ S_ed6a07:;
 S_ed6b01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1157; goto suspend;
-			}
-			Z.ref = 1158; goto suspend;
-		}
+		if (ic <= 0) { rref = 1157; rc = Z80_MREQ; goto suspend_access; }
 S_ed6b02:;
 		PC++;
 S_ed6b03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1159; goto suspend;
-			}
-			Z.ref = 1160; goto suspend;
-		}
+		if (ic <= 0) { rref = 1159; rc = Z80_MREQ; goto suspend_access; }
 S_ed6b04:;
 		PC++;
 		Z.ea = TDAT;
 S_ed6b05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1161; goto suspend;
-			}
-			Z.ref = 1162; goto suspend;
-		}
+		if (ic <= 0) { rref = 1161; rc = Z80_MREQ; goto suspend_access; }
 S_ed6b06:;
 S_ed6b07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1163; goto suspend;
-			}
-			Z.ref = 1164; goto suspend;
-		}
+		if (ic <= 0) { rref = 1163; rc = Z80_MREQ; goto suspend_access; }
 S_ed6b08:;
 		HL = TDAT;
 		WZ = Z.ea + 1;
@@ -12619,25 +10093,13 @@ S_ed6b08:;
 S_ed6d01:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1165; goto suspend;
-			}
-			Z.ref = 1166; goto suspend;
-		}
+		if (ic <= 0) { rref = 1165; rc = Z80_MREQ; goto suspend_access; }
 S_ed6d02:;
 		SP++;
 S_ed6d03:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1167; goto suspend;
-			}
-			Z.ref = 1168; goto suspend;
-		}
+		if (ic <= 0) { rref = 1167; rc = Z80_MREQ; goto suspend_access; }
 S_ed6d04:;
 		SP++;
 		PC = TDAT;
@@ -12652,13 +10114,7 @@ S_ed6d04:;
 S_ed6f01:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1169; goto suspend;
-			}
-			Z.ref = 1170; goto suspend;
-		}
+		if (ic <= 0) { rref = 1169; rc = Z80_MREQ; goto suspend_access; }
 S_ed6f02:;
 		WZ = HL+1;
 		if (nomreq_en)
@@ -12686,13 +10142,7 @@ S_ed6f06:;
 S_ed6f07:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1175; goto suspend;
-			}
-			Z.ref = 1176; goto suspend;
-		}
+		if (ic <= 0) { rref = 1175; rc = Z80_MREQ; goto suspend_access; }
 S_ed6f08:;
 		A = (A & 0xf0) | (TDAT_H >> 4);
 		{
@@ -12707,13 +10157,7 @@ S_ed6f08:;
 S_ed7001:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1177; goto suspend;
-			}
-			Z.ref = 1178; goto suspend;
-		}
+		if (ic <= 0) { rref = 1177; rc = Z80_IORQ; goto suspend_access; }
 S_ed7002:;
 		{
 			QT = 0;
@@ -12729,13 +10173,7 @@ S_ed7002:;
 S_ed7101:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1179; goto suspend;
-			}
-			Z.ref = 1180; goto suspend;
-		}
+		if (ic <= 0) { rref = 1179; rc = Z80_IORQ; goto suspend_access; }
 S_ed7102:;
 		WZ = BC + 1;
 		continue;
@@ -12794,25 +10232,13 @@ S_ed7207:;
 S_ed7301:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1188; goto suspend;
-			}
-			Z.ref = 1189; goto suspend;
-		}
+		if (ic <= 0) { rref = 1188; rc = Z80_MREQ; goto suspend_access; }
 S_ed7302:;
 		PC++;
 S_ed7303:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1190; goto suspend;
-			}
-			Z.ref = 1191; goto suspend;
-		}
+		if (ic <= 0) { rref = 1190; rc = Z80_MREQ; goto suspend_access; }
 S_ed7304:;
 		PC++;
 		Z.ea = TDAT;
@@ -12820,24 +10246,12 @@ S_ed7304:;
 S_ed7305:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1192; goto suspend;
-			}
-			Z.ref = 1193; goto suspend;
-		}
+		if (ic <= 0) { rref = 1192; rc = Z80_MREQ; goto suspend_access; }
 S_ed7306:;
 S_ed7307:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1194; goto suspend;
-			}
-			Z.ref = 1195; goto suspend;
-		}
+		if (ic <= 0) { rref = 1194; rc = Z80_MREQ; goto suspend_access; }
 S_ed7308:;
 		WZ = Z.ea + 1;
 		continue;
@@ -12848,25 +10262,13 @@ S_ed7308:;
 S_ed7501:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1196; goto suspend;
-			}
-			Z.ref = 1197; goto suspend;
-		}
+		if (ic <= 0) { rref = 1196; rc = Z80_MREQ; goto suspend_access; }
 S_ed7502:;
 		SP++;
 S_ed7503:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1198; goto suspend;
-			}
-			Z.ref = 1199; goto suspend;
-		}
+		if (ic <= 0) { rref = 1198; rc = Z80_MREQ; goto suspend_access; }
 S_ed7504:;
 		SP++;
 		PC = TDAT;
@@ -12883,13 +10285,7 @@ S_ed7504:;
 S_ed7801:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1200; goto suspend;
-			}
-			Z.ref = 1201; goto suspend;
-		}
+		if (ic <= 0) { rref = 1200; rc = Z80_IORQ; goto suspend_access; }
 S_ed7802:;
 		{
 			QT = 0;
@@ -12906,13 +10302,7 @@ S_ed7802:;
 S_ed7901:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1202; goto suspend;
-			}
-			Z.ref = 1203; goto suspend;
-		}
+		if (ic <= 0) { rref = 1202; rc = Z80_IORQ; goto suspend_access; }
 S_ed7902:;
 		WZ = BC + 1;
 		continue;
@@ -12971,49 +10361,25 @@ S_ed7a07:;
 S_ed7b01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1211; goto suspend;
-			}
-			Z.ref = 1212; goto suspend;
-		}
+		if (ic <= 0) { rref = 1211; rc = Z80_MREQ; goto suspend_access; }
 S_ed7b02:;
 		PC++;
 S_ed7b03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1213; goto suspend;
-			}
-			Z.ref = 1214; goto suspend;
-		}
+		if (ic <= 0) { rref = 1213; rc = Z80_MREQ; goto suspend_access; }
 S_ed7b04:;
 		PC++;
 		Z.ea = TDAT;
 S_ed7b05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1215; goto suspend;
-			}
-			Z.ref = 1216; goto suspend;
-		}
+		if (ic <= 0) { rref = 1215; rc = Z80_MREQ; goto suspend_access; }
 S_ed7b06:;
 S_ed7b07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1217; goto suspend;
-			}
-			Z.ref = 1218; goto suspend;
-		}
+		if (ic <= 0) { rref = 1217; rc = Z80_MREQ; goto suspend_access; }
 S_ed7b08:;
 		SP = TDAT;
 		WZ = Z.ea + 1;
@@ -13025,25 +10391,13 @@ S_ed7b08:;
 S_ed7d01:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1219; goto suspend;
-			}
-			Z.ref = 1220; goto suspend;
-		}
+		if (ic <= 0) { rref = 1219; rc = Z80_MREQ; goto suspend_access; }
 S_ed7d02:;
 		SP++;
 S_ed7d03:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1221; goto suspend;
-			}
-			Z.ref = 1222; goto suspend;
-		}
+		if (ic <= 0) { rref = 1221; rc = Z80_MREQ; goto suspend_access; }
 S_ed7d04:;
 		SP++;
 		PC = TDAT;
@@ -13157,24 +10511,12 @@ S_ed7d04:;
 S_eda001:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1223; goto suspend;
-			}
-			Z.ref = 1224; goto suspend;
-		}
+		if (ic <= 0) { rref = 1223; rc = Z80_MREQ; goto suspend_access; }
 S_eda002:;
 S_eda003:;
 		WR(DE, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1225; goto suspend;
-			}
-			Z.ref = 1226; goto suspend;
-		}
+		if (ic <= 0) { rref = 1225; rc = Z80_MREQ; goto suspend_access; }
 S_eda004:;
 		if (nomreq_en)
 			NOCB(DE, 0x00, 0xff);
@@ -13202,13 +10544,7 @@ S_eda006:;
 S_eda101:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1229; goto suspend;
-			}
-			Z.ref = 1230; goto suspend;
-		}
+		if (ic <= 0) { rref = 1229; rc = Z80_MREQ; goto suspend_access; }
 S_eda102:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -13262,26 +10598,14 @@ S_eda201:;
 S_eda202:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1237; goto suspend;
-			}
-			Z.ref = 1238; goto suspend;
-		}
+		if (ic <= 0) { rref = 1237; rc = Z80_IORQ; goto suspend_access; }
 S_eda203:;
 		WZ = BC + 1;
 		B--;
 S_eda204:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1239; goto suspend;
-			}
-			Z.ref = 1240; goto suspend;
-		}
+		if (ic <= 0) { rref = 1239; rc = Z80_MREQ; goto suspend_access; }
 S_eda205:;
 		HL++;
 		const u16 t = ((C + 1) & 0xff) + TDAT8;
@@ -13306,26 +10630,14 @@ S_eda301:;
 S_eda302:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1242; goto suspend;
-			}
-			Z.ref = 1243; goto suspend;
-		}
+		if (ic <= 0) { rref = 1242; rc = Z80_MREQ; goto suspend_access; }
 S_eda303:;
 		B--;
 		WZ = BC + 1;
 S_eda304:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1244; goto suspend;
-			}
-			Z.ref = 1245; goto suspend;
-		}
+		if (ic <= 0) { rref = 1244; rc = Z80_IORQ; goto suspend_access; }
 S_eda305:;
 		HL++;
 		const u16 t = L + TDAT8;
@@ -13357,24 +10669,12 @@ S_eda305:;
 S_eda801:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1246; goto suspend;
-			}
-			Z.ref = 1247; goto suspend;
-		}
+		if (ic <= 0) { rref = 1246; rc = Z80_MREQ; goto suspend_access; }
 S_eda802:;
 S_eda803:;
 		WR(DE, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1248; goto suspend;
-			}
-			Z.ref = 1249; goto suspend;
-		}
+		if (ic <= 0) { rref = 1248; rc = Z80_MREQ; goto suspend_access; }
 S_eda804:;
 		if (nomreq_en)
 			NOCB(DE, 0x00, 0xff);
@@ -13403,13 +10703,7 @@ S_eda806:;
 S_eda901:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1252; goto suspend;
-			}
-			Z.ref = 1253; goto suspend;
-		}
+		if (ic <= 0) { rref = 1252; rc = Z80_MREQ; goto suspend_access; }
 S_eda902:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -13463,26 +10757,14 @@ S_edaa01:;
 S_edaa02:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1260; goto suspend;
-			}
-			Z.ref = 1261; goto suspend;
-		}
+		if (ic <= 0) { rref = 1260; rc = Z80_IORQ; goto suspend_access; }
 S_edaa03:;
 		WZ = BC - 1;
 		B--;
 S_edaa04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1262; goto suspend;
-			}
-			Z.ref = 1263; goto suspend;
-		}
+		if (ic <= 0) { rref = 1262; rc = Z80_MREQ; goto suspend_access; }
 S_edaa05:;
 		HL--;
 		const u16 t = ((C - 1) & 0xff) + TDAT8;
@@ -13507,26 +10789,14 @@ S_edab01:;
 S_edab02:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1265; goto suspend;
-			}
-			Z.ref = 1266; goto suspend;
-		}
+		if (ic <= 0) { rref = 1265; rc = Z80_MREQ; goto suspend_access; }
 S_edab03:;
 		B--;
 		WZ = BC - 1;
 S_edab04:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1267; goto suspend;
-			}
-			Z.ref = 1268; goto suspend;
-		}
+		if (ic <= 0) { rref = 1267; rc = Z80_IORQ; goto suspend_access; }
 S_edab05:;
 		HL--;
 		const u16 t = L + TDAT8;
@@ -13557,24 +10827,12 @@ S_edab05:;
 S_edb001:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1269; goto suspend;
-			}
-			Z.ref = 1270; goto suspend;
-		}
+		if (ic <= 0) { rref = 1269; rc = Z80_MREQ; goto suspend_access; }
 S_edb002:;
 S_edb003:;
 		WR(DE, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1271; goto suspend;
-			}
-			Z.ref = 1272; goto suspend;
-		}
+		if (ic <= 0) { rref = 1271; rc = Z80_MREQ; goto suspend_access; }
 S_edb004:;
 		if (nomreq_en)
 			NOCB(DE, 0x00, 0xff);
@@ -13632,13 +10890,7 @@ S_edb00b:;
 S_edb101:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1280; goto suspend;
-			}
-			Z.ref = 1281; goto suspend;
-		}
+		if (ic <= 0) { rref = 1280; rc = Z80_MREQ; goto suspend_access; }
 S_edb102:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -13722,26 +10974,14 @@ S_edb201:;
 S_edb202:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1293; goto suspend;
-			}
-			Z.ref = 1294; goto suspend;
-		}
+		if (ic <= 0) { rref = 1293; rc = Z80_IORQ; goto suspend_access; }
 S_edb203:;
 		WZ = BC + 1;
 		B--;
 S_edb204:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1295; goto suspend;
-			}
-			Z.ref = 1296; goto suspend;
-		}
+		if (ic <= 0) { rref = 1295; rc = Z80_MREQ; goto suspend_access; }
 S_edb205:;
 		HL++;
 		const u16 t = ((C + 1) & 0xff) + TDAT8;
@@ -13795,26 +11035,14 @@ S_edb301:;
 S_edb302:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1303; goto suspend;
-			}
-			Z.ref = 1304; goto suspend;
-		}
+		if (ic <= 0) { rref = 1303; rc = Z80_MREQ; goto suspend_access; }
 S_edb303:;
 		B--;
 		WZ = BC + 1;
 S_edb304:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1305; goto suspend;
-			}
-			Z.ref = 1306; goto suspend;
-		}
+		if (ic <= 0) { rref = 1305; rc = Z80_IORQ; goto suspend_access; }
 S_edb305:;
 		HL++;
 		const u16 t = L + TDAT8;
@@ -13875,24 +11103,12 @@ S_edb30a:;
 S_edb801:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1312; goto suspend;
-			}
-			Z.ref = 1313; goto suspend;
-		}
+		if (ic <= 0) { rref = 1312; rc = Z80_MREQ; goto suspend_access; }
 S_edb802:;
 S_edb803:;
 		WR(DE, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1314; goto suspend;
-			}
-			Z.ref = 1315; goto suspend;
-		}
+		if (ic <= 0) { rref = 1314; rc = Z80_MREQ; goto suspend_access; }
 S_edb804:;
 		if (nomreq_en)
 			NOCB(DE, 0x00, 0xff);
@@ -13951,13 +11167,7 @@ S_edb80b:;
 S_edb901:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1323; goto suspend;
-			}
-			Z.ref = 1324; goto suspend;
-		}
+		if (ic <= 0) { rref = 1323; rc = Z80_MREQ; goto suspend_access; }
 S_edb902:;
 		if (nomreq_en)
 			NOCB(HL, 0x00, 0xff);
@@ -14041,26 +11251,14 @@ S_edba01:;
 S_edba02:;
 		TDAT8 = IO_IN(BC);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1336; goto suspend;
-			}
-			Z.ref = 1337; goto suspend;
-		}
+		if (ic <= 0) { rref = 1336; rc = Z80_IORQ; goto suspend_access; }
 S_edba03:;
 		WZ = BC - 1;
 		B--;
 S_edba04:;
 		WR(HL, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1338; goto suspend;
-			}
-			Z.ref = 1339; goto suspend;
-		}
+		if (ic <= 0) { rref = 1338; rc = Z80_MREQ; goto suspend_access; }
 S_edba05:;
 		HL--;
 		const u16 t = ((C - 1) & 0xff) + TDAT8;
@@ -14114,26 +11312,14 @@ S_edbb01:;
 S_edbb02:;
 		TDAT8 = RD(HL);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1346; goto suspend;
-			}
-			Z.ref = 1347; goto suspend;
-		}
+		if (ic <= 0) { rref = 1346; rc = Z80_MREQ; goto suspend_access; }
 S_edbb03:;
 		B--;
 		WZ = BC - 1;
 S_edbb04:;
 		IO_OUT(BC, TDAT8);
 		ic -= Z80_IORQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_IORQ;
-				Z.ref = 1348; goto suspend;
-			}
-			Z.ref = 1349; goto suspend;
-		}
+		if (ic <= 0) { rref = 1348; rc = Z80_IORQ; goto suspend_access; }
 S_edbb05:;
 		HL--;
 		const u16 t = L + TDAT8;
@@ -14612,25 +11798,13 @@ S_fd1907:;
 S_fd2101:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1369; goto suspend;
-			}
-			Z.ref = 1370; goto suspend;
-		}
+		if (ic <= 0) { rref = 1369; rc = Z80_MREQ; goto suspend_access; }
 S_fd2102:;
 		PC++;
 S_fd2103:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1371; goto suspend;
-			}
-			Z.ref = 1372; goto suspend;
-		}
+		if (ic <= 0) { rref = 1371; rc = Z80_MREQ; goto suspend_access; }
 S_fd2104:;
 		PC++;
 		IY = TDAT;
@@ -14639,25 +11813,13 @@ S_fd2104:;
 S_fd2201:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1373; goto suspend;
-			}
-			Z.ref = 1374; goto suspend;
-		}
+		if (ic <= 0) { rref = 1373; rc = Z80_MREQ; goto suspend_access; }
 S_fd2202:;
 		PC++;
 S_fd2203:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1375; goto suspend;
-			}
-			Z.ref = 1376; goto suspend;
-		}
+		if (ic <= 0) { rref = 1375; rc = Z80_MREQ; goto suspend_access; }
 S_fd2204:;
 		PC++;
 		Z.ea = TDAT;
@@ -14665,24 +11827,12 @@ S_fd2204:;
 S_fd2205:;
 		WR(Z.ea, TDAT_L);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1377; goto suspend;
-			}
-			Z.ref = 1378; goto suspend;
-		}
+		if (ic <= 0) { rref = 1377; rc = Z80_MREQ; goto suspend_access; }
 S_fd2206:;
 S_fd2207:;
 		WR(Z.ea+1, TDAT_H);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1379; goto suspend;
-			}
-			Z.ref = 1380; goto suspend;
-		}
+		if (ic <= 0) { rref = 1379; rc = Z80_MREQ; goto suspend_access; }
 S_fd2208:;
 		WZ = Z.ea + 1;
 		continue;
@@ -14709,13 +11859,7 @@ S_fd2302:;
 S_fd2601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1383; goto suspend;
-			}
-			Z.ref = 1384; goto suspend;
-		}
+		if (ic <= 0) { rref = 1383; rc = Z80_MREQ; goto suspend_access; }
 S_fd2602:;
 		PC++;
 		HY = TDAT8;
@@ -14782,49 +11926,25 @@ S_fd2907:;
 S_fd2a01:;
 		TDAT_L = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1392; goto suspend;
-			}
-			Z.ref = 1393; goto suspend;
-		}
+		if (ic <= 0) { rref = 1392; rc = Z80_MREQ; goto suspend_access; }
 S_fd2a02:;
 		PC++;
 S_fd2a03:;
 		TDAT_H = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1394; goto suspend;
-			}
-			Z.ref = 1395; goto suspend;
-		}
+		if (ic <= 0) { rref = 1394; rc = Z80_MREQ; goto suspend_access; }
 S_fd2a04:;
 		PC++;
 		Z.ea = TDAT;
 S_fd2a05:;
 		TDAT_L = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1396; goto suspend;
-			}
-			Z.ref = 1397; goto suspend;
-		}
+		if (ic <= 0) { rref = 1396; rc = Z80_MREQ; goto suspend_access; }
 S_fd2a06:;
 S_fd2a07:;
 		TDAT_H = RD(Z.ea+1);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1398; goto suspend;
-			}
-			Z.ref = 1399; goto suspend;
-		}
+		if (ic <= 0) { rref = 1398; rc = Z80_MREQ; goto suspend_access; }
 S_fd2a08:;
 		IY = TDAT;
 		WZ = Z.ea + 1;
@@ -14852,13 +11972,7 @@ S_fd2b02:;
 S_fd2e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1402; goto suspend;
-			}
-			Z.ref = 1403; goto suspend;
-		}
+		if (ic <= 0) { rref = 1402; rc = Z80_MREQ; goto suspend_access; }
 S_fd2e02:;
 		PC++;
 		LY = TDAT8;
@@ -14887,13 +12001,7 @@ S_fd2e02:;
 S_fd3401:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1404; goto suspend;
-			}
-			Z.ref = 1405; goto suspend;
-		}
+		if (ic <= 0) { rref = 1404; rc = Z80_MREQ; goto suspend_access; }
 S_fd3402:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -14926,13 +12034,7 @@ S_fd3407:;
 S_fd3408:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1411; goto suspend;
-			}
-			Z.ref = 1412; goto suspend;
-		}
+		if (ic <= 0) { rref = 1411; rc = Z80_MREQ; goto suspend_access; }
 S_fd3409:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -14943,25 +12045,13 @@ S_fd340a:;
 S_fd340b:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1414; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1414; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x35:
 S_fd3501:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1415; goto suspend;
-			}
-			Z.ref = 1416; goto suspend;
-		}
+		if (ic <= 0) { rref = 1415; rc = Z80_MREQ; goto suspend_access; }
 S_fd3502:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -14994,13 +12084,7 @@ S_fd3507:;
 S_fd3508:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1422; goto suspend;
-			}
-			Z.ref = 1423; goto suspend;
-		}
+		if (ic <= 0) { rref = 1422; rc = Z80_MREQ; goto suspend_access; }
 S_fd3509:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -15011,25 +12095,13 @@ S_fd350a:;
 S_fd350b:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1425; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1425; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x36:
 S_fd3601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1426; goto suspend;
-			}
-			Z.ref = 1427; goto suspend;
-		}
+		if (ic <= 0) { rref = 1426; rc = Z80_MREQ; goto suspend_access; }
 S_fd3602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15037,13 +12109,7 @@ S_fd3602:;
 S_fd3603:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1428; goto suspend;
-			}
-			Z.ref = 1429; goto suspend;
-		}
+		if (ic <= 0) { rref = 1428; rc = Z80_MREQ; goto suspend_access; }
 S_fd3604:;
 		PC++;
 		if (nomreq_en)
@@ -15059,13 +12125,7 @@ S_fd3606:;
 S_fd3607:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1432; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1432; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x37:
 		z80i_illegal_1();
@@ -15175,13 +12235,7 @@ S_fd3907:;
 S_fd4601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1440; goto suspend;
-			}
-			Z.ref = 1441; goto suspend;
-		}
+		if (ic <= 0) { rref = 1440; rc = Z80_MREQ; goto suspend_access; }
 S_fd4602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15214,13 +12268,7 @@ S_fd4607:;
 S_fd4608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1447; goto suspend;
-			}
-			Z.ref = 1448; goto suspend;
-		}
+		if (ic <= 0) { rref = 1447; rc = Z80_MREQ; goto suspend_access; }
 S_fd4609:;
 		B = TDAT8;
 		continue;
@@ -15254,13 +12302,7 @@ S_fd4609:;
 S_fd4e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1449; goto suspend;
-			}
-			Z.ref = 1450; goto suspend;
-		}
+		if (ic <= 0) { rref = 1449; rc = Z80_MREQ; goto suspend_access; }
 S_fd4e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15293,13 +12335,7 @@ S_fd4e07:;
 S_fd4e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1456; goto suspend;
-			}
-			Z.ref = 1457; goto suspend;
-		}
+		if (ic <= 0) { rref = 1456; rc = Z80_MREQ; goto suspend_access; }
 S_fd4e09:;
 		C = TDAT8;
 		continue;
@@ -15333,13 +12369,7 @@ S_fd4e09:;
 S_fd5601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1458; goto suspend;
-			}
-			Z.ref = 1459; goto suspend;
-		}
+		if (ic <= 0) { rref = 1458; rc = Z80_MREQ; goto suspend_access; }
 S_fd5602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15372,13 +12402,7 @@ S_fd5607:;
 S_fd5608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1465; goto suspend;
-			}
-			Z.ref = 1466; goto suspend;
-		}
+		if (ic <= 0) { rref = 1465; rc = Z80_MREQ; goto suspend_access; }
 S_fd5609:;
 		D = TDAT8;
 		continue;
@@ -15412,13 +12436,7 @@ S_fd5609:;
 S_fd5e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1467; goto suspend;
-			}
-			Z.ref = 1468; goto suspend;
-		}
+		if (ic <= 0) { rref = 1467; rc = Z80_MREQ; goto suspend_access; }
 S_fd5e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15451,13 +12469,7 @@ S_fd5e07:;
 S_fd5e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1474; goto suspend;
-			}
-			Z.ref = 1475; goto suspend;
-		}
+		if (ic <= 0) { rref = 1474; rc = Z80_MREQ; goto suspend_access; }
 S_fd5e09:;
 		E = TDAT8;
 		continue;
@@ -15486,13 +12498,7 @@ S_fd5e09:;
 S_fd6601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1476; goto suspend;
-			}
-			Z.ref = 1477; goto suspend;
-		}
+		if (ic <= 0) { rref = 1476; rc = Z80_MREQ; goto suspend_access; }
 S_fd6602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15525,13 +12531,7 @@ S_fd6607:;
 S_fd6608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1483; goto suspend;
-			}
-			Z.ref = 1484; goto suspend;
-		}
+		if (ic <= 0) { rref = 1483; rc = Z80_MREQ; goto suspend_access; }
 S_fd6609:;
 		H = TDAT8;
 		continue;
@@ -15559,13 +12559,7 @@ S_fd6609:;
 S_fd6e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1485; goto suspend;
-			}
-			Z.ref = 1486; goto suspend;
-		}
+		if (ic <= 0) { rref = 1485; rc = Z80_MREQ; goto suspend_access; }
 S_fd6e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15598,13 +12592,7 @@ S_fd6e07:;
 S_fd6e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1492; goto suspend;
-			}
-			Z.ref = 1493; goto suspend;
-		}
+		if (ic <= 0) { rref = 1492; rc = Z80_MREQ; goto suspend_access; }
 S_fd6e09:;
 		L = TDAT8;
 		continue;
@@ -15615,13 +12603,7 @@ S_fd6e09:;
 S_fd7001:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1494; goto suspend;
-			}
-			Z.ref = 1495; goto suspend;
-		}
+		if (ic <= 0) { rref = 1494; rc = Z80_MREQ; goto suspend_access; }
 S_fd7002:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15655,25 +12637,13 @@ S_fd7007:;
 S_fd7008:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1501; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1501; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x71:
 S_fd7101:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1502; goto suspend;
-			}
-			Z.ref = 1503; goto suspend;
-		}
+		if (ic <= 0) { rref = 1502; rc = Z80_MREQ; goto suspend_access; }
 S_fd7102:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15707,25 +12677,13 @@ S_fd7107:;
 S_fd7108:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1509; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1509; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x72:
 S_fd7201:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1510; goto suspend;
-			}
-			Z.ref = 1511; goto suspend;
-		}
+		if (ic <= 0) { rref = 1510; rc = Z80_MREQ; goto suspend_access; }
 S_fd7202:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15759,25 +12717,13 @@ S_fd7207:;
 S_fd7208:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1517; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1517; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x73:
 S_fd7301:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1518; goto suspend;
-			}
-			Z.ref = 1519; goto suspend;
-		}
+		if (ic <= 0) { rref = 1518; rc = Z80_MREQ; goto suspend_access; }
 S_fd7302:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15811,25 +12757,13 @@ S_fd7307:;
 S_fd7308:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1525; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1525; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x74:
 S_fd7401:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1526; goto suspend;
-			}
-			Z.ref = 1527; goto suspend;
-		}
+		if (ic <= 0) { rref = 1526; rc = Z80_MREQ; goto suspend_access; }
 S_fd7402:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15863,25 +12797,13 @@ S_fd7407:;
 S_fd7408:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1533; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1533; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x75:
 S_fd7501:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1534; goto suspend;
-			}
-			Z.ref = 1535; goto suspend;
-		}
+		if (ic <= 0) { rref = 1534; rc = Z80_MREQ; goto suspend_access; }
 S_fd7502:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15915,13 +12837,7 @@ S_fd7507:;
 S_fd7508:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1541; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1541; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x76:
 		z80i_illegal_1();
@@ -15931,13 +12847,7 @@ S_fd7508:;
 S_fd7701:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1542; goto suspend;
-			}
-			Z.ref = 1543; goto suspend;
-		}
+		if (ic <= 0) { rref = 1542; rc = Z80_MREQ; goto suspend_access; }
 S_fd7702:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -15971,13 +12881,7 @@ S_fd7707:;
 S_fd7708:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1549; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1549; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x78:
 		z80i_illegal_1();
@@ -16005,13 +12909,7 @@ S_fd7708:;
 S_fd7e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1550; goto suspend;
-			}
-			Z.ref = 1551; goto suspend;
-		}
+		if (ic <= 0) { rref = 1550; rc = Z80_MREQ; goto suspend_access; }
 S_fd7e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16044,13 +12942,7 @@ S_fd7e07:;
 S_fd7e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1557; goto suspend;
-			}
-			Z.ref = 1558; goto suspend;
-		}
+		if (ic <= 0) { rref = 1557; rc = Z80_MREQ; goto suspend_access; }
 S_fd7e09:;
 		A = TDAT8;
 		continue;
@@ -16084,13 +12976,7 @@ S_fd7e09:;
 S_fd8601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1559; goto suspend;
-			}
-			Z.ref = 1560; goto suspend;
-		}
+		if (ic <= 0) { rref = 1559; rc = Z80_MREQ; goto suspend_access; }
 S_fd8602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16123,13 +13009,7 @@ S_fd8607:;
 S_fd8608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1566; goto suspend;
-			}
-			Z.ref = 1567; goto suspend;
-		}
+		if (ic <= 0) { rref = 1566; rc = Z80_MREQ; goto suspend_access; }
 S_fd8609:;
 		z80i_add_a(TDAT8);
 		continue;
@@ -16163,13 +13043,7 @@ S_fd8609:;
 S_fd8e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1568; goto suspend;
-			}
-			Z.ref = 1569; goto suspend;
-		}
+		if (ic <= 0) { rref = 1568; rc = Z80_MREQ; goto suspend_access; }
 S_fd8e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16202,13 +13076,7 @@ S_fd8e07:;
 S_fd8e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1575; goto suspend;
-			}
-			Z.ref = 1576; goto suspend;
-		}
+		if (ic <= 0) { rref = 1575; rc = Z80_MREQ; goto suspend_access; }
 S_fd8e09:;
 		z80i_adc_a(TDAT8);
 		continue;
@@ -16242,13 +13110,7 @@ S_fd8e09:;
 S_fd9601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1577; goto suspend;
-			}
-			Z.ref = 1578; goto suspend;
-		}
+		if (ic <= 0) { rref = 1577; rc = Z80_MREQ; goto suspend_access; }
 S_fd9602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16281,13 +13143,7 @@ S_fd9607:;
 S_fd9608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1584; goto suspend;
-			}
-			Z.ref = 1585; goto suspend;
-		}
+		if (ic <= 0) { rref = 1584; rc = Z80_MREQ; goto suspend_access; }
 S_fd9609:;
 		z80i_sub_a(TDAT8);
 		continue;
@@ -16321,13 +13177,7 @@ S_fd9609:;
 S_fd9e01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1586; goto suspend;
-			}
-			Z.ref = 1587; goto suspend;
-		}
+		if (ic <= 0) { rref = 1586; rc = Z80_MREQ; goto suspend_access; }
 S_fd9e02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16360,13 +13210,7 @@ S_fd9e07:;
 S_fd9e08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1593; goto suspend;
-			}
-			Z.ref = 1594; goto suspend;
-		}
+		if (ic <= 0) { rref = 1593; rc = Z80_MREQ; goto suspend_access; }
 S_fd9e09:;
 		z80i_sbc_a(TDAT8);
 		continue;
@@ -16400,13 +13244,7 @@ S_fd9e09:;
 S_fda601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1595; goto suspend;
-			}
-			Z.ref = 1596; goto suspend;
-		}
+		if (ic <= 0) { rref = 1595; rc = Z80_MREQ; goto suspend_access; }
 S_fda602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16439,13 +13277,7 @@ S_fda607:;
 S_fda608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1602; goto suspend;
-			}
-			Z.ref = 1603; goto suspend;
-		}
+		if (ic <= 0) { rref = 1602; rc = Z80_MREQ; goto suspend_access; }
 S_fda609:;
 		z80i_and_a(TDAT8);
 		continue;
@@ -16479,13 +13311,7 @@ S_fda609:;
 S_fdae01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1604; goto suspend;
-			}
-			Z.ref = 1605; goto suspend;
-		}
+		if (ic <= 0) { rref = 1604; rc = Z80_MREQ; goto suspend_access; }
 S_fdae02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16518,13 +13344,7 @@ S_fdae07:;
 S_fdae08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1611; goto suspend;
-			}
-			Z.ref = 1612; goto suspend;
-		}
+		if (ic <= 0) { rref = 1611; rc = Z80_MREQ; goto suspend_access; }
 S_fdae09:;
 		z80i_xor_a(TDAT8);
 		continue;
@@ -16558,13 +13378,7 @@ S_fdae09:;
 S_fdb601:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1613; goto suspend;
-			}
-			Z.ref = 1614; goto suspend;
-		}
+		if (ic <= 0) { rref = 1613; rc = Z80_MREQ; goto suspend_access; }
 S_fdb602:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16597,13 +13411,7 @@ S_fdb607:;
 S_fdb608:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1620; goto suspend;
-			}
-			Z.ref = 1621; goto suspend;
-		}
+		if (ic <= 0) { rref = 1620; rc = Z80_MREQ; goto suspend_access; }
 S_fdb609:;
 		z80i_or_a(TDAT8);
 		continue;
@@ -16637,13 +13445,7 @@ S_fdb609:;
 S_fdbe01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1622; goto suspend;
-			}
-			Z.ref = 1623; goto suspend;
-		}
+		if (ic <= 0) { rref = 1622; rc = Z80_MREQ; goto suspend_access; }
 S_fdbe02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16676,13 +13478,7 @@ S_fdbe07:;
 S_fdbe08:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1629; goto suspend;
-			}
-			Z.ref = 1630; goto suspend;
-		}
+		if (ic <= 0) { rref = 1629; rc = Z80_MREQ; goto suspend_access; }
 S_fdbe09:;
 		z80i_cp(TDAT8);
 		continue;
@@ -16738,13 +13534,7 @@ S_fdbe09:;
 S_fdcb01:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1631; goto suspend;
-			}
-			Z.ref = 1632; goto suspend;
-		}
+		if (ic <= 0) { rref = 1631; rc = Z80_MREQ; goto suspend_access; }
 S_fdcb02:;
 		PC++;
 		Z.ea = (u16)(IY + (s8)TDAT8);
@@ -16752,13 +13542,7 @@ S_fdcb02:;
 S_fdcb03:;
 		TDAT8 = RD_ARG();
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1633; goto suspend;
-			}
-			Z.ref = 1634; goto suspend;
-		}
+		if (ic <= 0) { rref = 1633; rc = Z80_MREQ; goto suspend_access; }
 S_fdcb04:;
 		PC++;
 		if (nomreq_en)
@@ -16861,25 +13645,13 @@ S_fdcb06:;
 S_fde101:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1637; goto suspend;
-			}
-			Z.ref = 1638; goto suspend;
-		}
+		if (ic <= 0) { rref = 1637; rc = Z80_MREQ; goto suspend_access; }
 S_fde102:;
 		SP++;
 S_fde103:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1639; goto suspend;
-			}
-			Z.ref = 1640; goto suspend;
-		}
+		if (ic <= 0) { rref = 1639; rc = Z80_MREQ; goto suspend_access; }
 S_fde104:;
 		SP++;
 		IY = TDAT;
@@ -16892,25 +13664,13 @@ S_fde104:;
 S_fde301:;
 		TDAT_L = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1641; goto suspend;
-			}
-			Z.ref = 1642; goto suspend;
-		}
+		if (ic <= 0) { rref = 1641; rc = Z80_MREQ; goto suspend_access; }
 S_fde302:;
 		SP++;
 S_fde303:;
 		TDAT_H = RD(SP);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1643; goto suspend;
-			}
-			Z.ref = 1644; goto suspend;
-		}
+		if (ic <= 0) { rref = 1643; rc = Z80_MREQ; goto suspend_access; }
 S_fde304:;
 		SP++;
 		if (nomreq_en)
@@ -16922,25 +13682,13 @@ S_fde305:;
 S_fde306:;
 		WR(SP, IY >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1646; goto suspend;
-			}
-			Z.ref = 1647; goto suspend;
-		}
+		if (ic <= 0) { rref = 1646; rc = Z80_MREQ; goto suspend_access; }
 S_fde307:;
 		SP--;
 S_fde308:;
 		WR(SP, IY);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1648; goto suspend;
-			}
-			Z.ref = 1649; goto suspend;
-		}
+		if (ic <= 0) { rref = 1648; rc = Z80_MREQ; goto suspend_access; }
 S_fde309:;
 		IY = TDAT;
 		if (nomreq_en)
@@ -16969,25 +13717,13 @@ S_fde501:;
 S_fde502:;
 		WR(SP, IY >> 8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1653; goto suspend;
-			}
-			Z.ref = 1654; goto suspend;
-		}
+		if (ic <= 0) { rref = 1653; rc = Z80_MREQ; goto suspend_access; }
 S_fde503:;
 		SP--;
 S_fde504:;
 		WR(SP, IY);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1655; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1655; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe6:
 		z80i_illegal_1();
@@ -17108,13 +13844,7 @@ T_fe:
 S_fe0001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1658; goto suspend;
-			}
-			Z.ref = 1659; goto suspend;
-		}
+		if (ic <= 0) { rref = 1658; rc = Z80_MREQ; goto suspend_access; }
 S_fe0002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17126,25 +13856,13 @@ S_fe0003:;
 S_fe0004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1661; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1661; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x01:
 S_fe0101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1662; goto suspend;
-			}
-			Z.ref = 1663; goto suspend;
-		}
+		if (ic <= 0) { rref = 1662; rc = Z80_MREQ; goto suspend_access; }
 S_fe0102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17156,25 +13874,13 @@ S_fe0103:;
 S_fe0104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1665; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1665; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x02:
 S_fe0201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1666; goto suspend;
-			}
-			Z.ref = 1667; goto suspend;
-		}
+		if (ic <= 0) { rref = 1666; rc = Z80_MREQ; goto suspend_access; }
 S_fe0202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17186,25 +13892,13 @@ S_fe0203:;
 S_fe0204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1669; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1669; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x03:
 S_fe0301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1670; goto suspend;
-			}
-			Z.ref = 1671; goto suspend;
-		}
+		if (ic <= 0) { rref = 1670; rc = Z80_MREQ; goto suspend_access; }
 S_fe0302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17216,25 +13910,13 @@ S_fe0303:;
 S_fe0304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1673; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1673; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x04:
 S_fe0401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1674; goto suspend;
-			}
-			Z.ref = 1675; goto suspend;
-		}
+		if (ic <= 0) { rref = 1674; rc = Z80_MREQ; goto suspend_access; }
 S_fe0402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17246,25 +13928,13 @@ S_fe0403:;
 S_fe0404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1677; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1677; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x05:
 S_fe0501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1678; goto suspend;
-			}
-			Z.ref = 1679; goto suspend;
-		}
+		if (ic <= 0) { rref = 1678; rc = Z80_MREQ; goto suspend_access; }
 S_fe0502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17276,25 +13946,13 @@ S_fe0503:;
 S_fe0504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1681; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1681; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x06:
 S_fe0601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1682; goto suspend;
-			}
-			Z.ref = 1683; goto suspend;
-		}
+		if (ic <= 0) { rref = 1682; rc = Z80_MREQ; goto suspend_access; }
 S_fe0602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17305,25 +13963,13 @@ S_fe0603:;
 S_fe0604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1685; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1685; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x07:
 S_fe0701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1686; goto suspend;
-			}
-			Z.ref = 1687; goto suspend;
-		}
+		if (ic <= 0) { rref = 1686; rc = Z80_MREQ; goto suspend_access; }
 S_fe0702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17335,25 +13981,13 @@ S_fe0703:;
 S_fe0704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1689; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1689; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x08:
 S_fe0801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1690; goto suspend;
-			}
-			Z.ref = 1691; goto suspend;
-		}
+		if (ic <= 0) { rref = 1690; rc = Z80_MREQ; goto suspend_access; }
 S_fe0802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17365,25 +13999,13 @@ S_fe0803:;
 S_fe0804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1693; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1693; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x09:
 S_fe0901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1694; goto suspend;
-			}
-			Z.ref = 1695; goto suspend;
-		}
+		if (ic <= 0) { rref = 1694; rc = Z80_MREQ; goto suspend_access; }
 S_fe0902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17395,25 +14017,13 @@ S_fe0903:;
 S_fe0904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1697; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1697; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0a:
 S_fe0a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1698; goto suspend;
-			}
-			Z.ref = 1699; goto suspend;
-		}
+		if (ic <= 0) { rref = 1698; rc = Z80_MREQ; goto suspend_access; }
 S_fe0a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17425,25 +14035,13 @@ S_fe0a03:;
 S_fe0a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1701; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1701; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0b:
 S_fe0b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1702; goto suspend;
-			}
-			Z.ref = 1703; goto suspend;
-		}
+		if (ic <= 0) { rref = 1702; rc = Z80_MREQ; goto suspend_access; }
 S_fe0b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17455,25 +14053,13 @@ S_fe0b03:;
 S_fe0b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1705; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1705; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0c:
 S_fe0c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1706; goto suspend;
-			}
-			Z.ref = 1707; goto suspend;
-		}
+		if (ic <= 0) { rref = 1706; rc = Z80_MREQ; goto suspend_access; }
 S_fe0c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17485,25 +14071,13 @@ S_fe0c03:;
 S_fe0c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1709; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1709; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0d:
 S_fe0d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1710; goto suspend;
-			}
-			Z.ref = 1711; goto suspend;
-		}
+		if (ic <= 0) { rref = 1710; rc = Z80_MREQ; goto suspend_access; }
 S_fe0d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17515,25 +14089,13 @@ S_fe0d03:;
 S_fe0d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1713; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1713; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0e:
 S_fe0e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1714; goto suspend;
-			}
-			Z.ref = 1715; goto suspend;
-		}
+		if (ic <= 0) { rref = 1714; rc = Z80_MREQ; goto suspend_access; }
 S_fe0e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17544,25 +14106,13 @@ S_fe0e03:;
 S_fe0e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1717; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1717; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x0f:
 S_fe0f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1718; goto suspend;
-			}
-			Z.ref = 1719; goto suspend;
-		}
+		if (ic <= 0) { rref = 1718; rc = Z80_MREQ; goto suspend_access; }
 S_fe0f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17574,25 +14124,13 @@ S_fe0f03:;
 S_fe0f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1721; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1721; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x10:
 S_fe1001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1722; goto suspend;
-			}
-			Z.ref = 1723; goto suspend;
-		}
+		if (ic <= 0) { rref = 1722; rc = Z80_MREQ; goto suspend_access; }
 S_fe1002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17604,25 +14142,13 @@ S_fe1003:;
 S_fe1004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1725; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1725; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x11:
 S_fe1101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1726; goto suspend;
-			}
-			Z.ref = 1727; goto suspend;
-		}
+		if (ic <= 0) { rref = 1726; rc = Z80_MREQ; goto suspend_access; }
 S_fe1102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17634,25 +14160,13 @@ S_fe1103:;
 S_fe1104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1729; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1729; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x12:
 S_fe1201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1730; goto suspend;
-			}
-			Z.ref = 1731; goto suspend;
-		}
+		if (ic <= 0) { rref = 1730; rc = Z80_MREQ; goto suspend_access; }
 S_fe1202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17664,25 +14178,13 @@ S_fe1203:;
 S_fe1204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1733; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1733; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x13:
 S_fe1301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1734; goto suspend;
-			}
-			Z.ref = 1735; goto suspend;
-		}
+		if (ic <= 0) { rref = 1734; rc = Z80_MREQ; goto suspend_access; }
 S_fe1302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17694,25 +14196,13 @@ S_fe1303:;
 S_fe1304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1737; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1737; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x14:
 S_fe1401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1738; goto suspend;
-			}
-			Z.ref = 1739; goto suspend;
-		}
+		if (ic <= 0) { rref = 1738; rc = Z80_MREQ; goto suspend_access; }
 S_fe1402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17724,25 +14214,13 @@ S_fe1403:;
 S_fe1404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1741; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1741; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x15:
 S_fe1501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1742; goto suspend;
-			}
-			Z.ref = 1743; goto suspend;
-		}
+		if (ic <= 0) { rref = 1742; rc = Z80_MREQ; goto suspend_access; }
 S_fe1502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17754,25 +14232,13 @@ S_fe1503:;
 S_fe1504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1745; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1745; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x16:
 S_fe1601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1746; goto suspend;
-			}
-			Z.ref = 1747; goto suspend;
-		}
+		if (ic <= 0) { rref = 1746; rc = Z80_MREQ; goto suspend_access; }
 S_fe1602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17783,25 +14249,13 @@ S_fe1603:;
 S_fe1604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1749; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1749; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x17:
 S_fe1701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1750; goto suspend;
-			}
-			Z.ref = 1751; goto suspend;
-		}
+		if (ic <= 0) { rref = 1750; rc = Z80_MREQ; goto suspend_access; }
 S_fe1702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17813,25 +14267,13 @@ S_fe1703:;
 S_fe1704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1753; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1753; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x18:
 S_fe1801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1754; goto suspend;
-			}
-			Z.ref = 1755; goto suspend;
-		}
+		if (ic <= 0) { rref = 1754; rc = Z80_MREQ; goto suspend_access; }
 S_fe1802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17843,25 +14285,13 @@ S_fe1803:;
 S_fe1804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1757; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1757; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x19:
 S_fe1901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1758; goto suspend;
-			}
-			Z.ref = 1759; goto suspend;
-		}
+		if (ic <= 0) { rref = 1758; rc = Z80_MREQ; goto suspend_access; }
 S_fe1902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17873,25 +14303,13 @@ S_fe1903:;
 S_fe1904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1761; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1761; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1a:
 S_fe1a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1762; goto suspend;
-			}
-			Z.ref = 1763; goto suspend;
-		}
+		if (ic <= 0) { rref = 1762; rc = Z80_MREQ; goto suspend_access; }
 S_fe1a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17903,25 +14321,13 @@ S_fe1a03:;
 S_fe1a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1765; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1765; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1b:
 S_fe1b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1766; goto suspend;
-			}
-			Z.ref = 1767; goto suspend;
-		}
+		if (ic <= 0) { rref = 1766; rc = Z80_MREQ; goto suspend_access; }
 S_fe1b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17933,25 +14339,13 @@ S_fe1b03:;
 S_fe1b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1769; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1769; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1c:
 S_fe1c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1770; goto suspend;
-			}
-			Z.ref = 1771; goto suspend;
-		}
+		if (ic <= 0) { rref = 1770; rc = Z80_MREQ; goto suspend_access; }
 S_fe1c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17963,25 +14357,13 @@ S_fe1c03:;
 S_fe1c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1773; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1773; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1d:
 S_fe1d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1774; goto suspend;
-			}
-			Z.ref = 1775; goto suspend;
-		}
+		if (ic <= 0) { rref = 1774; rc = Z80_MREQ; goto suspend_access; }
 S_fe1d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -17993,25 +14375,13 @@ S_fe1d03:;
 S_fe1d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1777; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1777; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1e:
 S_fe1e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1778; goto suspend;
-			}
-			Z.ref = 1779; goto suspend;
-		}
+		if (ic <= 0) { rref = 1778; rc = Z80_MREQ; goto suspend_access; }
 S_fe1e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18022,25 +14392,13 @@ S_fe1e03:;
 S_fe1e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1781; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1781; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x1f:
 S_fe1f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1782; goto suspend;
-			}
-			Z.ref = 1783; goto suspend;
-		}
+		if (ic <= 0) { rref = 1782; rc = Z80_MREQ; goto suspend_access; }
 S_fe1f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18052,25 +14410,13 @@ S_fe1f03:;
 S_fe1f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1785; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1785; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x20:
 S_fe2001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1786; goto suspend;
-			}
-			Z.ref = 1787; goto suspend;
-		}
+		if (ic <= 0) { rref = 1786; rc = Z80_MREQ; goto suspend_access; }
 S_fe2002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18082,25 +14428,13 @@ S_fe2003:;
 S_fe2004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1789; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1789; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x21:
 S_fe2101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1790; goto suspend;
-			}
-			Z.ref = 1791; goto suspend;
-		}
+		if (ic <= 0) { rref = 1790; rc = Z80_MREQ; goto suspend_access; }
 S_fe2102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18112,25 +14446,13 @@ S_fe2103:;
 S_fe2104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1793; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1793; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x22:
 S_fe2201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1794; goto suspend;
-			}
-			Z.ref = 1795; goto suspend;
-		}
+		if (ic <= 0) { rref = 1794; rc = Z80_MREQ; goto suspend_access; }
 S_fe2202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18142,25 +14464,13 @@ S_fe2203:;
 S_fe2204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1797; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1797; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x23:
 S_fe2301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1798; goto suspend;
-			}
-			Z.ref = 1799; goto suspend;
-		}
+		if (ic <= 0) { rref = 1798; rc = Z80_MREQ; goto suspend_access; }
 S_fe2302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18172,25 +14482,13 @@ S_fe2303:;
 S_fe2304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1801; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1801; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x24:
 S_fe2401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1802; goto suspend;
-			}
-			Z.ref = 1803; goto suspend;
-		}
+		if (ic <= 0) { rref = 1802; rc = Z80_MREQ; goto suspend_access; }
 S_fe2402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18202,25 +14500,13 @@ S_fe2403:;
 S_fe2404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1805; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1805; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x25:
 S_fe2501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1806; goto suspend;
-			}
-			Z.ref = 1807; goto suspend;
-		}
+		if (ic <= 0) { rref = 1806; rc = Z80_MREQ; goto suspend_access; }
 S_fe2502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18232,25 +14518,13 @@ S_fe2503:;
 S_fe2504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1809; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1809; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x26:
 S_fe2601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1810; goto suspend;
-			}
-			Z.ref = 1811; goto suspend;
-		}
+		if (ic <= 0) { rref = 1810; rc = Z80_MREQ; goto suspend_access; }
 S_fe2602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18261,25 +14535,13 @@ S_fe2603:;
 S_fe2604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1813; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1813; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x27:
 S_fe2701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1814; goto suspend;
-			}
-			Z.ref = 1815; goto suspend;
-		}
+		if (ic <= 0) { rref = 1814; rc = Z80_MREQ; goto suspend_access; }
 S_fe2702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18291,25 +14553,13 @@ S_fe2703:;
 S_fe2704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1817; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1817; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x28:
 S_fe2801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1818; goto suspend;
-			}
-			Z.ref = 1819; goto suspend;
-		}
+		if (ic <= 0) { rref = 1818; rc = Z80_MREQ; goto suspend_access; }
 S_fe2802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18321,25 +14571,13 @@ S_fe2803:;
 S_fe2804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1821; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1821; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x29:
 S_fe2901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1822; goto suspend;
-			}
-			Z.ref = 1823; goto suspend;
-		}
+		if (ic <= 0) { rref = 1822; rc = Z80_MREQ; goto suspend_access; }
 S_fe2902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18351,25 +14589,13 @@ S_fe2903:;
 S_fe2904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1825; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1825; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2a:
 S_fe2a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1826; goto suspend;
-			}
-			Z.ref = 1827; goto suspend;
-		}
+		if (ic <= 0) { rref = 1826; rc = Z80_MREQ; goto suspend_access; }
 S_fe2a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18381,25 +14607,13 @@ S_fe2a03:;
 S_fe2a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1829; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1829; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2b:
 S_fe2b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1830; goto suspend;
-			}
-			Z.ref = 1831; goto suspend;
-		}
+		if (ic <= 0) { rref = 1830; rc = Z80_MREQ; goto suspend_access; }
 S_fe2b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18411,25 +14625,13 @@ S_fe2b03:;
 S_fe2b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1833; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1833; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2c:
 S_fe2c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1834; goto suspend;
-			}
-			Z.ref = 1835; goto suspend;
-		}
+		if (ic <= 0) { rref = 1834; rc = Z80_MREQ; goto suspend_access; }
 S_fe2c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18441,25 +14643,13 @@ S_fe2c03:;
 S_fe2c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1837; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1837; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2d:
 S_fe2d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1838; goto suspend;
-			}
-			Z.ref = 1839; goto suspend;
-		}
+		if (ic <= 0) { rref = 1838; rc = Z80_MREQ; goto suspend_access; }
 S_fe2d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18471,25 +14661,13 @@ S_fe2d03:;
 S_fe2d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1841; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1841; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2e:
 S_fe2e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1842; goto suspend;
-			}
-			Z.ref = 1843; goto suspend;
-		}
+		if (ic <= 0) { rref = 1842; rc = Z80_MREQ; goto suspend_access; }
 S_fe2e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18500,25 +14678,13 @@ S_fe2e03:;
 S_fe2e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1845; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1845; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x2f:
 S_fe2f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1846; goto suspend;
-			}
-			Z.ref = 1847; goto suspend;
-		}
+		if (ic <= 0) { rref = 1846; rc = Z80_MREQ; goto suspend_access; }
 S_fe2f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18530,25 +14696,13 @@ S_fe2f03:;
 S_fe2f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1849; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1849; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x30:
 S_fe3001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1850; goto suspend;
-			}
-			Z.ref = 1851; goto suspend;
-		}
+		if (ic <= 0) { rref = 1850; rc = Z80_MREQ; goto suspend_access; }
 S_fe3002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18560,25 +14714,13 @@ S_fe3003:;
 S_fe3004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1853; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1853; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x31:
 S_fe3101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1854; goto suspend;
-			}
-			Z.ref = 1855; goto suspend;
-		}
+		if (ic <= 0) { rref = 1854; rc = Z80_MREQ; goto suspend_access; }
 S_fe3102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18590,25 +14732,13 @@ S_fe3103:;
 S_fe3104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1857; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1857; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x32:
 S_fe3201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1858; goto suspend;
-			}
-			Z.ref = 1859; goto suspend;
-		}
+		if (ic <= 0) { rref = 1858; rc = Z80_MREQ; goto suspend_access; }
 S_fe3202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18620,25 +14750,13 @@ S_fe3203:;
 S_fe3204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1861; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1861; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x33:
 S_fe3301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1862; goto suspend;
-			}
-			Z.ref = 1863; goto suspend;
-		}
+		if (ic <= 0) { rref = 1862; rc = Z80_MREQ; goto suspend_access; }
 S_fe3302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18650,25 +14768,13 @@ S_fe3303:;
 S_fe3304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1865; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1865; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x34:
 S_fe3401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1866; goto suspend;
-			}
-			Z.ref = 1867; goto suspend;
-		}
+		if (ic <= 0) { rref = 1866; rc = Z80_MREQ; goto suspend_access; }
 S_fe3402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18680,25 +14786,13 @@ S_fe3403:;
 S_fe3404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1869; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1869; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x35:
 S_fe3501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1870; goto suspend;
-			}
-			Z.ref = 1871; goto suspend;
-		}
+		if (ic <= 0) { rref = 1870; rc = Z80_MREQ; goto suspend_access; }
 S_fe3502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18710,25 +14804,13 @@ S_fe3503:;
 S_fe3504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1873; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1873; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x36:
 S_fe3601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1874; goto suspend;
-			}
-			Z.ref = 1875; goto suspend;
-		}
+		if (ic <= 0) { rref = 1874; rc = Z80_MREQ; goto suspend_access; }
 S_fe3602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18739,25 +14821,13 @@ S_fe3603:;
 S_fe3604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1877; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1877; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x37:
 S_fe3701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1878; goto suspend;
-			}
-			Z.ref = 1879; goto suspend;
-		}
+		if (ic <= 0) { rref = 1878; rc = Z80_MREQ; goto suspend_access; }
 S_fe3702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18769,25 +14839,13 @@ S_fe3703:;
 S_fe3704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1881; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1881; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x38:
 S_fe3801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1882; goto suspend;
-			}
-			Z.ref = 1883; goto suspend;
-		}
+		if (ic <= 0) { rref = 1882; rc = Z80_MREQ; goto suspend_access; }
 S_fe3802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18799,25 +14857,13 @@ S_fe3803:;
 S_fe3804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1885; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1885; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x39:
 S_fe3901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1886; goto suspend;
-			}
-			Z.ref = 1887; goto suspend;
-		}
+		if (ic <= 0) { rref = 1886; rc = Z80_MREQ; goto suspend_access; }
 S_fe3902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18829,25 +14875,13 @@ S_fe3903:;
 S_fe3904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1889; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1889; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3a:
 S_fe3a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1890; goto suspend;
-			}
-			Z.ref = 1891; goto suspend;
-		}
+		if (ic <= 0) { rref = 1890; rc = Z80_MREQ; goto suspend_access; }
 S_fe3a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18859,25 +14893,13 @@ S_fe3a03:;
 S_fe3a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1893; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1893; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3b:
 S_fe3b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1894; goto suspend;
-			}
-			Z.ref = 1895; goto suspend;
-		}
+		if (ic <= 0) { rref = 1894; rc = Z80_MREQ; goto suspend_access; }
 S_fe3b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18889,25 +14911,13 @@ S_fe3b03:;
 S_fe3b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1897; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1897; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3c:
 S_fe3c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1898; goto suspend;
-			}
-			Z.ref = 1899; goto suspend;
-		}
+		if (ic <= 0) { rref = 1898; rc = Z80_MREQ; goto suspend_access; }
 S_fe3c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18919,25 +14929,13 @@ S_fe3c03:;
 S_fe3c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1901; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1901; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3d:
 S_fe3d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1902; goto suspend;
-			}
-			Z.ref = 1903; goto suspend;
-		}
+		if (ic <= 0) { rref = 1902; rc = Z80_MREQ; goto suspend_access; }
 S_fe3d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18949,25 +14947,13 @@ S_fe3d03:;
 S_fe3d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1905; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1905; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3e:
 S_fe3e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1906; goto suspend;
-			}
-			Z.ref = 1907; goto suspend;
-		}
+		if (ic <= 0) { rref = 1906; rc = Z80_MREQ; goto suspend_access; }
 S_fe3e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -18978,25 +14964,13 @@ S_fe3e03:;
 S_fe3e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1909; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1909; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x3f:
 S_fe3f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1910; goto suspend;
-			}
-			Z.ref = 1911; goto suspend;
-		}
+		if (ic <= 0) { rref = 1910; rc = Z80_MREQ; goto suspend_access; }
 S_fe3f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19008,13 +14982,7 @@ S_fe3f03:;
 S_fe3f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1913; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1913; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x40:
 		goto O_fe46;
@@ -19038,13 +15006,7 @@ S_fe3f04:;
 S_fe4601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1914; goto suspend;
-			}
-			Z.ref = 1915; goto suspend;
-		}
+		if (ic <= 0) { rref = 1914; rc = Z80_MREQ; goto suspend_access; }
 S_fe4602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19078,13 +15040,7 @@ S_fe4603:;
 S_fe4e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1917; goto suspend;
-			}
-			Z.ref = 1918; goto suspend;
-		}
+		if (ic <= 0) { rref = 1917; rc = Z80_MREQ; goto suspend_access; }
 S_fe4e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19118,13 +15074,7 @@ S_fe4e03:;
 S_fe5601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1920; goto suspend;
-			}
-			Z.ref = 1921; goto suspend;
-		}
+		if (ic <= 0) { rref = 1920; rc = Z80_MREQ; goto suspend_access; }
 S_fe5602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19158,13 +15108,7 @@ S_fe5603:;
 S_fe5e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1923; goto suspend;
-			}
-			Z.ref = 1924; goto suspend;
-		}
+		if (ic <= 0) { rref = 1923; rc = Z80_MREQ; goto suspend_access; }
 S_fe5e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19198,13 +15142,7 @@ S_fe5e03:;
 S_fe6601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1926; goto suspend;
-			}
-			Z.ref = 1927; goto suspend;
-		}
+		if (ic <= 0) { rref = 1926; rc = Z80_MREQ; goto suspend_access; }
 S_fe6602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19238,13 +15176,7 @@ S_fe6603:;
 S_fe6e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1929; goto suspend;
-			}
-			Z.ref = 1930; goto suspend;
-		}
+		if (ic <= 0) { rref = 1929; rc = Z80_MREQ; goto suspend_access; }
 S_fe6e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19278,13 +15210,7 @@ S_fe6e03:;
 S_fe7601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1932; goto suspend;
-			}
-			Z.ref = 1933; goto suspend;
-		}
+		if (ic <= 0) { rref = 1932; rc = Z80_MREQ; goto suspend_access; }
 S_fe7602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19318,13 +15244,7 @@ S_fe7603:;
 S_fe7e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1935; goto suspend;
-			}
-			Z.ref = 1936; goto suspend;
-		}
+		if (ic <= 0) { rref = 1935; rc = Z80_MREQ; goto suspend_access; }
 S_fe7e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19340,13 +15260,7 @@ S_fe7e03:;
 S_fe8001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1938; goto suspend;
-			}
-			Z.ref = 1939; goto suspend;
-		}
+		if (ic <= 0) { rref = 1938; rc = Z80_MREQ; goto suspend_access; }
 S_fe8002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19358,25 +15272,13 @@ S_fe8003:;
 S_fe8004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1941; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1941; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x81:
 S_fe8101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1942; goto suspend;
-			}
-			Z.ref = 1943; goto suspend;
-		}
+		if (ic <= 0) { rref = 1942; rc = Z80_MREQ; goto suspend_access; }
 S_fe8102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19388,25 +15290,13 @@ S_fe8103:;
 S_fe8104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1945; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1945; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x82:
 S_fe8201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1946; goto suspend;
-			}
-			Z.ref = 1947; goto suspend;
-		}
+		if (ic <= 0) { rref = 1946; rc = Z80_MREQ; goto suspend_access; }
 S_fe8202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19418,25 +15308,13 @@ S_fe8203:;
 S_fe8204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1949; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1949; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x83:
 S_fe8301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1950; goto suspend;
-			}
-			Z.ref = 1951; goto suspend;
-		}
+		if (ic <= 0) { rref = 1950; rc = Z80_MREQ; goto suspend_access; }
 S_fe8302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19448,25 +15326,13 @@ S_fe8303:;
 S_fe8304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1953; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1953; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x84:
 S_fe8401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1954; goto suspend;
-			}
-			Z.ref = 1955; goto suspend;
-		}
+		if (ic <= 0) { rref = 1954; rc = Z80_MREQ; goto suspend_access; }
 S_fe8402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19478,25 +15344,13 @@ S_fe8403:;
 S_fe8404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1957; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1957; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x85:
 S_fe8501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1958; goto suspend;
-			}
-			Z.ref = 1959; goto suspend;
-		}
+		if (ic <= 0) { rref = 1958; rc = Z80_MREQ; goto suspend_access; }
 S_fe8502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19508,25 +15362,13 @@ S_fe8503:;
 S_fe8504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1961; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1961; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x86:
 S_fe8601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1962; goto suspend;
-			}
-			Z.ref = 1963; goto suspend;
-		}
+		if (ic <= 0) { rref = 1962; rc = Z80_MREQ; goto suspend_access; }
 S_fe8602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19537,25 +15379,13 @@ S_fe8603:;
 S_fe8604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1965; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1965; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x87:
 S_fe8701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1966; goto suspend;
-			}
-			Z.ref = 1967; goto suspend;
-		}
+		if (ic <= 0) { rref = 1966; rc = Z80_MREQ; goto suspend_access; }
 S_fe8702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19567,25 +15397,13 @@ S_fe8703:;
 S_fe8704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1969; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1969; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x88:
 S_fe8801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1970; goto suspend;
-			}
-			Z.ref = 1971; goto suspend;
-		}
+		if (ic <= 0) { rref = 1970; rc = Z80_MREQ; goto suspend_access; }
 S_fe8802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19597,25 +15415,13 @@ S_fe8803:;
 S_fe8804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1973; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1973; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x89:
 S_fe8901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1974; goto suspend;
-			}
-			Z.ref = 1975; goto suspend;
-		}
+		if (ic <= 0) { rref = 1974; rc = Z80_MREQ; goto suspend_access; }
 S_fe8902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19627,25 +15433,13 @@ S_fe8903:;
 S_fe8904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1977; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1977; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8a:
 S_fe8a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1978; goto suspend;
-			}
-			Z.ref = 1979; goto suspend;
-		}
+		if (ic <= 0) { rref = 1978; rc = Z80_MREQ; goto suspend_access; }
 S_fe8a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19657,25 +15451,13 @@ S_fe8a03:;
 S_fe8a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1981; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1981; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8b:
 S_fe8b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1982; goto suspend;
-			}
-			Z.ref = 1983; goto suspend;
-		}
+		if (ic <= 0) { rref = 1982; rc = Z80_MREQ; goto suspend_access; }
 S_fe8b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19687,25 +15469,13 @@ S_fe8b03:;
 S_fe8b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1985; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1985; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8c:
 S_fe8c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1986; goto suspend;
-			}
-			Z.ref = 1987; goto suspend;
-		}
+		if (ic <= 0) { rref = 1986; rc = Z80_MREQ; goto suspend_access; }
 S_fe8c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19717,25 +15487,13 @@ S_fe8c03:;
 S_fe8c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1989; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1989; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8d:
 S_fe8d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1990; goto suspend;
-			}
-			Z.ref = 1991; goto suspend;
-		}
+		if (ic <= 0) { rref = 1990; rc = Z80_MREQ; goto suspend_access; }
 S_fe8d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19747,25 +15505,13 @@ S_fe8d03:;
 S_fe8d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1993; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1993; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8e:
 S_fe8e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1994; goto suspend;
-			}
-			Z.ref = 1995; goto suspend;
-		}
+		if (ic <= 0) { rref = 1994; rc = Z80_MREQ; goto suspend_access; }
 S_fe8e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19776,25 +15522,13 @@ S_fe8e03:;
 S_fe8e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1997; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 1997; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x8f:
 S_fe8f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 1998; goto suspend;
-			}
-			Z.ref = 1999; goto suspend;
-		}
+		if (ic <= 0) { rref = 1998; rc = Z80_MREQ; goto suspend_access; }
 S_fe8f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19806,25 +15540,13 @@ S_fe8f03:;
 S_fe8f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2001; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2001; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x90:
 S_fe9001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2002; goto suspend;
-			}
-			Z.ref = 2003; goto suspend;
-		}
+		if (ic <= 0) { rref = 2002; rc = Z80_MREQ; goto suspend_access; }
 S_fe9002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19836,25 +15558,13 @@ S_fe9003:;
 S_fe9004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2005; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2005; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x91:
 S_fe9101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2006; goto suspend;
-			}
-			Z.ref = 2007; goto suspend;
-		}
+		if (ic <= 0) { rref = 2006; rc = Z80_MREQ; goto suspend_access; }
 S_fe9102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19866,25 +15576,13 @@ S_fe9103:;
 S_fe9104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2009; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2009; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x92:
 S_fe9201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2010; goto suspend;
-			}
-			Z.ref = 2011; goto suspend;
-		}
+		if (ic <= 0) { rref = 2010; rc = Z80_MREQ; goto suspend_access; }
 S_fe9202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19896,25 +15594,13 @@ S_fe9203:;
 S_fe9204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2013; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2013; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x93:
 S_fe9301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2014; goto suspend;
-			}
-			Z.ref = 2015; goto suspend;
-		}
+		if (ic <= 0) { rref = 2014; rc = Z80_MREQ; goto suspend_access; }
 S_fe9302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19926,25 +15612,13 @@ S_fe9303:;
 S_fe9304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2017; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2017; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x94:
 S_fe9401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2018; goto suspend;
-			}
-			Z.ref = 2019; goto suspend;
-		}
+		if (ic <= 0) { rref = 2018; rc = Z80_MREQ; goto suspend_access; }
 S_fe9402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19956,25 +15630,13 @@ S_fe9403:;
 S_fe9404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2021; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2021; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x95:
 S_fe9501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2022; goto suspend;
-			}
-			Z.ref = 2023; goto suspend;
-		}
+		if (ic <= 0) { rref = 2022; rc = Z80_MREQ; goto suspend_access; }
 S_fe9502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -19986,25 +15648,13 @@ S_fe9503:;
 S_fe9504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2025; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2025; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x96:
 S_fe9601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2026; goto suspend;
-			}
-			Z.ref = 2027; goto suspend;
-		}
+		if (ic <= 0) { rref = 2026; rc = Z80_MREQ; goto suspend_access; }
 S_fe9602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20015,25 +15665,13 @@ S_fe9603:;
 S_fe9604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2029; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2029; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x97:
 S_fe9701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2030; goto suspend;
-			}
-			Z.ref = 2031; goto suspend;
-		}
+		if (ic <= 0) { rref = 2030; rc = Z80_MREQ; goto suspend_access; }
 S_fe9702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20045,25 +15683,13 @@ S_fe9703:;
 S_fe9704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2033; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2033; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x98:
 S_fe9801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2034; goto suspend;
-			}
-			Z.ref = 2035; goto suspend;
-		}
+		if (ic <= 0) { rref = 2034; rc = Z80_MREQ; goto suspend_access; }
 S_fe9802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20075,25 +15701,13 @@ S_fe9803:;
 S_fe9804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2037; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2037; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x99:
 S_fe9901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2038; goto suspend;
-			}
-			Z.ref = 2039; goto suspend;
-		}
+		if (ic <= 0) { rref = 2038; rc = Z80_MREQ; goto suspend_access; }
 S_fe9902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20105,25 +15719,13 @@ S_fe9903:;
 S_fe9904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2041; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2041; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9a:
 S_fe9a01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2042; goto suspend;
-			}
-			Z.ref = 2043; goto suspend;
-		}
+		if (ic <= 0) { rref = 2042; rc = Z80_MREQ; goto suspend_access; }
 S_fe9a02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20135,25 +15737,13 @@ S_fe9a03:;
 S_fe9a04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2045; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2045; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9b:
 S_fe9b01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2046; goto suspend;
-			}
-			Z.ref = 2047; goto suspend;
-		}
+		if (ic <= 0) { rref = 2046; rc = Z80_MREQ; goto suspend_access; }
 S_fe9b02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20165,25 +15755,13 @@ S_fe9b03:;
 S_fe9b04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2049; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2049; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9c:
 S_fe9c01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2050; goto suspend;
-			}
-			Z.ref = 2051; goto suspend;
-		}
+		if (ic <= 0) { rref = 2050; rc = Z80_MREQ; goto suspend_access; }
 S_fe9c02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20195,25 +15773,13 @@ S_fe9c03:;
 S_fe9c04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2053; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2053; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9d:
 S_fe9d01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2054; goto suspend;
-			}
-			Z.ref = 2055; goto suspend;
-		}
+		if (ic <= 0) { rref = 2054; rc = Z80_MREQ; goto suspend_access; }
 S_fe9d02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20225,25 +15791,13 @@ S_fe9d03:;
 S_fe9d04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2057; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2057; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9e:
 S_fe9e01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2058; goto suspend;
-			}
-			Z.ref = 2059; goto suspend;
-		}
+		if (ic <= 0) { rref = 2058; rc = Z80_MREQ; goto suspend_access; }
 S_fe9e02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20254,25 +15808,13 @@ S_fe9e03:;
 S_fe9e04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2061; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2061; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0x9f:
 S_fe9f01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2062; goto suspend;
-			}
-			Z.ref = 2063; goto suspend;
-		}
+		if (ic <= 0) { rref = 2062; rc = Z80_MREQ; goto suspend_access; }
 S_fe9f02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20284,25 +15826,13 @@ S_fe9f03:;
 S_fe9f04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2065; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2065; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa0:
 S_fea001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2066; goto suspend;
-			}
-			Z.ref = 2067; goto suspend;
-		}
+		if (ic <= 0) { rref = 2066; rc = Z80_MREQ; goto suspend_access; }
 S_fea002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20314,25 +15844,13 @@ S_fea003:;
 S_fea004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2069; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2069; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa1:
 S_fea101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2070; goto suspend;
-			}
-			Z.ref = 2071; goto suspend;
-		}
+		if (ic <= 0) { rref = 2070; rc = Z80_MREQ; goto suspend_access; }
 S_fea102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20344,25 +15862,13 @@ S_fea103:;
 S_fea104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2073; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2073; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa2:
 S_fea201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2074; goto suspend;
-			}
-			Z.ref = 2075; goto suspend;
-		}
+		if (ic <= 0) { rref = 2074; rc = Z80_MREQ; goto suspend_access; }
 S_fea202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20374,25 +15880,13 @@ S_fea203:;
 S_fea204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2077; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2077; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa3:
 S_fea301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2078; goto suspend;
-			}
-			Z.ref = 2079; goto suspend;
-		}
+		if (ic <= 0) { rref = 2078; rc = Z80_MREQ; goto suspend_access; }
 S_fea302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20404,25 +15898,13 @@ S_fea303:;
 S_fea304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2081; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2081; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa4:
 S_fea401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2082; goto suspend;
-			}
-			Z.ref = 2083; goto suspend;
-		}
+		if (ic <= 0) { rref = 2082; rc = Z80_MREQ; goto suspend_access; }
 S_fea402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20434,25 +15916,13 @@ S_fea403:;
 S_fea404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2085; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2085; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa5:
 S_fea501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2086; goto suspend;
-			}
-			Z.ref = 2087; goto suspend;
-		}
+		if (ic <= 0) { rref = 2086; rc = Z80_MREQ; goto suspend_access; }
 S_fea502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20464,25 +15934,13 @@ S_fea503:;
 S_fea504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2089; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2089; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa6:
 S_fea601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2090; goto suspend;
-			}
-			Z.ref = 2091; goto suspend;
-		}
+		if (ic <= 0) { rref = 2090; rc = Z80_MREQ; goto suspend_access; }
 S_fea602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20493,25 +15951,13 @@ S_fea603:;
 S_fea604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2093; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2093; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa7:
 S_fea701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2094; goto suspend;
-			}
-			Z.ref = 2095; goto suspend;
-		}
+		if (ic <= 0) { rref = 2094; rc = Z80_MREQ; goto suspend_access; }
 S_fea702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20523,25 +15969,13 @@ S_fea703:;
 S_fea704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2097; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2097; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa8:
 S_fea801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2098; goto suspend;
-			}
-			Z.ref = 2099; goto suspend;
-		}
+		if (ic <= 0) { rref = 2098; rc = Z80_MREQ; goto suspend_access; }
 S_fea802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20553,25 +15987,13 @@ S_fea803:;
 S_fea804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2101; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2101; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xa9:
 S_fea901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2102; goto suspend;
-			}
-			Z.ref = 2103; goto suspend;
-		}
+		if (ic <= 0) { rref = 2102; rc = Z80_MREQ; goto suspend_access; }
 S_fea902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20583,25 +16005,13 @@ S_fea903:;
 S_fea904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2105; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2105; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xaa:
 S_feaa01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2106; goto suspend;
-			}
-			Z.ref = 2107; goto suspend;
-		}
+		if (ic <= 0) { rref = 2106; rc = Z80_MREQ; goto suspend_access; }
 S_feaa02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20613,25 +16023,13 @@ S_feaa03:;
 S_feaa04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2109; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2109; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xab:
 S_feab01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2110; goto suspend;
-			}
-			Z.ref = 2111; goto suspend;
-		}
+		if (ic <= 0) { rref = 2110; rc = Z80_MREQ; goto suspend_access; }
 S_feab02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20643,25 +16041,13 @@ S_feab03:;
 S_feab04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2113; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2113; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xac:
 S_feac01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2114; goto suspend;
-			}
-			Z.ref = 2115; goto suspend;
-		}
+		if (ic <= 0) { rref = 2114; rc = Z80_MREQ; goto suspend_access; }
 S_feac02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20673,25 +16059,13 @@ S_feac03:;
 S_feac04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2117; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2117; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xad:
 S_fead01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2118; goto suspend;
-			}
-			Z.ref = 2119; goto suspend;
-		}
+		if (ic <= 0) { rref = 2118; rc = Z80_MREQ; goto suspend_access; }
 S_fead02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20703,25 +16077,13 @@ S_fead03:;
 S_fead04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2121; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2121; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xae:
 S_feae01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2122; goto suspend;
-			}
-			Z.ref = 2123; goto suspend;
-		}
+		if (ic <= 0) { rref = 2122; rc = Z80_MREQ; goto suspend_access; }
 S_feae02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20732,25 +16094,13 @@ S_feae03:;
 S_feae04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2125; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2125; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xaf:
 S_feaf01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2126; goto suspend;
-			}
-			Z.ref = 2127; goto suspend;
-		}
+		if (ic <= 0) { rref = 2126; rc = Z80_MREQ; goto suspend_access; }
 S_feaf02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20762,25 +16112,13 @@ S_feaf03:;
 S_feaf04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2129; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2129; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb0:
 S_feb001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2130; goto suspend;
-			}
-			Z.ref = 2131; goto suspend;
-		}
+		if (ic <= 0) { rref = 2130; rc = Z80_MREQ; goto suspend_access; }
 S_feb002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20792,25 +16130,13 @@ S_feb003:;
 S_feb004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2133; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2133; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb1:
 S_feb101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2134; goto suspend;
-			}
-			Z.ref = 2135; goto suspend;
-		}
+		if (ic <= 0) { rref = 2134; rc = Z80_MREQ; goto suspend_access; }
 S_feb102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20822,25 +16148,13 @@ S_feb103:;
 S_feb104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2137; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2137; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb2:
 S_feb201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2138; goto suspend;
-			}
-			Z.ref = 2139; goto suspend;
-		}
+		if (ic <= 0) { rref = 2138; rc = Z80_MREQ; goto suspend_access; }
 S_feb202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20852,25 +16166,13 @@ S_feb203:;
 S_feb204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2141; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2141; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb3:
 S_feb301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2142; goto suspend;
-			}
-			Z.ref = 2143; goto suspend;
-		}
+		if (ic <= 0) { rref = 2142; rc = Z80_MREQ; goto suspend_access; }
 S_feb302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20882,25 +16184,13 @@ S_feb303:;
 S_feb304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2145; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2145; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb4:
 S_feb401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2146; goto suspend;
-			}
-			Z.ref = 2147; goto suspend;
-		}
+		if (ic <= 0) { rref = 2146; rc = Z80_MREQ; goto suspend_access; }
 S_feb402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20912,25 +16202,13 @@ S_feb403:;
 S_feb404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2149; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2149; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb5:
 S_feb501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2150; goto suspend;
-			}
-			Z.ref = 2151; goto suspend;
-		}
+		if (ic <= 0) { rref = 2150; rc = Z80_MREQ; goto suspend_access; }
 S_feb502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20942,25 +16220,13 @@ S_feb503:;
 S_feb504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2153; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2153; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb6:
 S_feb601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2154; goto suspend;
-			}
-			Z.ref = 2155; goto suspend;
-		}
+		if (ic <= 0) { rref = 2154; rc = Z80_MREQ; goto suspend_access; }
 S_feb602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -20971,25 +16237,13 @@ S_feb603:;
 S_feb604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2157; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2157; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb7:
 S_feb701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2158; goto suspend;
-			}
-			Z.ref = 2159; goto suspend;
-		}
+		if (ic <= 0) { rref = 2158; rc = Z80_MREQ; goto suspend_access; }
 S_feb702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21001,25 +16255,13 @@ S_feb703:;
 S_feb704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2161; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2161; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb8:
 S_feb801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2162; goto suspend;
-			}
-			Z.ref = 2163; goto suspend;
-		}
+		if (ic <= 0) { rref = 2162; rc = Z80_MREQ; goto suspend_access; }
 S_feb802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21031,25 +16273,13 @@ S_feb803:;
 S_feb804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2165; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2165; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xb9:
 S_feb901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2166; goto suspend;
-			}
-			Z.ref = 2167; goto suspend;
-		}
+		if (ic <= 0) { rref = 2166; rc = Z80_MREQ; goto suspend_access; }
 S_feb902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21061,25 +16291,13 @@ S_feb903:;
 S_feb904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2169; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2169; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xba:
 S_feba01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2170; goto suspend;
-			}
-			Z.ref = 2171; goto suspend;
-		}
+		if (ic <= 0) { rref = 2170; rc = Z80_MREQ; goto suspend_access; }
 S_feba02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21091,25 +16309,13 @@ S_feba03:;
 S_feba04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2173; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2173; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbb:
 S_febb01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2174; goto suspend;
-			}
-			Z.ref = 2175; goto suspend;
-		}
+		if (ic <= 0) { rref = 2174; rc = Z80_MREQ; goto suspend_access; }
 S_febb02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21121,25 +16327,13 @@ S_febb03:;
 S_febb04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2177; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2177; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbc:
 S_febc01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2178; goto suspend;
-			}
-			Z.ref = 2179; goto suspend;
-		}
+		if (ic <= 0) { rref = 2178; rc = Z80_MREQ; goto suspend_access; }
 S_febc02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21151,25 +16345,13 @@ S_febc03:;
 S_febc04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2181; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2181; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbd:
 S_febd01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2182; goto suspend;
-			}
-			Z.ref = 2183; goto suspend;
-		}
+		if (ic <= 0) { rref = 2182; rc = Z80_MREQ; goto suspend_access; }
 S_febd02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21181,25 +16363,13 @@ S_febd03:;
 S_febd04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2185; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2185; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbe:
 S_febe01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2186; goto suspend;
-			}
-			Z.ref = 2187; goto suspend;
-		}
+		if (ic <= 0) { rref = 2186; rc = Z80_MREQ; goto suspend_access; }
 S_febe02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21210,25 +16380,13 @@ S_febe03:;
 S_febe04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2189; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2189; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xbf:
 S_febf01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2190; goto suspend;
-			}
-			Z.ref = 2191; goto suspend;
-		}
+		if (ic <= 0) { rref = 2190; rc = Z80_MREQ; goto suspend_access; }
 S_febf02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21240,25 +16398,13 @@ S_febf03:;
 S_febf04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2193; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2193; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc0:
 S_fec001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2194; goto suspend;
-			}
-			Z.ref = 2195; goto suspend;
-		}
+		if (ic <= 0) { rref = 2194; rc = Z80_MREQ; goto suspend_access; }
 S_fec002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21270,25 +16416,13 @@ S_fec003:;
 S_fec004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2197; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2197; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc1:
 S_fec101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2198; goto suspend;
-			}
-			Z.ref = 2199; goto suspend;
-		}
+		if (ic <= 0) { rref = 2198; rc = Z80_MREQ; goto suspend_access; }
 S_fec102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21300,25 +16434,13 @@ S_fec103:;
 S_fec104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2201; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2201; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc2:
 S_fec201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2202; goto suspend;
-			}
-			Z.ref = 2203; goto suspend;
-		}
+		if (ic <= 0) { rref = 2202; rc = Z80_MREQ; goto suspend_access; }
 S_fec202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21330,25 +16452,13 @@ S_fec203:;
 S_fec204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2205; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2205; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc3:
 S_fec301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2206; goto suspend;
-			}
-			Z.ref = 2207; goto suspend;
-		}
+		if (ic <= 0) { rref = 2206; rc = Z80_MREQ; goto suspend_access; }
 S_fec302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21360,25 +16470,13 @@ S_fec303:;
 S_fec304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2209; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2209; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc4:
 S_fec401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2210; goto suspend;
-			}
-			Z.ref = 2211; goto suspend;
-		}
+		if (ic <= 0) { rref = 2210; rc = Z80_MREQ; goto suspend_access; }
 S_fec402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21390,25 +16488,13 @@ S_fec403:;
 S_fec404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2213; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2213; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc5:
 S_fec501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2214; goto suspend;
-			}
-			Z.ref = 2215; goto suspend;
-		}
+		if (ic <= 0) { rref = 2214; rc = Z80_MREQ; goto suspend_access; }
 S_fec502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21420,25 +16506,13 @@ S_fec503:;
 S_fec504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2217; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2217; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc6:
 S_fec601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2218; goto suspend;
-			}
-			Z.ref = 2219; goto suspend;
-		}
+		if (ic <= 0) { rref = 2218; rc = Z80_MREQ; goto suspend_access; }
 S_fec602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21449,25 +16523,13 @@ S_fec603:;
 S_fec604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2221; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2221; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc7:
 S_fec701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2222; goto suspend;
-			}
-			Z.ref = 2223; goto suspend;
-		}
+		if (ic <= 0) { rref = 2222; rc = Z80_MREQ; goto suspend_access; }
 S_fec702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21479,25 +16541,13 @@ S_fec703:;
 S_fec704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2225; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2225; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc8:
 S_fec801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2226; goto suspend;
-			}
-			Z.ref = 2227; goto suspend;
-		}
+		if (ic <= 0) { rref = 2226; rc = Z80_MREQ; goto suspend_access; }
 S_fec802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21509,25 +16559,13 @@ S_fec803:;
 S_fec804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2229; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2229; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xc9:
 S_fec901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2230; goto suspend;
-			}
-			Z.ref = 2231; goto suspend;
-		}
+		if (ic <= 0) { rref = 2230; rc = Z80_MREQ; goto suspend_access; }
 S_fec902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21539,25 +16577,13 @@ S_fec903:;
 S_fec904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2233; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2233; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xca:
 S_feca01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2234; goto suspend;
-			}
-			Z.ref = 2235; goto suspend;
-		}
+		if (ic <= 0) { rref = 2234; rc = Z80_MREQ; goto suspend_access; }
 S_feca02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21569,25 +16595,13 @@ S_feca03:;
 S_feca04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2237; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2237; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xcb:
 S_fecb01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2238; goto suspend;
-			}
-			Z.ref = 2239; goto suspend;
-		}
+		if (ic <= 0) { rref = 2238; rc = Z80_MREQ; goto suspend_access; }
 S_fecb02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21599,25 +16613,13 @@ S_fecb03:;
 S_fecb04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2241; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2241; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xcc:
 S_fecc01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2242; goto suspend;
-			}
-			Z.ref = 2243; goto suspend;
-		}
+		if (ic <= 0) { rref = 2242; rc = Z80_MREQ; goto suspend_access; }
 S_fecc02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21629,25 +16631,13 @@ S_fecc03:;
 S_fecc04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2245; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2245; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xcd:
 S_fecd01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2246; goto suspend;
-			}
-			Z.ref = 2247; goto suspend;
-		}
+		if (ic <= 0) { rref = 2246; rc = Z80_MREQ; goto suspend_access; }
 S_fecd02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21659,25 +16649,13 @@ S_fecd03:;
 S_fecd04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2249; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2249; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xce:
 S_fece01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2250; goto suspend;
-			}
-			Z.ref = 2251; goto suspend;
-		}
+		if (ic <= 0) { rref = 2250; rc = Z80_MREQ; goto suspend_access; }
 S_fece02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21688,25 +16666,13 @@ S_fece03:;
 S_fece04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2253; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2253; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xcf:
 S_fecf01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2254; goto suspend;
-			}
-			Z.ref = 2255; goto suspend;
-		}
+		if (ic <= 0) { rref = 2254; rc = Z80_MREQ; goto suspend_access; }
 S_fecf02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21718,25 +16684,13 @@ S_fecf03:;
 S_fecf04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2257; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2257; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd0:
 S_fed001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2258; goto suspend;
-			}
-			Z.ref = 2259; goto suspend;
-		}
+		if (ic <= 0) { rref = 2258; rc = Z80_MREQ; goto suspend_access; }
 S_fed002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21748,25 +16702,13 @@ S_fed003:;
 S_fed004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2261; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2261; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd1:
 S_fed101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2262; goto suspend;
-			}
-			Z.ref = 2263; goto suspend;
-		}
+		if (ic <= 0) { rref = 2262; rc = Z80_MREQ; goto suspend_access; }
 S_fed102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21778,25 +16720,13 @@ S_fed103:;
 S_fed104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2265; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2265; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd2:
 S_fed201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2266; goto suspend;
-			}
-			Z.ref = 2267; goto suspend;
-		}
+		if (ic <= 0) { rref = 2266; rc = Z80_MREQ; goto suspend_access; }
 S_fed202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21808,25 +16738,13 @@ S_fed203:;
 S_fed204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2269; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2269; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd3:
 S_fed301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2270; goto suspend;
-			}
-			Z.ref = 2271; goto suspend;
-		}
+		if (ic <= 0) { rref = 2270; rc = Z80_MREQ; goto suspend_access; }
 S_fed302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21838,25 +16756,13 @@ S_fed303:;
 S_fed304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2273; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2273; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd4:
 S_fed401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2274; goto suspend;
-			}
-			Z.ref = 2275; goto suspend;
-		}
+		if (ic <= 0) { rref = 2274; rc = Z80_MREQ; goto suspend_access; }
 S_fed402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21868,25 +16774,13 @@ S_fed403:;
 S_fed404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2277; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2277; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd5:
 S_fed501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2278; goto suspend;
-			}
-			Z.ref = 2279; goto suspend;
-		}
+		if (ic <= 0) { rref = 2278; rc = Z80_MREQ; goto suspend_access; }
 S_fed502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21898,25 +16792,13 @@ S_fed503:;
 S_fed504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2281; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2281; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd6:
 S_fed601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2282; goto suspend;
-			}
-			Z.ref = 2283; goto suspend;
-		}
+		if (ic <= 0) { rref = 2282; rc = Z80_MREQ; goto suspend_access; }
 S_fed602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21927,25 +16809,13 @@ S_fed603:;
 S_fed604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2285; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2285; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd7:
 S_fed701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2286; goto suspend;
-			}
-			Z.ref = 2287; goto suspend;
-		}
+		if (ic <= 0) { rref = 2286; rc = Z80_MREQ; goto suspend_access; }
 S_fed702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21957,25 +16827,13 @@ S_fed703:;
 S_fed704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2289; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2289; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd8:
 S_fed801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2290; goto suspend;
-			}
-			Z.ref = 2291; goto suspend;
-		}
+		if (ic <= 0) { rref = 2290; rc = Z80_MREQ; goto suspend_access; }
 S_fed802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -21987,25 +16845,13 @@ S_fed803:;
 S_fed804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2293; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2293; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xd9:
 S_fed901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2294; goto suspend;
-			}
-			Z.ref = 2295; goto suspend;
-		}
+		if (ic <= 0) { rref = 2294; rc = Z80_MREQ; goto suspend_access; }
 S_fed902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22017,25 +16863,13 @@ S_fed903:;
 S_fed904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2297; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2297; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xda:
 S_feda01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2298; goto suspend;
-			}
-			Z.ref = 2299; goto suspend;
-		}
+		if (ic <= 0) { rref = 2298; rc = Z80_MREQ; goto suspend_access; }
 S_feda02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22047,25 +16881,13 @@ S_feda03:;
 S_feda04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2301; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2301; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xdb:
 S_fedb01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2302; goto suspend;
-			}
-			Z.ref = 2303; goto suspend;
-		}
+		if (ic <= 0) { rref = 2302; rc = Z80_MREQ; goto suspend_access; }
 S_fedb02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22077,25 +16899,13 @@ S_fedb03:;
 S_fedb04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2305; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2305; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xdc:
 S_fedc01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2306; goto suspend;
-			}
-			Z.ref = 2307; goto suspend;
-		}
+		if (ic <= 0) { rref = 2306; rc = Z80_MREQ; goto suspend_access; }
 S_fedc02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22107,25 +16917,13 @@ S_fedc03:;
 S_fedc04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2309; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2309; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xdd:
 S_fedd01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2310; goto suspend;
-			}
-			Z.ref = 2311; goto suspend;
-		}
+		if (ic <= 0) { rref = 2310; rc = Z80_MREQ; goto suspend_access; }
 S_fedd02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22137,25 +16935,13 @@ S_fedd03:;
 S_fedd04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2313; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2313; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xde:
 S_fede01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2314; goto suspend;
-			}
-			Z.ref = 2315; goto suspend;
-		}
+		if (ic <= 0) { rref = 2314; rc = Z80_MREQ; goto suspend_access; }
 S_fede02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22166,25 +16952,13 @@ S_fede03:;
 S_fede04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2317; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2317; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xdf:
 S_fedf01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2318; goto suspend;
-			}
-			Z.ref = 2319; goto suspend;
-		}
+		if (ic <= 0) { rref = 2318; rc = Z80_MREQ; goto suspend_access; }
 S_fedf02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22196,25 +16970,13 @@ S_fedf03:;
 S_fedf04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2321; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2321; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe0:
 S_fee001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2322; goto suspend;
-			}
-			Z.ref = 2323; goto suspend;
-		}
+		if (ic <= 0) { rref = 2322; rc = Z80_MREQ; goto suspend_access; }
 S_fee002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22226,25 +16988,13 @@ S_fee003:;
 S_fee004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2325; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2325; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe1:
 S_fee101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2326; goto suspend;
-			}
-			Z.ref = 2327; goto suspend;
-		}
+		if (ic <= 0) { rref = 2326; rc = Z80_MREQ; goto suspend_access; }
 S_fee102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22256,25 +17006,13 @@ S_fee103:;
 S_fee104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2329; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2329; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe2:
 S_fee201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2330; goto suspend;
-			}
-			Z.ref = 2331; goto suspend;
-		}
+		if (ic <= 0) { rref = 2330; rc = Z80_MREQ; goto suspend_access; }
 S_fee202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22286,25 +17024,13 @@ S_fee203:;
 S_fee204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2333; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2333; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe3:
 S_fee301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2334; goto suspend;
-			}
-			Z.ref = 2335; goto suspend;
-		}
+		if (ic <= 0) { rref = 2334; rc = Z80_MREQ; goto suspend_access; }
 S_fee302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22316,25 +17042,13 @@ S_fee303:;
 S_fee304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2337; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2337; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe4:
 S_fee401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2338; goto suspend;
-			}
-			Z.ref = 2339; goto suspend;
-		}
+		if (ic <= 0) { rref = 2338; rc = Z80_MREQ; goto suspend_access; }
 S_fee402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22346,25 +17060,13 @@ S_fee403:;
 S_fee404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2341; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2341; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe5:
 S_fee501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2342; goto suspend;
-			}
-			Z.ref = 2343; goto suspend;
-		}
+		if (ic <= 0) { rref = 2342; rc = Z80_MREQ; goto suspend_access; }
 S_fee502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22376,25 +17078,13 @@ S_fee503:;
 S_fee504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2345; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2345; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe6:
 S_fee601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2346; goto suspend;
-			}
-			Z.ref = 2347; goto suspend;
-		}
+		if (ic <= 0) { rref = 2346; rc = Z80_MREQ; goto suspend_access; }
 S_fee602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22405,25 +17095,13 @@ S_fee603:;
 S_fee604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2349; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2349; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe7:
 S_fee701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2350; goto suspend;
-			}
-			Z.ref = 2351; goto suspend;
-		}
+		if (ic <= 0) { rref = 2350; rc = Z80_MREQ; goto suspend_access; }
 S_fee702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22435,25 +17113,13 @@ S_fee703:;
 S_fee704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2353; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2353; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe8:
 S_fee801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2354; goto suspend;
-			}
-			Z.ref = 2355; goto suspend;
-		}
+		if (ic <= 0) { rref = 2354; rc = Z80_MREQ; goto suspend_access; }
 S_fee802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22465,25 +17131,13 @@ S_fee803:;
 S_fee804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2357; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2357; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xe9:
 S_fee901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2358; goto suspend;
-			}
-			Z.ref = 2359; goto suspend;
-		}
+		if (ic <= 0) { rref = 2358; rc = Z80_MREQ; goto suspend_access; }
 S_fee902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22495,25 +17149,13 @@ S_fee903:;
 S_fee904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2361; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2361; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xea:
 S_feea01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2362; goto suspend;
-			}
-			Z.ref = 2363; goto suspend;
-		}
+		if (ic <= 0) { rref = 2362; rc = Z80_MREQ; goto suspend_access; }
 S_feea02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22525,25 +17167,13 @@ S_feea03:;
 S_feea04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2365; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2365; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xeb:
 S_feeb01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2366; goto suspend;
-			}
-			Z.ref = 2367; goto suspend;
-		}
+		if (ic <= 0) { rref = 2366; rc = Z80_MREQ; goto suspend_access; }
 S_feeb02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22555,25 +17185,13 @@ S_feeb03:;
 S_feeb04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2369; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2369; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xec:
 S_feec01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2370; goto suspend;
-			}
-			Z.ref = 2371; goto suspend;
-		}
+		if (ic <= 0) { rref = 2370; rc = Z80_MREQ; goto suspend_access; }
 S_feec02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22585,25 +17203,13 @@ S_feec03:;
 S_feec04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2373; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2373; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xed:
 S_feed01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2374; goto suspend;
-			}
-			Z.ref = 2375; goto suspend;
-		}
+		if (ic <= 0) { rref = 2374; rc = Z80_MREQ; goto suspend_access; }
 S_feed02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22615,25 +17221,13 @@ S_feed03:;
 S_feed04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2377; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2377; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xee:
 S_feee01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2378; goto suspend;
-			}
-			Z.ref = 2379; goto suspend;
-		}
+		if (ic <= 0) { rref = 2378; rc = Z80_MREQ; goto suspend_access; }
 S_feee02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22644,25 +17238,13 @@ S_feee03:;
 S_feee04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2381; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2381; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xef:
 S_feef01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2382; goto suspend;
-			}
-			Z.ref = 2383; goto suspend;
-		}
+		if (ic <= 0) { rref = 2382; rc = Z80_MREQ; goto suspend_access; }
 S_feef02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22674,25 +17256,13 @@ S_feef03:;
 S_feef04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2385; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2385; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf0:
 S_fef001:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2386; goto suspend;
-			}
-			Z.ref = 2387; goto suspend;
-		}
+		if (ic <= 0) { rref = 2386; rc = Z80_MREQ; goto suspend_access; }
 S_fef002:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22704,25 +17274,13 @@ S_fef003:;
 S_fef004:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2389; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2389; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf1:
 S_fef101:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2390; goto suspend;
-			}
-			Z.ref = 2391; goto suspend;
-		}
+		if (ic <= 0) { rref = 2390; rc = Z80_MREQ; goto suspend_access; }
 S_fef102:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22734,25 +17292,13 @@ S_fef103:;
 S_fef104:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2393; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2393; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf2:
 S_fef201:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2394; goto suspend;
-			}
-			Z.ref = 2395; goto suspend;
-		}
+		if (ic <= 0) { rref = 2394; rc = Z80_MREQ; goto suspend_access; }
 S_fef202:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22764,25 +17310,13 @@ S_fef203:;
 S_fef204:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2397; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2397; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf3:
 S_fef301:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2398; goto suspend;
-			}
-			Z.ref = 2399; goto suspend;
-		}
+		if (ic <= 0) { rref = 2398; rc = Z80_MREQ; goto suspend_access; }
 S_fef302:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22794,25 +17328,13 @@ S_fef303:;
 S_fef304:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2401; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2401; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf4:
 S_fef401:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2402; goto suspend;
-			}
-			Z.ref = 2403; goto suspend;
-		}
+		if (ic <= 0) { rref = 2402; rc = Z80_MREQ; goto suspend_access; }
 S_fef402:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22824,25 +17346,13 @@ S_fef403:;
 S_fef404:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2405; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2405; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf5:
 S_fef501:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2406; goto suspend;
-			}
-			Z.ref = 2407; goto suspend;
-		}
+		if (ic <= 0) { rref = 2406; rc = Z80_MREQ; goto suspend_access; }
 S_fef502:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22854,25 +17364,13 @@ S_fef503:;
 S_fef504:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2409; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2409; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf6:
 S_fef601:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2410; goto suspend;
-			}
-			Z.ref = 2411; goto suspend;
-		}
+		if (ic <= 0) { rref = 2410; rc = Z80_MREQ; goto suspend_access; }
 S_fef602:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22883,25 +17381,13 @@ S_fef603:;
 S_fef604:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2413; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2413; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf7:
 S_fef701:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2414; goto suspend;
-			}
-			Z.ref = 2415; goto suspend;
-		}
+		if (ic <= 0) { rref = 2414; rc = Z80_MREQ; goto suspend_access; }
 S_fef702:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22913,25 +17399,13 @@ S_fef703:;
 S_fef704:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2417; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2417; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf8:
 S_fef801:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2418; goto suspend;
-			}
-			Z.ref = 2419; goto suspend;
-		}
+		if (ic <= 0) { rref = 2418; rc = Z80_MREQ; goto suspend_access; }
 S_fef802:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22943,25 +17417,13 @@ S_fef803:;
 S_fef804:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2421; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2421; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xf9:
 S_fef901:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2422; goto suspend;
-			}
-			Z.ref = 2423; goto suspend;
-		}
+		if (ic <= 0) { rref = 2422; rc = Z80_MREQ; goto suspend_access; }
 S_fef902:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -22973,25 +17435,13 @@ S_fef903:;
 S_fef904:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2425; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2425; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xfa:
 S_fefa01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2426; goto suspend;
-			}
-			Z.ref = 2427; goto suspend;
-		}
+		if (ic <= 0) { rref = 2426; rc = Z80_MREQ; goto suspend_access; }
 S_fefa02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23003,25 +17453,13 @@ S_fefa03:;
 S_fefa04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2429; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2429; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xfb:
 S_fefb01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2430; goto suspend;
-			}
-			Z.ref = 2431; goto suspend;
-		}
+		if (ic <= 0) { rref = 2430; rc = Z80_MREQ; goto suspend_access; }
 S_fefb02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23033,25 +17471,13 @@ S_fefb03:;
 S_fefb04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2433; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2433; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xfc:
 S_fefc01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2434; goto suspend;
-			}
-			Z.ref = 2435; goto suspend;
-		}
+		if (ic <= 0) { rref = 2434; rc = Z80_MREQ; goto suspend_access; }
 S_fefc02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23063,25 +17489,13 @@ S_fefc03:;
 S_fefc04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2437; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2437; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xfd:
 S_fefd01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2438; goto suspend;
-			}
-			Z.ref = 2439; goto suspend;
-		}
+		if (ic <= 0) { rref = 2438; rc = Z80_MREQ; goto suspend_access; }
 S_fefd02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23093,25 +17507,13 @@ S_fefd03:;
 S_fefd04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2441; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2441; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xfe:
 S_fefe01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2442; goto suspend;
-			}
-			Z.ref = 2443; goto suspend;
-		}
+		if (ic <= 0) { rref = 2442; rc = Z80_MREQ; goto suspend_access; }
 S_fefe02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23122,25 +17524,13 @@ S_fefe03:;
 S_fefe04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2445; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2445; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	case 0xff:
 S_feff01:;
 		TDAT8 = RD(Z.ea);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2446; goto suspend;
-			}
-			Z.ref = 2447; goto suspend;
-		}
+		if (ic <= 0) { rref = 2446; rc = Z80_MREQ; goto suspend_access; }
 S_feff02:;
 		if (nomreq_en)
 			NOCB(Z.ea, 0x00, 0xff);
@@ -23152,13 +17542,7 @@ S_feff03:;
 S_feff04:;
 		WR(Z.ea, TDAT8);
 		ic -= Z80_MREQ;
-		if (ic <= 0) {
-			if (Z80_REDO(zc)) {
-				ic += Z80_MREQ;
-				Z.ref = 2449; goto suspend;
-			}
-			Z.ref = 0; goto suspend;
-		}
+		if (ic <= 0) { rref = 2449; rc = Z80_MREQ; goto suspend_access_last; }
 		continue;
 	}
 }

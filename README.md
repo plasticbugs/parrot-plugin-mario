@@ -1,33 +1,46 @@
 # Mario Bros.
 
-The 1983 Mario Bros. arcade game, from your own MAME ROM set.
+The 1983 Mario Bros. arcade game on your ColecoVision, from your own MAME ROM set. One or two players, at the same time.
 
 ## Controls
 
-- Stick, fire buttons and keypad: shown on the TV and counted as you press them
-- A USB game pad: works like the console's controller. The d-pad or left stick is the stick, B and A are the fire buttons, and X and Y are the keypad's \* and #. Its buttons and sticks show on the TV.
-- RESET, or both fire buttons and \* held for 2 seconds (Select and Start on a USB pad): back to the cart's menu
+- Stick left and right: run
+- Either fire button: jump
+- Keypad \* or #: insert a coin
+- Keypad 1: one-player start
+- Keypad 2: two-player start
+- Controller 2 plays Luigi
+- RESET, or both fire buttons and \* held for 2 seconds: back to the cart's menu
+
+A USB game pad works too. Pad 1 is Mario and pad 2 is Luigi. The d-pad or left stick runs, any face button jumps, minus is a coin, and plus starts (pad 1 for one player, pad 2 for two). Select and Start held for 2 seconds go back to the menu. Pads need a powered USB hub between them and the cart.
 
 ## What it needs
 
-- For game pads, you need a powered USB hub between them and the cart, because the cart can't power them.
-- Saves go in `/MARIO/MARIO.SAV`. Mario Bros. makes the folder `/MARIO` if it isn't there.
+- MAME's Mario Bros. ROM set, `mario.zip` (the US rev F set, `mariof` in MAME 0.288). Put it on the card as `/MARIO/mario.zip`, or as `/MARIO.ZIP`. Loose ROM files in `/MARIO` work too. The plugin finds each file by its size and CRC-32, so the names don't matter.
+- The plugin goes in `/PLUGINS/ARCADE`.
+
+The high score table starts fresh each time, as it does on the arcade board.
 
 ## Credits
 
-- Parrot Cart plugin template and SDK, by the Parrot Cart contributors, MIT: <https://github.com/plasticbugs/parrot-plugin-template>
-- TinyUSB, by Ha Thach and contributors, MIT: <https://github.com/hathach/tinyusb>
-- Raspberry Pi Pico SDK, BSD 3-Clause: <https://github.com/raspberrypi/pico-sdk>
+- MAME 0.288, BSD-3-Clause: the Mario Bros. driver by Mirko Buffoni and Couriersud, its sound netlist by Couriersud, the Z80 by Juergen Buchmueller and Andrei I. Holub, the MCS-48 by Dan Boris, Mirko Buffoni, Aaron Giles and Couriersud, the Z80 DMA by Couriersud, and the scheduler by Aaron Giles. <https://github.com/mamedev/mame>
+- Parrot Cart plugin template and SDK, by the Parrot Cart contributors, MIT. <https://github.com/plasticbugs/parrot-plugin-template>
+- TinyUSB, by Ha Thach and contributors, MIT. <https://github.com/hathach/tinyusb>
+- Raspberry Pi Pico SDK, BSD-3-Clause. <https://github.com/raspberrypi/pico-sdk>
 
-Source: put your repository's address here.
+Mario Bros. is a trademark of Nintendo. This plugin has none of the game's code or pictures in it. They come from your own ROM set.
 
 ## License
 
 BSD-3-Clause. See LICENSE. THIRD-PARTY.md lists the parts that came from other projects.
 
-## Building
+Source: <https://github.com/plasticbugs/parrot-plugin-mario>
 
-Your code is in `src/main.c`, where it says YOUR CODE. To build `build/MARIO.CVP`:
+## How it works
+
+The board runs as MAME runs it, frame for frame: the Z80 and its DMA, the sound CPU, and the latches between them. Its 224 lines are squeezed to the TV's 192, with the score line kept at full size. The sound board's DAC, walk and skid sounds are worked out from MAME's netlist and played through the console's sound chip as samples.
+
+## Building
 
 ```sh
 cmake -B build -G Ninja \
@@ -35,8 +48,8 @@ cmake -B build -G Ninja \
 ninja -C build
 ```
 
-- docs/getting-started.md: installing the tools, and using the card
-- docs/features.md: the features and how to use them
-- docs/testing.md: `test/run.sh mario mario-usb` tries it on a model of the console
-- docs/simulator.md: `sim/run.sh src` plays it in a window, with sound and controls
-- docs/release-checklist.md: what to check before you tag a release
+That makes `build/MARIO.CVP`.
+
+- `test/mario/compare.sh mario.zip /tmp/mb` checks the board against MAME, frame by frame.
+- `MARIO_ZIP=mario.zip test/run.sh mario-noroms mario` runs the plugin on a model of the console, then in MAME.
+- docs/testing.md has the rest.

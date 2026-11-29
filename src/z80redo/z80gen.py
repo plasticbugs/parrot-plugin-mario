@@ -175,19 +175,16 @@ def body(key, src, out):
             out.append('%sic -= %s;' % (ind, conv(tok[0])))
             # MAME's access_to_be_redone(): the slice ended at this access and
             # the board asked for it again (retry_access), so the cycles come
-            # back and the next slice does the access again
-            out.append('%sif (ic <= 0) {' % ind)
-            out.append('%s\tif (Z80_REDO(zc)) {' % ind)
-            out.append('%s\t\tic += %s;' % (ind, conv(tok[0])))
-            out.append('%s\t\tZ.ref = 0x%s%02x; goto suspend;' % (ind, key, redo))
-            out.append('%s\t}' % ind)
+            # back and the next slice does the access again. One shared piece
+            # of z80.c asks (suspend_access): here only the access's step and
+            # cycles, to keep the core small.
             if last:
-                out.append('%s\tZ.ref = 0xffff00; goto suspend;' % ind)
-                out.append('%s}' % ind)
+                out.append('%sif (ic <= 0) { rref = 0x%s%02x; rc = %s; goto suspend_access_last; }'
+                           % (ind, key, redo, conv(tok[0])))
             else:
                 step += 1
-                out.append('%s\tZ.ref = 0x%s%02x; goto suspend;' % (ind, key, step))
-                out.append('%s}' % ind)
+                out.append('%sif (ic <= 0) { rref = 0x%s%02x; rc = %s; goto suspend_access; }'
+                           % (ind, key, redo, conv(tok[0])))
                 out.append('S_%s%02x:;' % (key, step))
         else:
             s = conv(l.str)
@@ -239,7 +236,7 @@ def main():
             n = body(key, src, out)
             # F_fetch: the plain fetch's first check (after the HALT's own fetch)
             fetch = [i for i in range(start, len(out)) if out[i].strip() == 'TDAT8 = RD_OP();'][-1]
-            assert out[fetch + 1].strip() == 'ic -= Z80_M1-2;' and out[fetch + 2].strip() == 'if (ic <= 0) {', out[fetch:fetch + 3]
+            assert out[fetch + 1].strip() == 'ic -= Z80_M1-2;' and out[fetch + 2].strip().startswith('if (ic <= 0)'), out[fetch:fetch + 3]
             out.insert(fetch + 2, 'F_fetch:;')
             # F_refreshed: after its refresh (the fast path's, when it took the cycles)
             ref = [i for i in range(fetch, len(out)) if out[i].strip().startswith('REFRESH_CB(')][0]
@@ -267,6 +264,11 @@ def main():
     keys = [k for k in resume if k in labels]
     index = {k: i + 1 for i, k in enumerate(keys)}
     def renum(l):
+        # an access's stop: its own step (the next is the step after it, or
+        # 0 when it was the opcode's last: z80.c's suspend_access)
+        m = re.match(r'^(.*)rref = 0x(\w{6});(.*)$', l)
+        if m:
+            return '%srref = %d;%s' % (m.group(1), index[m.group(2)], m.group(3))
         m = re.match(r'^(.*)Z\.ref = 0x(\w{6});(.*)$', l)
         if m and m.group(2) == 'ffff00':
             return '%sZ.ref = 0;%s' % (m.group(1), m.group(3))

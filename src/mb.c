@@ -70,7 +70,9 @@ static inline void event(uint8_t what, uint8_t v) {
 // ---- the latches (generic_latch_8: a write lands through synchronize) ----------------------
 static void latch0_cb(int v) { mb.latch[0] = (uint8_t)v; }
 static void latch1_cb(int v) { mb.latch[1] = (uint8_t)v; }
+#ifdef MB_EXACT_SYNC
 static void latch2_cb(int v) { mb.latch[2] = (uint8_t)v; }
+#endif
 static void latch3_cb(int v) { mb.latch[3] = (uint8_t)v; }
 static void nop_cb(int v) { (void)v; }
 

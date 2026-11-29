@@ -1,4 +1,4 @@
-# Mario Bros.: The 1983 Mario Bros. arcade game, from your own MAME ROM set.
+# Mario Bros.: the 1983 arcade game, from your own MAME ROM set.
 #
 #   cmake -B build -G Ninja -DPICO_SDK_PATH=$HOME/pico-sdk
 #   ninja -C build                     -> build/MARIO.CVP
@@ -17,9 +17,21 @@ set(BUILD_EPOCH 1795824000)
 set(CMAKE_C_COMPILER_LAUNCHER ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${BUILD_EPOCH})
 set(CMAKE_CXX_COMPILER_LAUNCHER ${CMAKE_COMMAND} -E env SOURCE_DATE_EPOCH=${BUILD_EPOCH})
 
-add_executable(mario_bros src/main.c)
-parrotcart_frames(mario_bros CONTROLLER2)   # a whole picture every TV frame: the frame kernel,
-                                  # reading the console's controller 2 too (cvf_input2)
+add_executable(mario_bros src/main.c src/mb.c src/mbroms.c src/mbsound.c src/mbtms.c)
+target_include_directories(mario_bros PRIVATE src ${PARROTCART_DIR}/lib/arcade ${PARROTCART_DIR}/lib/scalen)
+target_sources(mario_bros PRIVATE
+    ${PARROTCART_DIR}/lib/arcade/arclist.c ${PARROTCART_DIR}/lib/arcade/arcdac.c
+    ${PARROTCART_DIR}/lib/arcade/arcscreen.c ${PARROTCART_DIR}/lib/arcade/arcroms.c
+    ${PARROTCART_DIR}/lib/scalen/scalen.c ${PARROTCART_DIR}/lib/scalen/scfit.c
+    ${PARROTCART_SDK}/sdk/swzip.c)
+# The board (its Z80, MCU and scheduler are #included in mb.c), its sound
+# and its picture: fast, and each file's variables from one base address
+# (references/porting.md, "Memory and the build")
+set_source_files_properties(src/mb.c src/mbsound.c src/mbtms.c PROPERTIES COMPILE_OPTIONS "-O3;-fno-data-sections")
+# the Z80 core 15 KB smaller for 2% of its speed (lib/z80/README.md): the RAM is short
+target_compile_definitions(mario_bros PRIVATE Z80_NO_TRACE Z80_COMPACT=1)
+# lists back to back, with samples (lib/arcade), reading controller 2 too (cvf_input2)
+parrotcart_frames(mario_bros CONTROLLER2 BACK_TO_BACK)
 
 # The features (docs/features.md). Each one links its code, sets up the
 # USB port with only what it needs, and puts its flag in the .CVP's USES:
