@@ -23,6 +23,7 @@
 #endif
 
 uint8_t mbt_colour[256];
+uint32_t mbt_stat_bands, mbt_stat_pictures, mbt_stat_full;
 void (*mbt_line_hook)(int r, const uint8_t *line);
 // the score line's: its letters' dark blue shadow left out (black), so
 // the white letters and digits stay whole with two colours to 8 pixels
@@ -119,6 +120,7 @@ static void find_changes(const mb_video_t *v, bool all) {
     if (all || v->scroll != last.scroll || v->flip != last.flip || v->gfx_bank != last.gfx_bank ||
         v->pal_bank != last.pal_bank) {
         memset(changed, 1, sizeof changed);
+        mbt_stat_full++;
         return;
     }
     memset(changed, 0, sizeof changed);
@@ -208,7 +210,9 @@ void MBT_HOT mbt_draw(arc_screen_t *s, const mb_video_t *v, bool all) {
             send_line(s, r, line);
         }
         arc_screen_band(s, (unsigned)b);
+        mbt_stat_bands++;
     }
+    mbt_stat_pictures++;
     last = *v;
     arc_screen_done(s);
 }

@@ -23,3 +23,5 @@ void mbt_draw(arc_screen_t *s, const mb_video_t *v, bool all);
 extern void (*mbt_line_hook)(int r, const uint8_t *line);
 // each pen's TMS9918 colour
 extern uint8_t mbt_colour[256];
+// for the tests: the pictures, the bands made, and the pictures made whole
+extern uint32_t mbt_stat_pictures, mbt_stat_bands, mbt_stat_full;

@@ -221,7 +221,11 @@ int main(int argc, char **argv) {
     if (taps) fclose(taps);
     if (evf) fclose(evf);
     if (s16) fclose(s16);
-    if (tmsf) fclose(tmsf);
+    if (tmsf) {
+        fclose(tmsf);
+        fprintf(stderr, "host: %u pictures, %u bands made (%.1f a picture), %u whole\n", mbt_stat_pictures,
+                mbt_stat_bands, (double)mbt_stat_bands / mbt_stat_pictures, mbt_stat_full);
+    }
     if (nvout) {
         FILE *f = fopen(nvout, "wb");
         if (!f || fwrite(mb_ram + 0x800, 1, 0x800, f) != 0x800) { perror(nvout); return 1; }
