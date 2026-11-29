@@ -61,7 +61,7 @@ uint64_t mb_event_now(void) { return sched_ticks(sched_now(), MB_EV_HZ); }
 
 static inline void event(uint8_t what, uint8_t v) {
     mb_event_t *e = &mb_ev[mb_ev_head % MB_EVENTS];
-    e->t = mb_event_now();
+    e->t = (uint32_t)mb_event_now();
     e->what = what;
     e->v = v;
     mb_ev_head++;

@@ -26,13 +26,17 @@ typedef struct {
     uint8_t gfx_bank, pal_bank, flip, scroll;   // scroll: the byte written to 7D00
 } mb_video_t;
 
-// a sound event, at its time in 8 MHz ticks from power on
+// a sound event, at its time in 8 MHz ticks from power on: the low 32
+// bits (they wrap every 536 seconds), which the sound's own time puts back
+// together (mb_event_time)
 enum { MB_EV_DAC, MB_EV_SND0, MB_EV_SND1, MB_EV_SND7 };
 typedef struct {
-    uint64_t t;
+    uint32_t t;
     uint8_t what, v;
 } mb_event_t;
-#define MB_EVENTS 512                       // a power of two (a list makes about 60)
+// a power of two. A list makes about 60, and up to 377 wait for the sound
+// at a time (test/mario/host.c, play1 and play2: the DAC's fastest)
+#define MB_EVENTS 1024
 #define MB_EV_HZ 8000000u
 
 extern const mb_roms_t *mb_rom;
@@ -55,6 +59,10 @@ void mb_power_on(const mb_roms_t *roms);    // start and reset, at time 0
 void mb_run_to(uint64_t tick);              // run until the board's time reaches tick (Z80 cycles from power on)
 uint64_t mb_now(void);                      // the board's time, in Z80 cycles from power on
 uint64_t mb_event_now(void);                // the same in MB_EV_HZ ticks
+// an event's whole time, from a time within 268 seconds of it
+static inline uint64_t mb_event_time(const mb_event_t *e, uint64_t near) {
+    return near + (uint64_t)(int64_t)(int32_t)(e->t - (uint32_t)near);
+}
 
 // called at each VBLANK's start, after the picture's state is final and
 // before the NMI: the board's hook (the plugin keeps the picture's state,

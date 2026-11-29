@@ -11,3 +11,6 @@ void mbs_init(void);
 // MB_EV_HZ ticks, << 16), from the events in mb_ev up to then. The
 // samples are MAME's (its -wavwrite's int16), clipped.
 void mbs_render(int16_t *out, int n, uint64_t t_end_q16);
+// for the tests: the most events waiting at a call (mb.h's MB_EVENTS
+// must stay above it)
+extern uint32_t mbs_most_pending;

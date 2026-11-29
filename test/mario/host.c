@@ -210,12 +210,14 @@ int main(int argc, char **argv) {
         if (evf) {
             for (; ev_done < mb_ev_head; ev_done++) {
                 const mb_event_t *e = &mb_ev[ev_done % MB_EVENTS];
-                fwrite(&e->t, 8, 1, evf);
+                const uint64_t t = mb_event_time(e, mb_event_now());
+                fwrite(&t, 8, 1, evf);
                 fputc(e->what, evf);
                 fputc(e->v, evf);
             }
         }
     }
+    fprintf(stderr, "host: at most %u sound events waiting (room for %u)\n", mbs_most_pending, MB_EVENTS);
     if (dump) fclose(dump);
     if (pixf) fclose(pixf);
     if (taps) fclose(taps);

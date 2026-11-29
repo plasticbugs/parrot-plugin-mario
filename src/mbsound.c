@@ -242,7 +242,14 @@ static MBS_HOT void apply(const mb_event_t *e) {
     }
 }
 
+uint32_t mbs_most_pending;
+
 MBS_HOT void mbs_render(int16_t *out, int n, uint64_t t_end_q16) {
+    // events not played yet: more than mb_ev holds, and the oldest are
+    // gone (too many for the ring: the sound skips them)
+    const uint32_t pending = mb_ev_head - ev_rd;
+    if (pending > mbs_most_pending) mbs_most_pending = pending;
+    if (pending > MB_EVENTS) ev_rd = mb_ev_head - MB_EVENTS;
     if (t_end_q16 <= t_q16 || n <= 0) {
         for (int i = 0; i < n; i++) out[i] = 0;
         return;
@@ -266,7 +273,7 @@ MBS_HOT void mbs_render(int16_t *out, int n, uint64_t t_end_q16) {
                 const mb_event_t *e = NULL;
                 if (ev_rd != mb_ev_head) {
                     e = &mb_ev[ev_rd % MB_EVENTS];
-                    const uint64_t et = e->t << 16;
+                    const uint64_t et = mb_event_time(e, at >> 16) << 16;
                     if (et < b) next = et > at ? et : at;
                     else e = NULL;
                 }

@@ -29,6 +29,7 @@
 #ifndef MARIO_GAIN
 #define MARIO_GAIN 2.6f                     // src/main.c's
 #endif
+#define MARIO_SLOW_US 16770u                // src/main.c's
 
 uint8_t bench_data[96 * 1024];
 char bench_script[16 * 1024];           // test/mario/*.script, as text
@@ -77,10 +78,12 @@ static void vblank(void) {
 }
 
 volatile size_t bench_len;
+static uint32_t took;
 static void bench_list(void) {
+    const uint32_t t_list = bench_us();
     mb_run_to(arc_run_next(&run));
 #ifndef BENCH_BOARD
-    const int k = arc_run_picture(&run, screen.dirty);
+    const int k = arc_run_picture(&run, screen.dirty || took > MARIO_SLOW_US);
     if (k >= 0) {
         mbt_draw(&screen, &keep[k], first);
         first = false;
@@ -93,6 +96,7 @@ static void bench_list(void) {
     }
     bench_len = arc_screen_pcm_list(&screen, list, arc_dac_samples(&dac, pcm, ARC_PCM_N));
 #endif
+    took = bench_us() - t_list;
 }
 
 #ifdef BENCH_HOST
