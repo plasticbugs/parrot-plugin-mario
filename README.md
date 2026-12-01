@@ -26,6 +26,7 @@ The high score table starts fresh each time, as it does on the arcade board.
 - MAME 0.288, BSD-3-Clause: the Mario Bros. driver by Mirko Buffoni and Couriersud, its sound netlist by Couriersud, the Z80 by Juergen Buchmueller and Andrei I. Holub, the MCS-48 by Dan Boris, Mirko Buffoni, Aaron Giles and Couriersud, the Z80 DMA by Couriersud, and the scheduler by Aaron Giles. <https://github.com/mamedev/mame>
 - Parrot Cart plugin template and SDK, by the Parrot Cart contributors, MIT. <https://github.com/plasticbugs/parrot-plugin-template>
 - TinyUSB, by Ha Thach and contributors, MIT. <https://github.com/hathach/tinyusb>
+- OGX-Mini's Xbox pad drivers, by wiredOpposite, OpenStickCommunity, Jason Skuby and Ryan Wendland, MIT. <https://github.com/wiredopposite/OGX-Mini>
 - Raspberry Pi Pico SDK, BSD-3-Clause. <https://github.com/raspberrypi/pico-sdk>
 
 Mario Bros. is a trademark of its owner. This plugin isn't made or approved by them. It has none of the game's code or pictures in it. They come from your own ROM set.
