@@ -16,7 +16,7 @@ A USB game pad works too. Pad 1 is Mario and pad 2 is Luigi. The d-pad or left s
 
 ## What it needs
 
-- MAME's Mario Bros. ROM set, `mario.zip` (the US rev F set, `mariof` in MAME 0.288). Put it on the card as `/MARIO/mario.zip`, or as `/MARIO.ZIP`. Loose ROM files in `/MARIO` work too. The plugin finds each file by its size and CRC-32, so the names don't matter.
+- MAME's Mario Bros. ROM set, `mario.zip` (the US rev F set, `mariof` in MAME 0.288). It can go anywhere on the card, as `mario.zip` or as its loose files. The cart looks for `/ARCADE/mario.zip` first. If it isn't there, the cart asks you to pick it the first time and remembers where it is. For loose files, pick any one of them. The plugin finds each file by its size and CRC-32, so the names don't matter. Cart firmware older than 1.11 looks only in `/ARCADE` and `/MARIO`.
 - The plugin goes in `/PLUGINS/ARCADE`.
 
 The high score table starts fresh each time, as it does on the arcade board.
@@ -53,4 +53,5 @@ That makes `build/MARIO.CVP`.
 
 - `test/mario/compare.sh mario.zip /tmp/mb` checks the board against MAME, frame by frame.
 - `MARIO_ZIP=mario.zip test/run.sh mario-noroms mario` runs the plugin on a model of the console, then in MAME.
+- `MARIO_ZIP=mario.zip test/run.sh mario-need mario-wrong` reads the set where the menu found it, in a folder of its own, and from a zip that isn't Mario Bros. `mario-wrong` needs no ROMs.
 - docs/testing.md has the rest.

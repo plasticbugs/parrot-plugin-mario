@@ -45,6 +45,6 @@ cvcart_features(mario_bros PADS CARD)
 
 # The plugin (docs/plugin-rules.md): the ID is yours for good; the version
 # is the release's tag without its v.
-cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.3 BY "Parrot Cart"
+cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.4 BY "Parrot Cart"
               ICON src/icon.txt README README.md FILE MARIO.CVP
-              HOME /MARIO)
+              NEEDS /ARCADE/mario.zip)

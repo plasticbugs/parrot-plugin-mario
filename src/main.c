@@ -2,7 +2,9 @@
 // Copyright (c) 2026 Parrot Cart
 //
 // Mario Bros.: the 1983 arcade game, from the user's own MAME ROM set
-// (mariof, the US rev F board) on the card.
+// (mariof, the US rev F board, as mario.zip: NEEDS /ARCADE/mario.zip,
+// wherever the menu found it, or under an older menu /ARCADE, then /MARIO
+// and /MARIO.ZIP).
 //
 // The board (src/mb.c) is MAME 0.288's mario.cpp, frame for frame: the Z80
 // and its DMA, the sound MCU, the latches between them. Each list runs it
@@ -124,7 +126,9 @@ static void load_roms(void) {
     // aren't in use yet (arc_screen_init after)
     uint8_t *buf = (uint8_t *)&screen;
     const uint32_t room = (uint32_t)offsetof(arc_screen_t, names_done);
-    const uint32_t found = arc_roms_load(&fs, "/MARIO", "/MARIO.ZIP", files, MB_NROMS, buf, room, tick);
+    bool menu;
+    const uint32_t found = arc_roms_need(&fs, 0, CVPLUGIN_NEED0, "/MARIO", "/MARIO.ZIP", files, MB_NROMS, buf, room,
+                                         tick, &menu);
     arc_screen_init(&screen);
     if (found != ARC_ROMS_ALL(MB_NROMS)) {
         const char *first;
@@ -135,7 +139,11 @@ static void load_roms(void) {
         for (char *p = name; *p; p++)
             if (*p >= 'a' && *p <= 'z') *p = (char)(*p - 32);
         snprintf(note, sizeof note, "MARIO: %d of %d ROMs missing", missing, MB_NROMS);   // (32 characters at most)
-        stop("MAME'S MARIO.ZIP GOES IN", "/MARIO ON THE CARD.", line, name, note);
+        if (menu) {                     // the set the menu gave: it asks for another next time
+            cvsd_need_bad(0);
+            stop("THAT ISN'T MARIO'S SET", "PICK IT AGAIN NEXT TIME", line, name, note);
+        }
+        stop("PUT MAME'S MARIO.ZIP", "IN /ARCADE ON THE CARD", line, name, note);
     }
 }
 

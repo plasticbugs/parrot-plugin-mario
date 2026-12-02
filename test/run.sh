@@ -68,7 +68,7 @@ fi
 # one list into the next, instead of failing lists longer than a frame.
 run() {
     run_one "$@"
-    unset PC_SCRIPT PC_END PC_CARD PC_OPEN PC_ID PC_NO_PSRAM PC_NO_LAUNCH PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG
+    unset PC_SCRIPT PC_END PC_CARD PC_OPEN PC_ID PC_NO_PSRAM PC_NO_LAUNCH PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG PC_NEED0 PC_NEED1 PC_NEED2 PC_NEED3
 }
 run_one() {
     name=$1; dir=$2; shift 2
@@ -87,12 +87,12 @@ run_one() {
     set +f; IFS=' 	'"$nl"
     if [ $built = 0 ]; then
         echo "  the Mac build FAILED:"; sed 's/^/    /' "$o/build.log" | head -20; status=1
-        unset PC_SCRIPT PC_OPEN PC_CARD PC_NO_PSRAM PC_END PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG; return 0
+        unset PC_SCRIPT PC_OPEN PC_CARD PC_NO_PSRAM PC_END PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG PC_NEED0 PC_NEED1 PC_NEED2 PC_NEED3; return 0
     fi
     if grep -v '^ld: warning' "$o/build.log" | grep -q 'warning:'; then echo "  FAIL: warnings:"; grep 'warning:' "$o/build.log" | sed 's/^/    /' | head; status=1; fi
     PC_OUT=$o "$o/run" || status=1
     # (sh keeps a function's VAR=value prefixes set after it: not into the next run)
-    unset PC_SCRIPT PC_OPEN PC_CARD PC_NO_PSRAM PC_END PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG
+    unset PC_SCRIPT PC_OPEN PC_CARD PC_NO_PSRAM PC_END PC_BACK_TO_BACK PC_B2B_T PC_B2B_PSG PC_NEED0 PC_NEED1 PC_NEED2 PC_NEED3
     for want in "$@"; do
         grep -Eq -- "$want" "$o/log.txt" || { echo "  FAIL: nothing in $o/log.txt matches: $want"; status=1; }
     done
@@ -268,6 +268,33 @@ if wanted mario; then
         # shellcheck disable=SC2086
         PC_CARD=$out/card-mario-game.cdr PC_END=40000 PC_SCRIPT="$(cat "$kit/test/mario/plugin.script")" \
             run mario "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L [0-9.]+ms s0 h0"' 'back to the menu'
+    fi
+fi
+# The set the menu found (firmware 1.11, PC_NEED0) when it isn't Mario
+# Bros.' set: the screen says which files are missing, and the menu is told
+# it was the wrong one (cvsd_need_bad), so it asks for another next time
+if wanted mario-wrong; then
+    tree=$out/tree-mario-wrong
+    rm -rf "$tree"; mkdir -p "$tree/MAME"
+    python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1], "w").writestr("readme.txt", "not a ROM")' "$tree/MAME/mario.zip"
+    "$kit/tools/mkcard.sh" "$tree" "$out/card-mario-wrong.cdr" fat32 mbr >/dev/null
+    # shellcheck disable=SC2086
+    PC_CARD=$out/card-mario-wrong.cdr PC_NEED0=/MAME/mario.zip PC_END=3000 run mario-wrong "$kit/src" $mario_opts \
+        'note "MARIO: 14 of 14 ROMs missing"' 'cvsd_need_bad\(0\): /MAME/mario.zip'
+fi
+# With MARIO_ZIP (the user's own set): the set where the menu found it, in
+# a folder of the user's own
+if wanted mario-need; then
+    if [ -z "${MARIO_ZIP:-}" ] || [ ! -f "$MARIO_ZIP" ]; then
+        echo "mario-need"; echo "  (skipped: no MARIO_ZIP, MAME's mario.zip)"
+    else
+        tree=$out/tree-mario-need
+        rm -rf "$tree"; mkdir -p "$tree/MAME/roms"
+        cp "$MARIO_ZIP" "$tree/MAME/roms/mario.zip"
+        "$kit/tools/mkcard.sh" "$tree" "$out/card-mario-need.cdr" fat32 mbr >/dev/null
+        # shellcheck disable=SC2086
+        PC_CARD=$out/card-mario-need.cdr PC_NEED0=/MAME/roms/mario.zip PC_END=4000 run mario-need "$kit/src" $mario_opts \
+            'note "MARIO [0-9]+/s'
     fi
 fi
 # ---- the examples ----
