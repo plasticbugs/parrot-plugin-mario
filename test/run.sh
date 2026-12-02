@@ -246,6 +246,34 @@ b2b_fails() {
 # in the repository: MARIO_ZIP=path/to/mario.zip test/run.sh mario. Without
 # it, only the message for a card without the ROMs is tested.
 mario_opts="--src ../lib/arcade/arc*.c --src ../lib/scalen/sc*.c --include ../lib/arcade --include ../lib/scalen --define Z80_COMPACT=1 --define Z80_NO_TRACE"
+
+# a file's bytes on a card image, in hex, or "none" (card_bytes IMAGE /PATH)
+card_bytes() (
+    img=$1; path=$2
+    if [ $have_hdiutil = 1 ]; then
+        mnt=$out/mnt-bytes; mkdir -p "$mnt"
+        hdiutil attach -quiet -readonly -nobrowse -mountpoint "$mnt" "$img"
+        if [ -f "$mnt$path" ]; then od -An -tx1 -v "$mnt$path" | tr -d ' \n'; else printf none; fi
+        detach "$mnt"
+    else
+        f=$out/card-bytes.bin; : > "$f"
+        MTOOLS_SKIP_CHECK=1 mcopy -n -o -i "$img@@$(part_offset "$img")" "::$path" "$f" 2>/dev/null || true
+        if [ -s "$f" ]; then od -An -tx1 -v "$f" | tr -d ' \n'; else printf none; fi
+    fi
+)
+# the same piece of two pictures, each pixel as the nearest of the console's
+# colours: "same" or "different" (crop_same A.png B.png X Y W H)
+crop_same() {
+    python3 -I - "$kit/tools" "$@" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1])
+import png256
+a, b = (png256.read(p)[2] for p in sys.argv[2:4])
+x, y, w, h = map(int, sys.argv[4:8])
+same = all(png256.nearest(a[j][i]) == png256.nearest(b[j][i]) for j in range(y, y + h) for i in range(x, x + w))
+print("same" if same else "different")
+PY
+}
 mario_card() (      # mario_card NAME [ZIP]: card-mario-NAME.cdr, FAT32, with ZIP as /MARIO/mario.zip
     tree=$out/tree-mario-$1
     rm -rf "$tree" "$out/card-mario-$1.cdr"
@@ -296,6 +324,66 @@ if wanted mario-need; then
         PC_CARD=$out/card-mario-need.cdr PC_NEED0=/MAME/roms/mario.zip PC_END=4000 run mario-need "$kit/src" $mario_opts \
             'note "MARIO [0-9]+/s'
     fi
+fi
+# With MARIO_ZIP: the settings page (keypad 3, lib/dips). The card has
+# mario.dip next to the set, 16 zero bytes, as the menu (firmware 1.14)
+# makes it. Controller 2's keypad 3 opens the page 1 s in, Lives goes from
+# 3 to 5, controller 1's 3 closes it: the file gets the settings, the board
+# starts again, and a game shows 4 Marios in reserve. Then the page again
+# in play from a pad's Home, shut with fire and nothing changed: the game
+# carries on, 0 late. Then the same card again with the page left shut: 5
+# lives from the file. A card whose page is never opened keeps its 16 zeros
+# and 3 lives. And a card with no file (an older menu): the page says the
+# change isn't saved, the game has 5 lives all the same, and no file is made.
+if wanted mario-dips; then
+  if [ -z "${MARIO_ZIP:-}" ] || [ ! -f "$MARIO_ZIP" ]; then echo "mario-dips"; echo "  (skipped: no MARIO_ZIP, MAME's mario.zip)"
+  else
+    tree=$out/tree-mario-dips
+    rm -rf "$tree"; mkdir -p "$tree/ARCADE" "$tree/PLUGINS/ARCADE"
+    cp "$MARIO_ZIP" "$tree/ARCADE/mario.zip"
+    "$kit/tools/mkcard.sh" "$tree" "$out/card-mario-nodip.cdr" fat32 mbr >/dev/null
+    head -c 16 /dev/zero > "$tree/ARCADE/mario.dip"
+    "$kit/tools/mkcard.sh" "$tree" "$out/card-mario-dips.cdr" fat32 mbr >/dev/null
+    cp "$out/card-mario-dips.cdr" "$out/card-mario-dips0.cdr"
+    page="1000:key2=3 1100:key2= 1500:snap=page 1600:joy=right 1700:joy= 1800:joy=right 1900:joy= 2000:snap=changed
+          2200:key=3 2300:key="
+    play="5000:key=* 5200:key= 7000:key=1 7300:key= 9500:snap=lives"
+    # shellcheck disable=SC2086
+    PC_END=16000 PC_CARD=$out/card-mario-dips.cdr PC_NEED0=/ARCADE/mario.zip \
+        PC_SCRIPT="$page $play 12000:pad=home 12100:pad= 12500:snap=again 13000:joy=fire 13100:joy= 15500:snap=back" \
+        run mario-dips "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L [0-9.]+ms s0 h0"'
+    got=$(card_bytes "$out/card-mario-dips.cdr" /ARCADE/mario.dip)
+    case $got in 444950530101020000000000*) echo "  card: mario.dip is the page's: $got (lives 5)" ;;
+    *) echo "  FAIL: mario.dip is $got"; status=1 ;; esac
+    card_fsck mario-dips "MS-DOS FAT32"
+    # shellcheck disable=SC2086
+    PC_END=10000 PC_CARD=$out/card-mario-dips.cdr PC_NEED0=/ARCADE/mario.zip PC_SCRIPT="$play" \
+        run mario-dips-kept "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L [0-9.]+ms s0 h0"'
+    # shellcheck disable=SC2086
+    PC_END=10000 PC_CARD=$out/card-mario-dips0.cdr PC_NEED0=/ARCADE/mario.zip PC_SCRIPT="$play" \
+        run mario-dips-shut "$kit/src" $mario_opts 'note "MARIO [0-9]+/s 0L [0-9.]+ms s0 h0"'
+    got=$(card_bytes "$out/card-mario-dips0.cdr" /ARCADE/mario.dip)
+    [ "$got" = 00000000000000000000000000000000 ] && echo "  card: mario.dip left as it was (16 zeros)" ||
+        { echo "  FAIL: mario.dip of a page never opened is $got"; status=1; }
+    # shellcheck disable=SC2086
+    PC_END=10000 PC_CARD=$out/card-mario-nodip.cdr PC_NEED0=/ARCADE/mario.zip PC_SCRIPT="$page $play" \
+        run mario-dips-nofile "$kit/src" $mario_opts 'note "MARIO: settings not saved"'
+    got=$(card_bytes "$out/card-mario-nodip.cdr" /ARCADE/mario.dip)
+    [ "$got" = none ] && echo "  card: no mario.dip made" || { echo "  FAIL: mario.dip made: $got"; status=1; }
+    # the Marios in reserve, under the score
+    crop="0 0 256 40"
+    p=$out/mario-dips/lives.png k=$out/mario-dips-kept/lives.png
+    n=$out/mario-dips-nofile/lives.png d=$out/mario-dips-shut/lives.png
+    # shellcheck disable=SC2086
+    if [ "$(crop_same "$p" "$k" $crop)" = same ] && [ "$(crop_same "$p" "$n" $crop)" = same ] &&
+       [ "$(crop_same "$p" "$d" $crop)" = different ]; then
+        echo "  pictures: the Marios in reserve the same with the page's 5 lives, from the file and unsaved; another with 3"
+    else
+        # shellcheck disable=SC2086
+        echo "  FAIL: the Marios in reserve: kept $(crop_same "$p" "$k" $crop), unsaved $(crop_same "$p" "$n" $crop), 3 lives $(crop_same "$p" "$d" $crop)"
+        status=1
+    fi
+  fi
 fi
 # ---- the examples ----
 # (left out with examples/: tools/new-plugin.py --examples keeps them)

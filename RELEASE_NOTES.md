@@ -1,3 +1,7 @@
+0.1.5 (not released yet):
+
+- Keypad 3, or a USB pad's Home button, opens the game's settings: lives, bonus life, difficulty and coinage, the arcade's DIP switches. They're kept in `mario.dip` next to the set, and a change restarts the game. The cart makes that file with firmware 1.14 or later. With older firmware a change lasts until the cart is switched off.
+
 Changes since 0.1.1:
 
 - Your MAME set can go anywhere on the card now. With cart firmware 1.11 or later, the cart looks for `/ARCADE/mario.zip`, and if it isn't there it asks you to pick the set once and remembers where it is. With older firmware it looks only in `/ARCADE` and `/MARIO`.

@@ -3,8 +3,10 @@
 // records test/mario/mario.desc describes, for tools/mame-compare.
 //
 //   host -roms mario.zip -frames N [-dump F] [-pix F -pixevery N] [-taps F]
-//        [-script F] [-events F] [-s16 F] [-tms F] [-nvram F] [-nvout F]
+//        [-script F] [-events F] [-s16 F] [-tms F] [-nvram F] [-nvout F] [-dsw HEX]
 //
+// -dsw HEX: the DIP switches as MAME's DSW port reads them (MAME's default
+// 00); test/mario/dips.sh gives MAME the same through a cfg file.
 // -tms F: the console's picture (src/mbtms.c) every -pixevery frames, as a
 // .pix of 256 x 192, and a check that its pens are mbvideo.c's.
 #include <stdio.h>
@@ -21,13 +23,6 @@
 #include "scfit.h"
 #include "arclist.h"
 #include "arcrun.h"
-
-// arcroms' card reader, not used here (the zip is read into memory)
-int fs_open(fs_t *fs, const fs_file_t *f) { (void)fs; (void)f; return 0; }
-int fs_dir_next(fs_t *fs, fs_dir_t *d, fs_file_t *e) { (void)fs; (void)d; (void)e; return 0; }
-int fs_find(fs_t *fs, const char *path, fs_file_t *e) { (void)fs; (void)path; (void)e; return 0; }
-int fs_dir_open_path(fs_t *fs, fs_dir_t *d, const char *path) { (void)fs; (void)d; (void)path; return 0; }
-uint32_t fs_lba(fs_t *fs, uint32_t sec) { (void)fs; (void)sec; return 0; }
 
 static mb_roms_t roms;
 static uint32_t pal[256];
@@ -147,6 +142,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(a, "-tms")) tpath2 = v;
         else if (!strcmp(a, "-nvram")) nvin = v;
         else if (!strcmp(a, "-nvout")) nvout = v;
+        else if (!strcmp(a, "-dsw")) mb_dsw = (uint8_t)strtoul(v, NULL, 16);
         else { fprintf(stderr, "host: %s?\n", a); return 2; }
     }
     if (!zip) { fprintf(stderr, "host: -roms mario.zip\n"); return 2; }

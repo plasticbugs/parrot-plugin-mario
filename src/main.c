@@ -13,6 +13,12 @@
 // sound board (src/mbsound.c) gives the list's 100 samples, which go out
 // through the SN76489 as a DAC (lib/arcade's arcdac.h), back to back.
 //
+// Keypad 3 (or a USB pad's Home) opens the settings page: the board's DIP
+// switches by MAME's names (lib/dips, src/mario_dips.h: mariof's, as the
+// set is), kept in mario.dip next to the set. The game stops while it's
+// up. The board reads most of its switches when it starts, so a change
+// starts it again.
+//
 // The note, once a second: "MARIO 60/s 0L 9.8ms s0 h0", pictures a
 // second, the lists the console ran again because the next wasn't there in
 // time, the slowest list of the second (a list has 16.8 ms), and the
@@ -35,9 +41,12 @@
 #include "cvinput.h"
 #include "cvsd.h"
 #include "cvusb.h"
+#include "dips/dipsarc.h"
+#include "dips/dipscard.h"
 #include "font8.h"
 #include "gbkernel.h"
 #include "handoff.h"
+#include "mario_dips.h"
 #include "mb.h"
 #include "mbroms.h"
 #include "mbsound.h"
@@ -68,6 +77,13 @@ static arc_late_t late;
 static mb_video_t keep[2];                  // the picture's state at the VBLANKs (arcrun.h's slots)
 static uint8_t list[CVF_LIST_MAX];
 static fs_t fs;
+static dips_t dips;                         // the settings page, and the board's switches
+static char dips_dir[FS_LNAME];
+static const char *dips_where;              // the set's folder: mario.dip goes there
+static uint8_t sector[512];
+static bool page_closed;                    // the note's counts start again
+static bool first;                          // the next picture is drawn whole
+static uint64_t t0_q16;                     // the sound's time at the board's start
 
 // ---- the console ---------------------------------------------------------------------
 // between the card's sectors: the console is served all along
@@ -151,22 +167,30 @@ static void load_roms(void) {
 // Player 1: controller 1 and USB pad 1; player 2: controller 2 and pad 2.
 // Left and right, and either fire button (a pad's face buttons) jumps.
 // Keypad 1 or pad 1's plus: one player; keypad 2 or pad 2's plus: two
-// players. Keypad * or #, or a pad's minus: a coin.
+// players. Keypad * or #, or a pad's minus: a coin. Keypad 3 on either
+// controller, or either pad's Home: the settings page, where either stick
+// or d-pad picks and changes (the game uses neither up nor down).
 enum { IN_RIGHT = 0x01, IN_LEFT = 0x02, IN_JUMP = 0x10, IN_START1 = 0x20, IN_START2 = 0x40, IN_COIN = 0x20 };
+enum { PAGE_UP = 1, PAGE_DOWN = 2, PAGE_HOME = 4 };
 
-static uint8_t player(uint8_t joy, uint8_t fire, int pad, int key, bool *coin_key, bool *plus) {
+static uint8_t player(uint8_t joy, uint8_t fire, int pad, int key, bool *coin_key, bool *plus, unsigned *page) {
     uint8_t v = 0;
     if (!(joy & 2)) v |= IN_RIGHT;
     if (!(joy & 8)) v |= IN_LEFT;
     if ((fire & 3) != 3) v |= IN_JUMP;
+    if (!(joy & 1)) *page |= PAGE_UP;
+    if (!(joy & 4)) *page |= PAGE_DOWN;
     gamepad_t p;
     *plus = false;
     if (cvusb_pad(pad, &p)) {
         const uint32_t d = cvusb_pad_dirs(&p);
         if (d & GP_RIGHT) v |= IN_RIGHT;
         if (d & GP_LEFT) v |= IN_LEFT;
+        if (d & GP_UP) *page |= PAGE_UP;
+        if (d & GP_DOWN) *page |= PAGE_DOWN;
         if (p.buttons & (GP_SOUTH | GP_EAST | GP_WEST | GP_NORTH)) v |= IN_JUMP;
         if (p.buttons & GP_MINUS) *coin_key = true;
+        if (p.buttons & GP_HOME) *page |= PAGE_HOME;
         *plus = (p.buttons & GP_PLUS) != 0;
     }
     if ((v & (IN_RIGHT | IN_LEFT)) == (IN_RIGHT | IN_LEFT)) v &= (uint8_t)~(IN_RIGHT | IN_LEFT);   // a 2-way stick
@@ -174,24 +198,67 @@ static uint8_t player(uint8_t joy, uint8_t fire, int pad, int key, bool *coin_ke
     return v;
 }
 
-static void controls(void) {
+// the board's inputs, and the settings page's keys (dips_keys)
+static unsigned controls(void) {
     uint8_t joy, fire, lines;
     bool coin_key = false, plus1, plus2;
+    unsigned page = 0;
     cvf_input(&joy, &fire, &lines);
     const int key1 = cvin_decode_key(lines);
-    uint8_t in0 = player(joy, fire, 0, key1, &coin_key, &plus1);
+    uint8_t in0 = player(joy, fire, 0, key1, &coin_key, &plus1, &page);
     cvf_input2(&joy, &fire, &lines);
     const int key2 = cvin_decode_key(lines);
-    uint8_t in1 = player(joy, fire, 1, key2, &coin_key, &plus2);
+    uint8_t in1 = player(joy, fire, 1, key2, &coin_key, &plus2, &page);
+    const uint8_t both = in0 | in1;
     if (key1 == 1 || key2 == 1 || plus1) in0 |= IN_START1;
     if (key1 == 2 || key2 == 2 || plus2) in0 |= IN_START2;
     if (arc_coin(&coin, coin_key)) in1 |= IN_COIN;
     mb_in0 = in0;
     mb_in1 = in1;
+    return dips_keys(page & PAGE_UP, page & PAGE_DOWN, both & IN_LEFT, both & IN_RIGHT, both & IN_JUMP, key1, key2,
+                     page & PAGE_HOME);
 }
 
 // ---- the board's VBLANK: keep the picture's state for the list it belongs to -----------
 static void vblank(void) { mb_video(&keep[arc_run_vblank(&run, mb_now())]); }
+
+// ---- the board, from power on, with the page's switches ----------------------------------
+// (the sound's events and time start again with the board's: mbs_init after)
+static void board_start(void) {
+    mb_dsw = dips_port(&dips, 0, mb_dsw);
+    mb_power_on(&roms);
+    mbs_init();
+    arc_run_start(&run, mb_now(), ARC_CYCLES_Q16(MB_Z80_HZ), 2600, 4);
+    t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
+    coin = (arc_coin_t){0};
+    first = true;
+}
+
+// ---- the settings page (lib/dips) ------------------------------------------------------------
+// While it's up the board waits where it is, and the lists are plain ones:
+// the page and silence.
+static void page_open(void *ctx) {
+    (void)ctx;
+    dips_arc_open(&screen);
+}
+static void page_list(void *ctx) {
+    (void)ctx;
+    uint8_t psg[10];
+    send(dips_arc_list(&dips, &screen, list, psg, arc_dac_silence(&dac, psg)));
+}
+// the page closed: a change is kept (dips_frame saved it) and the board
+// starts again; nothing changed, and the game's next picture is drawn whole
+static void page_back(void *ctx, bool changed) {
+    (void)ctx;
+    if (changed) {
+        if (!dips.saved) cvf_note("MARIO: settings not saved");
+        board_start();
+    }
+    first = true;
+    arc_late_start(&late, cvf_frames(), cvf_waiting());
+    page_closed = true;
+}
+static const dips_calls_t page = {page_open, page_list, page_back};
 
 int main(void) {
     static const cvf_config_t cfg = {gbkernel_bin, GBKERNEL_BIN_LEN, handoff_bin, HANDOFF_BIN_LEN};
@@ -203,20 +270,31 @@ int main(void) {
     cvusb_start();
     load_roms();
 
+    // the settings: mario.dip next to the set, if it's there
+    fs_set_writer(&fs, cvsd_write);
+    dips_init(&dips, &mariof_dips);
+    dips_where = dips_folder(&fs, "/MARIO", dips_dir);
+    dips_load(&dips, &fs, dips_where, sector);
+
     mb_palette(roms.prom, pal);
     mbt_init(pal, &roms);
-    mbs_init();
     mb_vblank_hook = vblank;
-    mb_power_on(&roms);
-    arc_run_start(&run, mb_now(), ARC_CYCLES_Q16(MB_Z80_HZ), 2600, 4);
-    const uint64_t t0_q16 = (run.start * (MB_EV_HZ / MB_Z80_HZ)) << 16;
+    board_start();
     arc_late_start(&late, cvf_frames(), cvf_waiting());
-    bool first = true;
     uint32_t pics = 0, t_note = time_us_32(), slowest = 0, behind = 0;
     static int16_t board_pcm[ARC_PCM_N], pcm[ARC_PCM_N];
     for (;;) {
         const uint32_t t_list = time_us_32();
-        controls();
+        const unsigned keys = controls();
+        if (!dips_frame(&dips, keys, &fs, dips_where, sector, &page, NULL)) {
+            if (page_closed) {
+                page_closed = false;
+                pics = run.pictures;
+                t_note = time_us_32();
+                slowest = behind = 0;
+            }
+            continue;
+        }
         mb_run_to(arc_run_next(&run));
         const int k = arc_run_picture(&run, screen.dirty || behind > MARIO_BEHIND_US);
         if (k >= 0) {
