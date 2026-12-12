@@ -43,20 +43,12 @@ parrotcart_frames(mario_bros CONTROLLER2 BACK_TO_BACK)
 #                                 OPENS needs it to read its file)
 # To add one later, add its word here and its code to src/main.c.
 cvcart_features(mario_bros PADS CARD)
-# The USB code at -Os, as the kit builds it now (its CVUSB_OPTIMIZE): only
-# core 0 runs it, from a 1 ms timer, and at -O3 it took the RAM the
-# settings page needs.
-file(GLOB_RECURSE usb_os ${PICO_TINYUSB_PATH}/src/*.c)
-foreach(f cvpad.c swpro.c hidpad.c xinput.c cvusb.c)
-    list(APPEND usb_os ${PARROTCART_SDK}/sdk/${f})
-endforeach()
-set_property(SOURCE ${usb_os} APPEND PROPERTY COMPILE_OPTIONS -Os)
 # The settings page's file (lib/dips) is made by the menu (firmware 1.14,
 # USES dips below): fsro's code that makes files would take 20 KB of RAM.
 set_property(SOURCE ${PARROTCART_DIR}/lib/dips/dipscard.c APPEND PROPERTY COMPILE_DEFINITIONS DIPS_NO_CREATE)
 
 # The plugin (docs/plugin-rules.md): the ID is yours for good; the version
 # is the release's tag without its v.
-cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.5 BY "Parrot Cart"
+cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.6 BY "Parrot Cart"
               ICON src/icon.txt README README.md FILE MARIO.CVP
               NEEDS /ARCADE/mario.zip USES dips)
