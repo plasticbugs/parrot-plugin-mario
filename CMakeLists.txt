@@ -49,6 +49,6 @@ set_property(SOURCE ${PARROTCART_DIR}/lib/dips/dipscard.c APPEND PROPERTY COMPIL
 
 # The plugin (docs/plugin-rules.md): the ID is yours for good; the version
 # is the release's tag without its v.
-cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.6 BY "Parrot Cart"
+cvcart_plugin(mario_bros ID parrotcart.mario NAME "Mario Bros." VERSION 0.1.7 BY "Parrot Cart"
               ICON src/icon.txt README README.md FILE MARIO.CVP
               NEEDS /ARCADE/mario.zip USES dips)
